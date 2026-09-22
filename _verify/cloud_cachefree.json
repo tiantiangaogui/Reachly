@@ -1,0 +1,36 @@
+{
+  "url": "https://reachly-app.app.workbuddy.host/?v=1789886113001",
+  "PASS": false,
+  "dom": {
+    "canvas": 0,
+    "glassPane": 0,
+    "sceneHost": 0,
+    "title": "reachly_app"
+  },
+  "runtimeErrors": [
+    {
+      "msg": "unhandledrejection",
+      "toString": "TypeError: Failed to fetch dynamically imported module: https://www.gstatic.com/flutter-canvaskit/425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/chromium/canvaskit.js"
+    },
+    {
+      "msg": "unhandledrejection",
+      "toString": "TypeError: Failed to fetch"
+    },
+    {
+      "msg": "unhandledrejection",
+      "toString": "Error: TypeError: Failed to fetch dynamically imported module: https://www.gstatic.com/flutter-canvaskit/425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/chromium/canvaskit.js\n\nDart stack trace:\n"
+    }
+  ],
+  "pageErrors": [
+    "Failed to fetch dynamically imported module: https://www.gstatic.com/flutter-canvaskit/425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/chromium/canvaskit.js",
+    "Failed to fetch",
+    "TypeError: Failed to fetch dynamically imported module: https://www.gstatic.com/flutter-canvaskit/425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/chromium/canvaskit.js\n\nDart stack trace:\n"
+  ],
+  "failedRequests": [
+    "https://www.gstatic.com/flutter-canvaskit/425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/chromium/canvaskit.js :: net::ERR_FAILED",
+    "https://www.gstatic.com/flutter-canvaskit/425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/chromium/canvaskit.wasm :: net::ERR_FAILED",
+    "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2 :: net::ERR_FAILED"
+  ],
+  "semanticsText": "",
+  "screenshot": "C:/project/Reachly/_verify/cloud_cachefree.png"
+}

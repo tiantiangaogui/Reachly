@@ -1,0 +1,35 @@
+{
+    "name": "Reachly",
+    "short_name": "Reachly",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F5F2EE",
+    "theme_color": "#F5F2EE",
+    "description": "Turn \"we should catch up\" into an actual call. Daily quests, streaks and badges for calling the friends you keep meaning to call.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

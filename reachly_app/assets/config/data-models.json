@@ -1,0 +1,184 @@
+{
+  "$schema": "https://example.com/reachly/schemas/data-models.schema.json",
+  "version": 2,
+  "generated_at": "2026-09-18",
+  "database": "Firestore（无 Cloud Functions 基线）",
+  "migration_note": "v1 为 PostgreSQL+Redis 方案；v2 物理实现映射为 Firestore 集合，Redis 键迁移为 counters 集合。表定义保留为逻辑模型，类型映射见 data-model-spec 头部。",
+  "tables": [
+    {
+      "table": "users",
+      "description": "用户表",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "username", "type": "varchar(32)", "constraints": ["not_null"] },
+        { "name": "email", "type": "varchar(255)", "constraints": ["nullable"], "note": "Firestore 无 DB 唯一约束，注册时客户端预检（存在竞态，已知限制）" },
+        { "name": "provider", "type": "enum", "enum_values": ["apple", "google", "email"], "constraints": ["not_null"] },
+        { "name": "timezone", "type": "varchar(64)", "constraints": ["not_null"], "default": "America/New_York" },
+        { "name": "age_group", "type": "enum", "enum_values": ["adult", "teen"], "constraints": ["not_null"] },
+        { "name": "push_token", "type": "varchar(255)", "constraints": ["nullable"] },
+        { "name": "status", "type": "enum", "enum_values": ["active", "suspended", "deleted"], "constraints": ["not_null"], "default": "active" },
+        { "name": "created_at", "type": "timestamptz", "constraints": ["not_null"] }
+      ],
+      "note": "13 岁以下禁止注册（COPPA）；age_group=teen 触发青少年模式"
+    },
+    {
+      "table": "friendships",
+      "description": "好友关系",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "user_a_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "user_b_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "status", "type": "enum", "enum_values": ["pending", "accepted", "blocked"], "constraints": ["not_null"], "default": "pending" },
+        { "name": "bond_score", "type": "int", "constraints": ["not_null"], "default": 0, "range": [0, 1000] },
+        { "name": "bond_level", "type": "enum", "enum_values": ["acquaintance", "friend", "close_friend", "best_friend", "soul_bond"], "constraints": ["not_null"], "default": "acquaintance" },
+        { "name": "tags", "type": "jsonb", "constraints": ["nullable"], "note": "如 [\"close_friend\",\"family\"]" },
+        { "name": "first_call_at", "type": "timestamptz", "constraints": ["nullable"] },
+        { "name": "last_call_at", "type": "timestamptz", "constraints": ["nullable"] },
+        { "name": "created_at", "type": "timestamptz", "constraints": ["not_null"] }
+      ],
+      "document_id": "friendships/{pairId}（pairId = 排序后的 user_a_user_b）",
+      "note": "约定 user_a_id < user_b_id 规范排序；文档 ID 天然唯一"
+    },
+    {
+      "table": "call_records",
+      "description": "通话记录",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "caller_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "callee_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "friendship_id", "type": "uuid", "constraints": ["foreign_key:friendships", "not_null"] },
+        { "name": "started_at", "type": "timestamptz", "constraints": ["not_null"] },
+        { "name": "ended_at", "type": "timestamptz", "constraints": ["not_null"] },
+        { "name": "duration_sec", "type": "int", "constraints": ["not_null"] },
+        { "name": "media_type", "type": "enum", "enum_values": ["video", "audio"], "constraints": ["not_null"] },
+        { "name": "avg_rtt_ms", "type": "int", "constraints": ["not_null"] },
+        { "name": "packet_loss", "type": "numeric(5,2)", "constraints": ["not_null"] },
+        { "name": "camera_on_a", "type": "int", "constraints": ["not_null"], "note": "主叫摄像头开启累计秒" },
+        { "name": "camera_on_b", "type": "int", "constraints": ["not_null"], "note": "被叫摄像头开启累计秒" },
+        { "name": "valid_for_quest", "type": "bool", "constraints": ["not_null"], "default": false },
+        { "name": "status", "type": "enum", "enum_values": ["completed", "missed", "rejected", "failed"], "constraints": ["not_null"] },
+        { "name": "created_at", "type": "timestamptz", "constraints": ["not_null"] }
+      ],
+      "indexes": ["(caller_id, started_at)", "(friendship_id, started_at)"],
+      "note": "通话内容不存储；仅元数据。保留 24 个月后归档"
+    },
+    {
+      "table": "quests",
+      "description": "任务模板（配置表，与 config/tasks.json 同步）",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "quest_id", "type": "varchar(64)", "constraints": ["unique", "not_null"] },
+        { "name": "period", "type": "enum", "enum_values": ["daily", "weekly", "monthly"], "constraints": ["not_null"] },
+        { "name": "scenario", "type": "enum", "enum_values": ["quick", "standard", "deep", "morning", "night", "weekend", "special"], "constraints": ["not_null"] },
+        { "name": "target", "type": "enum", "enum_values": ["any", "close_friend", "new_friend", "old_friend", "family"], "constraints": ["not_null"], "default": "any" },
+        { "name": "duration_sec", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "accumulate_json", "type": "jsonb", "constraints": ["nullable"] },
+        { "name": "time_window_json", "type": "jsonb", "constraints": ["nullable"] },
+        { "name": "weekday", "type": "int[]", "constraints": ["nullable"] },
+        { "name": "reward_ember", "type": "int", "constraints": ["not_null"] },
+        { "name": "reward_xp", "type": "int", "constraints": ["not_null"] },
+        { "name": "streak_eligible", "type": "bool", "constraints": ["not_null"], "default": false },
+        { "name": "enabled", "type": "bool", "constraints": ["not_null"], "default": true },
+        { "name": "version", "type": "int", "constraints": ["not_null"], "default": 1 }
+      ]
+    },
+    {
+      "table": "quest_progress",
+      "description": "任务进度",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "user_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "quest_id", "type": "uuid", "constraints": ["foreign_key:quests", "not_null"] },
+        { "name": "period_start", "type": "date", "constraints": ["not_null"] },
+        { "name": "period_end", "type": "date", "constraints": ["not_null"] },
+        { "name": "completed_count", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "status", "type": "enum", "enum_values": ["active", "completed", "expired"], "constraints": ["not_null"], "default": "active" },
+        { "name": "completed_at", "type": "timestamptz", "constraints": ["nullable"] }
+      ],
+      "document_id": "quest_progress/{uid}_{questId}_{periodStart}",
+      "note": "文档 ID 天然唯一（用户×任务×周期窗口）"
+    },
+    {
+      "table": "achievements",
+      "description": "成就模板（与 config/achievements.json 同步）",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "code", "type": "varchar(64)", "constraints": ["unique", "not_null"] },
+        { "name": "category", "type": "enum", "enum_values": ["first_light", "streak", "deep_talker", "bond_milestone", "connector", "moments", "hidden"], "constraints": ["not_null"] },
+        { "name": "condition_type", "type": "enum", "enum_values": ["first_call", "streak", "total_duration_sec", "call_count", "bond_calls", "connector", "time_based", "calendar"], "constraints": ["not_null"] },
+        { "name": "condition_value_json", "type": "jsonb", "constraints": ["not_null"] },
+        { "name": "hidden", "type": "bool", "constraints": ["not_null"], "default": false },
+        { "name": "reward_ember", "type": "int", "constraints": ["not_null"] },
+        { "name": "reward_xp", "type": "int", "constraints": ["not_null"] },
+        { "name": "badge_asset", "type": "varchar(255)", "constraints": ["not_null"] }
+      ]
+    },
+    {
+      "table": "user_achievements",
+      "description": "用户成就",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "user_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "achievement_id", "type": "uuid", "constraints": ["foreign_key:achievements", "not_null"] },
+        { "name": "progress", "type": "numeric", "constraints": ["not_null"], "default": 0 },
+        { "name": "unlocked_at", "type": "timestamptz", "constraints": ["nullable"] }
+      ],
+      "document_id": "user_achievements/{uid}_{code}",
+      "note": "文档 ID 天然唯一 + unlocked_at 终态，保证只发一次奖"
+    },
+    {
+      "table": "user_stats",
+      "description": "用户统计（高频更新，Firestore 实时文档）",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "user_id", "type": "uuid", "constraints": ["foreign_key:users", "unique", "not_null"] },
+        { "name": "streak_days", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "max_streak_days", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "total_calls", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "total_duration_sec", "type": "bigint", "constraints": ["not_null"], "default": 0 },
+        { "name": "distinct_friends_called", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "total_ember", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "total_ember_earned", "type": "bigint", "constraints": ["not_null"], "default": 0 },
+        { "name": "total_xp", "type": "int", "constraints": ["not_null"], "default": 0 },
+        { "name": "level", "type": "int", "constraints": ["not_null"], "default": 1 },
+        { "name": "tier", "type": "enum", "enum_values": ["bronze", "silver", "gold", "platinum", "diamond"], "constraints": ["not_null"], "default": "bronze" },
+        { "name": "updated_at", "type": "timestamptz", "constraints": ["not_null"] }
+      ]
+    },
+    {
+      "table": "inventories",
+      "description": "装扮/道具",
+      "fields": [
+        { "name": "id", "type": "uuid", "constraints": ["primary_key"] },
+        { "name": "user_id", "type": "uuid", "constraints": ["foreign_key:users", "not_null"] },
+        { "name": "item_id", "type": "varchar(64)", "constraints": ["not_null"] },
+        { "name": "item_type", "type": "enum", "enum_values": ["avatar_frame", "room_theme", "sticker_pack", "badge_slot"], "constraints": ["not_null"] },
+        { "name": "acquired_at", "type": "timestamptz", "constraints": ["not_null"] },
+        { "name": "used", "type": "bool", "constraints": ["not_null"], "default": false }
+      ],
+      "document_id": "inventories/{uid}_{itemId}",
+      "note": "文档 ID 天然唯一"
+    }
+  ],
+  "firestore_counters": [
+    { "path": "counters/pairDaily_{pairId}_{yyyyMMdd}", "field": "count", "limit": 2, "note": "同一好友对每日计次" },
+    { "path": "counters/pairWeekly_{pairId}_{yyyyww}", "field": "count", "limit": 5, "note": "同一好友对每周计次" },
+    { "path": "counters/userDailyQuests_{uid}_{yyyyMMdd}", "field": "count", "limit": 3, "note": "用户单日计任务数" },
+    { "path": "counters/userWeeklyQuests_{uid}_{yyyyww}", "field": "count", "limit": 10, "note": "用户单周计任务数" }
+  ],
+  "security_rules_notes": {
+    "enforcement": "增量 = 1 且 ≤ 上限；call_records 创建即终态；user_stats 只增不减",
+    "rule_example": "request.resource.data.count == resource.data.count + 1 && request.resource.data.count <= LIMIT",
+    "known_limits": "单文档 1 写/秒；无跨文档聚合；复杂风控（24h≥12h 等）不可实现"
+  },
+  "enums": {
+    "bond_level": ["acquaintance", "friend", "close_friend", "best_friend", "soul_bond"],
+    "call_status": ["completed", "missed", "rejected", "failed"],
+    "quest_period": ["daily", "weekly", "monthly"],
+    "quest_scenario": ["quick", "standard", "deep", "morning", "night", "weekend", "special"],
+    "quest_target": ["any", "close_friend", "new_friend", "old_friend", "family"],
+    "achievement_category": ["first_light", "streak", "deep_talker", "bond_milestone", "connector", "moments", "hidden"],
+    "achievement_condition": ["first_call", "streak", "total_duration_sec", "call_count", "bond_calls", "connector", "time_based", "calendar"],
+    "tier": ["bronze", "silver", "gold", "platinum", "diamond"]
+  }
+}

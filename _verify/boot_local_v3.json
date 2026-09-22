@@ -1,0 +1,24 @@
+{
+  "url": "http://127.0.0.1:8098/",
+  "PASS": true,
+  "dom": {
+    "flutterView": 1,
+    "glassPane": 1,
+    "sceneHost": 0,
+    "canvas": 0,
+    "semanticsPlaceholder": 1,
+    "bodyChildCount": 6,
+    "title": "Reachly"
+  },
+  "runtimeErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "semanticsText": "Reachly Stay close to who matters Welcome Turn \"we should catch up\" into an actual call. Continue with Apple By continuing you agree to our Terms of Service and Privacy Policy. Reachly is intended for people 13 and older.",
+  "localStorageKeys": [
+    "firebase:authUser:AIzaSyCEUUGDS8ODz-sV6bQcdN3n36NI2MBzywk:[DEFAULT]"
+  ],
+  "localStorage": {
+    "firebase:authUser:AIzaSyCEUUGDS8ODz-sV6bQcdN3n36NI2MBzywk:[DEFAULT]": "{\"uid\":\"D4etS91KKXbFbn3WjNoylgI6OGg2\",\"emailVerified\":false,\"isAnonymous\":true,\"providerData\":[],\"stsTokenManager\":{\"ref"
+  },
+  "screenshot": "C:/project/Reachly/_verify/boot_local_v3.png"
+}

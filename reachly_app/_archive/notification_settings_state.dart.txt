@@ -1,0 +1,161 @@
+class _NotificationSettingsPageState
+    extends ConsumerState<NotificationSettingsPage> {
+  @override
+  Widget build(BuildContext context) {
+    final SessionState session = ref.watch(sessionProvider);
+    final bool deviceSupports = NotificationService.available;
+
+    return Scaffold(
+      backgroundColor: ReachlyColors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+              ReachlySpacing.page, 12, ReachlySpacing.page, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CircleIconButton(
+                    icon: Icons.arrow_back,
+                    semanticLabel: 'Back',
+                    onTap: () => context.pop(),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Notifications',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: ReachlyColors.ink,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              if (!deviceSupports) ...[
+                ReachlyCard(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.info_outline_rounded,
+                          size: 18, color: ReachlyColors.amber),
+                      const SizedBox(width: 10),
+                      const Expanded(
+                        child: Text(
+                          'Reminders are delivered by the device itself, so '
+                          'they are only available in the iOS and Android app. '
+                          'Your preferences are saved and will apply there.',
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.5,
+                            color: ReachlyColors.inkSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
+              ReachlyCard(
+                padding: EdgeInsets.zero,
+                radius: ReachlyRadius.lg,
+                child: Column(
+                  children: [
+                    _SwitchRow(
+                      icon: Icons.notifications_active_rounded,
+                      label: 'Daily reminders',
+                      subtitle: 'At most 2 notifications a day',
+                      value: session.notifyEnabled,
+                      onChanged: (v) => _setEnabled(v),
+                    ),
+                    const Divider(height: 1, color: ReachlyColors.stroke),
+                    _SwitchRow(
+                      icon: Icons.dark_mode_rounded,
+                      label: 'Do Not Disturb',
+                      subtitle: 'Silence everything from 11pm to 7am',
+                      value: session.doNotDisturb,
+                      onChanged: (v) => _setQuiet(v),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              ReachlyCard(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.info_outline_rounded,
+                        size: 18, color: ReachlyColors.inkTertiary),
+                    const SizedBox(width: 10),
+                    const Expanded(
+                      child: Text(
+                        'Reminders are scheduled on your device and are never '
+                        'sent from a server. Reachly will never notify you '
+                        'about someone else\'s activity.',
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.5,
+                          color: ReachlyColors.inkSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 打开每日提醒：先要系统权限，拿到才把开关置为开。
+  ///
+  /// 顺序不能反 —— 先置开再要权限的话，用户拒绝后开关停在「开」，
+  /// 但他永远收不到提醒，没有任何提示。
+  Future<void> _setEnabled(bool value) async {
+    final SessionState session = ref.read(sessionProvider);
+
+    if (value && NotificationService.available) {
+      final bool granted = await NotificationService.instance.requestPermission();
+      if (!granted) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Notifications are turned off for Reachly in system settings.',
+              ),
+            ),
+          );
+        }
+        return;
+      }
+    }
+
+    await ref.read(sessionProvider.notifier).setNotifyEnabled(value);
+    await _reschedule(enabled: value, quietHours: session.doNotDisturb);
+  }
+
+  Future<void> _setQuiet(bool value) async {
+    await ref.read(sessionProvider.notifier).setDoNotDisturb(value);
+    final SessionState session = ref.read(sessionProvider);
+    await _reschedule(enabled: session.notifyEnabled, quietHours: value);
+  }
+
+  /// 按最新偏好重排提醒。任务标题从数据层取第一个今日任务。
+  Future<void> _reschedule({
+    required bool enabled,
+    required bool quietHours,
+  }) async {
+    final List<Quest> quests = ref.read(dataProvider).valueOrNull?.quests ?? const [];
+    await NotificationService.sync(
+      enabled: enabled,
+      quietHours: quietHours,
+      quests: quests,
+    );
+  }
+}

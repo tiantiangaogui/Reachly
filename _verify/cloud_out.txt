@@ -1,0 +1,10 @@
+首页文本样本: Good afternoon / CloudTester 👋 / Lv 1 / Call now / Friends to call / See all / Tom / Online now / Best Friend / Mia
+本地 uid: (空)
+Firebase 相关 localStorage 键: [
+  'firebase:authUser:AIzaSyCEUUGDS8ODz-sV6bQcdN3n36NI2MBzywk:[DEFAULT]'
+]
+首页渲染: true
+Firestore 写入调用数: 0
+
+===== RUNTIME ERRORS =====
+(none)

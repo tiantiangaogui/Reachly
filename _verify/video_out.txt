@@ -1,0 +1,29 @@
+
+########## A ##########
+create camera: YES
+video Publish: YES
+onUserJoined : YES
+远端首帧     : NO
+Waiting 占位 : NO
+渲染元素     : ["DIV#agora_rtc_engine/AgoraSurfaceView_1 x"]
+关键日志     :
+   16:56:22:460 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; start create camera video track with config {} trackId track-cam-572a4392
+   16:56:22:663 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; create camera video success, trackId: track-cam-572a4392
+   [RTC] 视频启用失败，降级为音频：AgoraRtcException(-1, null)
+   [RTC] joined channel=reachly_ftom_20260920 uid=2022048515
+   16:56:23:173 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-763ac] Publish success, id track-mic-60763d8d
+   [RTC] remote user joined uid=1620642564
+
+########## B ##########
+create camera: YES
+video Publish: YES
+onUserJoined : YES
+远端首帧     : NO
+Waiting 占位 : NO
+渲染元素     : ["DIV#agora_rtc_engine/AgoraSurfaceView_1 x"]
+关键日志     :
+   16:56:22:674 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; start create camera video track with config {} trackId track-cam-b38dbf66
+   [RTC] 视频启用失败，降级为音频：AgoraRTCException: NotFoundError: Requested device not found
+   [RTC] joined channel=reachly_ftom_20260920 uid=1620642564
+   [RTC] remote user joined uid=2022048515
+   16:56:23:341 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-9647f] Publish success, id track-mic-fd0b4de3

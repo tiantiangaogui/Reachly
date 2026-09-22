@@ -1,0 +1,24 @@
+初始页: Reachly / Stay close to who matters / Welcome / Continue with Apple
+PASS | L1 点击 Apple 登录 | 已点击
+PASS | L2 进入年龄门 | How old are you? / I am 13 or older
+Continue setting up your account / Continue
+Continue
+PASS | L3 进入权限页 | A few permissions / Camera / Required / Required for video calls / Allow / Microphone / Required for any call / Notifications
+PASS | L4 落到首页 | Good afternoon / Friend 👋 / Lv 1 / Call now / Friends to call / See all / Tom / Online now
+PASS | L5 拿到 Firebase uid | uid="16XpVpPsvvQv2zvo5HguQZ4J6yI2"
+PASS | L6 Firebase Auth 持久化 | firebase:authUser:AIzaSyCEUUGDS8ODz-sV6bQcdN3n36NI2MBzywk:[DEFAULT]
+  通话中，等 20 秒后挂断（不达标，触发 logFailedCall 写路径）...
+PASS | L7 结算页出现 | Call ended / 00:23 / You both stayed / Great connection / Almost there! / 5 more min would have done it. / With / Tom / Duration / 0 min 23 sec
+
+===== Firestore 写请求 =====
+  Write/channel → 2 次, HTTP 200
+  总计 2 次写请求
+    POST 200 https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel
+    POST 200 https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel
+PASS | L8 云端写入发生 | 2 次写请求
+PASS | L9 写入全部成功 | 200
+
+===== RUNTIME ERRORS =====
+(none)
+
+SCORE pass=9/9

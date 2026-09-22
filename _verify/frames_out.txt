@@ -1,0 +1,23 @@
+FATAL TargetCloseError: Protocol error (Page.navigate): Target closed
+    at CallbackRegistry.clear (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:88:36)
+    at CdpCDPSession.onClosed (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:121:25)
+    at Connection.onMessage (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:166:25)
+    at WebSocket.<anonymous> (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/node/NodeWebSocketTransport.js:40:32)
+    at callListener (C:\Users\谈谈谭宝宝\.workbuddy\binaries\node\workspace\node_modules\ws\lib\event-target.js:290:14)
+    at WebSocket.onMessage (C:\Users\谈谈谭宝宝\.workbuddy\binaries\node\workspace\node_modules\ws\lib\event-target.js:209:9)
+    at WebSocket.emit (node:events:519:28)
+    at Receiver.receiverOnMessage (C:\Users\谈谈谭宝宝\.workbuddy\binaries\node\workspace\node_modules\ws\lib\websocket.js:1239:20)
+    at Receiver.emit (node:events:519:28)
+    at Immediate.<anonymous> (C:\Users\谈谈谭宝宝\.workbuddy\binaries\node\workspace\node_modules\ws\lib\receiver.js:638:16) {
+  cause: ProtocolError
+      at <instance_members_initializer> (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:108:14)
+      at new Callback (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:112:16)
+      at CallbackRegistry.create (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/common/CallbackRegistry.js:27:26)
+      at Connection._rawSend (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/cdp/Connection.js:125:26)
+      at CdpCDPSession.send (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/cdp/CdpSession.js:72:14)
+      at navigate (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:176:51)
+      at CdpFrame.goto (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/cdp/Frame.js:154:17)
+      at CdpFrame.<anonymous> (file:///C:/Users/%E8%B0%88%E8%B0%88%E8%B0%AD%E5%AE%9D%E5%AE%9D/.workbuddy/binaries/node/workspace/node_modules/puppeteer-core/lib/puppeteer/util/decorators.js:101:27)
+      at drive (C:\project\Reachly\_verify\verify_frames.js:86:15)
+      at C:\project\Reachly\_verify\verify_frames.js:140:9
+}

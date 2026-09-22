@@ -1,0 +1,19 @@
+初始页: Reachly / Stay close to who matters / Welcome / Continue with Apple
+PASS | L1 点击 Apple 登录 | 已点击
+PASS | L2 进入年龄门 | How old are you? / I am 13 or older
+Continue setting up your account / Continue
+Continue
+PASS | L3 进入权限页 | A few permissions / Camera / Required / Required for video calls / Allow / Microphone / Required for any call / Notifications
+FAIL | L4 落到首页 | A few permissions / Camera / Required / Required for video calls / Microphone / Required for any call / Allow / Notifications
+PASS | L5 拿到 Firebase uid | uid="KzBsYZrpSYPHZ7AKs2z7oV2Zb1x2"
+PASS | L6 Firebase Auth 持久化 | firebase:authUser:AIzaSyCEUUGDS8ODz-sV6bQcdN3n36NI2MBzywk:[DEFAULT]
+
+===== Firestore 写请求 =====
+  总计 0 次写请求
+FAIL | L8 云端写入发生 | 0 次写请求
+FAIL | L9 写入全部成功 | 无请求
+
+===== RUNTIME ERRORS =====
+(none)
+
+SCORE pass=5/8

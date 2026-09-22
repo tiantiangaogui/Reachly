@@ -1,0 +1,14 @@
+
+########## A ##########
+加入信息: []
+收到 onUserJoined: NO
+仍显示 Waiting  : NO
+UI: ["Reachly","Stay close to who matters","Welcome","Continue with Apple"]
+RTC 日志: []
+
+########## B ##########
+加入信息: []
+收到 onUserJoined: NO
+仍显示 Waiting  : NO
+UI: ["Reachly","Stay close to who matters","Welcome","Continue with Apple"]
+RTC 日志: []

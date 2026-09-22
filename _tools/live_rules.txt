@@ -1,0 +1,594 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================================================================
+    // BuckLog 既有规则：用户私有数据仅本人可读写
+    // 注意：本 Firestore 项目（emouse-b2ee7）被多个 App 共用，
+    // 部署时必须「合并」进现有规则集，直接覆盖会打掉其他应用的权限。
+    // ==================================================================
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ==================================================================
+    // StoryForge 旧路径（顶层 storyforge_*）—— 已归档下线
+    // [2026-09-09] 旧的 7 个顶层集合已全部改名归档为 arc_storyforge_*，
+    //   原集合名已删除，此段 match 不再匹配任何文档。
+    //   归档集合未在规则中授权 → 默认拒绝客户端读写，仅服务账号可访问。
+    //   回滚方式：python tool/sf_archive_old_collections.py --restore
+    // ==================================================================
+
+    // ==================================================================
+    // 共享 apps 命名空间 —— apps/{appId}/{数据表}/{docId}
+    //
+    // BabyBloom 的规则按 appId 分派，其余 App（storyforge 等）沿用原宽松
+    // 策略，避免收严时误伤其他应用。
+    // ==================================================================
+    match /apps/{appId}/{collection}/{docId} {
+      // 默认策略：StoryForge 等既有应用的行为保持不变。
+      // [2026-09-20] 排除 babybloom（下方有专门段）与 reachly（已收严，
+      //   见 "Reachly 收严规则" 段）。reachly 若留在本块，等于任何登录
+      //   用户能读写所有人的通话记录与账号统计。
+      allow read: if request.auth != null
+                  && appId != 'babybloom'
+                  && appId != 'reachly';
+      allow create: if request.auth != null
+                    && appId != 'babybloom'
+                    && appId != 'reachly';
+      allow update: if request.auth != null
+                    && appId != 'babybloom'
+                    && appId != 'reachly';
+      allow delete: if request.auth != null
+                    && appId != 'babybloom'
+                    && appId != 'reachly'
+                    && (collection != 'scripts'
+                        || resource.data.ownerId == request.auth.uid
+                        || resource.data.ownerId == 'sf_shared_tester');
+    }
+
+    // ------------------------------------------------------------------
+    // Reachly 收严规则  [2026-09-20]
+    //
+    // 背景：Reachly 的数据挂在 apps/reachly/{collection}/{docId}，
+    //   上面那条通用策略（appId != 'babybloom' → 登录即可读写）对它生效。
+    //   那条策略是为了不误伤 StoryForge 等旧应用而留的，对 Reachly 来说
+    //   意味着「任何登录用户能读能写所有人的数据」——包括别人的通话记录、
+    //   成就进度和账号统计。这一段把它收回来。
+    //
+    // 写法铁律（实测踩过）：
+    //   全部用**完整路径** match，例如 match /apps/reachly/quests/{questId}，
+    //   **不要**先写父段 match /apps/reachly/{collection}/{docId} 再在里面
+    //   嵌子段。父段路径里的 {collection}/{docId} 会把 quests/daily_hello
+    //   整个吃掉，子段的 allow 根本不参与求值 —— 表现是「语法合法、
+    //   编译通过、但任何读都 403」。用 firebaserules:test 最小对照可复现：
+    //     父段+子段 → FAILURE，完整路径 → SUCCESS。
+    //
+    // 原则：
+    //   1. 模板集合（quests / achievements）对所有登录用户只读；
+    //      客户端不能改数值 —— 改了就能自己给自己发奖励。
+    //   2. 用户私有集合按 uid 归属，且 docId 必须内嵌自己的 uid。
+    //      不只看字段，也看 docId —— 字段可以伪造，docId 在 create 时由
+    //      客户端指定，两者都校验才能防住「写一行 uid 是我的、id 是别人的」。
+    //   3. counters 只允许递增（防倒拨频控绕过每日上限）。
+    //   4. reports 只增不改不删 —— 举报是给别人看的证据，
+    //      提交者事后编辑它等于篡改记录。
+    //   5. friendships 涉及两个 uid，客户端只读；写入留给未来的服务端。
+    //   6. 最后用一条完整路径的兜底把未点名集合拒掉（fail-closed）。
+    //
+    // 排查提示：Firestore 缺复合索引时也返回 PERMISSION_DENIED，
+    //   与规则拒绝长得一样。先看客户端打印的真实异常再回来动规则。
+    // ------------------------------------------------------------------
+
+    // ---- 模板：登录即可读，客户端不可写 ----
+    // 任务/成就的权威数值在 config/*.json，客户端读它只为渲染。
+    // 若允许客户端写，攻击者可以改 duration_sec=0 让任何通话都过关，
+    // 或改 reward_ember=99999 直接刷币。
+    match /apps/reachly/quests/{questId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /apps/reachly/achievements/{achievementId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // ---- 用户统计：只有本人读写，docId 必须是自己 ----
+    match /apps/reachly/user_stats/{userId} {
+      allow read, write: if request.auth != null
+                        && userId == request.auth.uid;
+    }
+
+    // ---- 用户档案 ----
+    match /apps/reachly/users/{userId} {
+      allow read, write: if request.auth != null
+                        && userId == request.auth.uid;
+    }
+
+    // ---- 成就进度：docId 约定 {uid}_{code} ----
+    // 不能靠 `docId`：它只在父段绑定时存在。完整路径里的变量是 achId，
+    // 直接用 achId 做前缀校验（matches 支持 .* 通配）。
+    match /apps/reachly/user_achievements/{achId} {
+      allow read, write: if request.auth != null
+                        && achId.matches(request.auth.uid + '_.*');
+    }
+
+    // ---- 任务进度：docId 约定 {uid}_{questId}_{periodStart} ----
+    match /apps/reachly/quest_progress/{progressId} {
+      allow read, write: if request.auth != null
+                        && progressId.matches(request.auth.uid + '_.*');
+    }
+
+    // ---- 通话记录：docId 约定 {uid}_{callId} ----
+    // 通话时长/质量是判定依据，只允许创建和读取，不允许事后改写 ——
+    // 否则可以先打个 10 秒电话，再把时长改成 300 秒骗过时长门槛。
+    match /apps/reachly/call_records/{callId} {
+      allow read, create: if request.auth != null
+                         && callId.matches(request.auth.uid + '_.*');
+      allow update, delete: if false;
+    }
+
+    // ---- 频控计数器：docId 约定 {uid}_{scope}_{periodKey} ----
+    // 数值只能单调不减：倒拨计数就是绕过「每日 3 个任务」上限。
+    match /apps/reachly/counters/{counterId} {
+      allow read, create: if request.auth != null
+                         && counterId.matches(request.auth.uid + '_.*');
+      allow update: if request.auth != null
+                   && counterId.matches(request.auth.uid + '_.*')
+                   && request.resource.data.userDailyQuests
+                        >= resource.data.userDailyQuests
+                   && request.resource.data.userWeeklyQuests
+                        >= resource.data.userWeeklyQuests;
+      allow delete: if false;
+    }
+
+    // ---- 背包 / 装扮（v1.1+，先占位收严）----
+    match /apps/reachly/inventories/{itemId} {
+      allow read, write: if request.auth != null
+                        && itemId.matches(request.auth.uid + '_.*');
+    }
+
+    // ---- 举报：只增，本人可读自己的 ----
+    match /apps/reachly/reports/{reportId} {
+      allow create: if request.auth != null
+                   && request.resource.data.reporterId == request.auth.uid;
+      allow read: if request.auth != null
+                 && resource.data.reporterId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ---- 好友关系：客户端只读 ----
+    // friendships 是双向文档，需两端一致，客户端做不到原子性。
+    // MVP 好友仍在本地，这里先只放读权限，写留给未来服务端。
+    match /apps/reachly/friendships/{pairId} {
+      allow read: if request.auth != null
+                 && (pairId.split('_')[0] == request.auth.uid
+                     || pairId.split('_')[1] == request.auth.uid);
+      allow write: if false;
+    }
+
+    // ---- 信令：通话状态机，涉及双方 ----
+    match /apps/reachly/calls/{callId} {
+      allow read, update: if request.auth != null
+                         && (resource.data.callerId == request.auth.uid
+                             || resource.data.calleeId == request.auth.uid);
+      allow create: if request.auth != null
+                   && request.resource.data.callerId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ---- 兜底：apps/reachly 下未点名的集合一律拒绝 ----
+    // 这条必须放本段最后。将来往 apps/reachly/ 下加新集合时若忘了在规则里
+    // 点名，会 fail-closed 而不是悄悄放行。
+    match /apps/reachly/{unlisted}/{docId} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // BabyBloom 收严规则
+    //
+    // 原则：
+    //   1. 帖子/评论的正文与作者身份创建后不可改（防止越权改帖）。
+    //   2. likeCount / commentCount / status / pinned 客户端不可写
+    //      （防止刷赞、自我解禁、自我置顶）。
+    //   3. 只有作者本人能删自己的内容（防止他删）。
+    //   4. 点赞只允许通过 likedByIds 数组增删，且必须由登录用户自己发起，
+    //      一次只允许增减自己的 uid（幂等 + 防刷赞）。
+    //   5. reports 只增不改，且 docId 由 (reporter, target) 决定，天然去重。
+    //
+    // 注意：Firestore 规则中 && 的优先级高于 ||，因此下面每个 allow 都对
+    // 每个分支重写完整条件并显式括号分组，避免出现「看似收严、实际放行」
+    // 的优先级陷阱（参见 D42）。
+    //
+    // 排查提示（D50）：Feed 读不到数据时，别先怀疑这一段。Firestore 在
+    // 「查询缺复合索引」时也会返回 PERMISSION_DENIED，与规则拒绝长得几乎
+    // 一样。先看客户端打印的真实异常（CommunityController.refresh 会输出
+    // failed-precondition），确认不是索引问题，再回来动规则。
+    // ------------------------------------------------------------------
+    match /apps/babybloom/{collection}/{docId} {
+
+      // 读：帖子/评论/举报登录即可浏览（Feed 不设限）；
+      // 个人资料只读自己那一行 —— 它带着邮箱，没必要让每个登录用户都能
+      // 翻别人的。将来若要做「点作者看主页」，公开字段应该另存一份，
+      // 而不是把邮箱一起放开（Firestore 不支持按字段收读权限）。
+      //
+      // entitlements 只读自己那一行：它是「我买过什么」的答案，客户端要读
+      // 它才能放行特权，但翻别人的购买记录没有任何正当用途。
+      //
+      // records 是健康日志（喂养/睡眠/尿布/生长）。它现在跟账号走，所以必须
+      // 逐行卡归属 —— 一个集合装所有人的日志，读规则写松一点就是所有人的
+      // 孩子吃了多少毫升互相可见。客户端按 `userId == 自己` 查询；Firestore
+      // 会对查询里每个文档求值 resource.data.userId，两边用同一个字段。
+      //
+      // reports 同样只读自己提交的。「My reports」页只查自己，而举报内容是
+      // 别人写的帖子的副本加一段说明，没有理由让每个登录用户都能翻 ——
+      // 隐私政策里也写着只有提交者能读到它，规则不能比文案松。
+      // feedback 是唯一一个**客户端完全读不到**的集合。
+      //
+      // 这一行不是「顺手再收窄一点」，而是必须显式写出来：上面四个条件对
+      // feedback 全部成立，所以不排除它，任何登录用户都能读到所有人的反馈
+      // ——那里面有发件人的邮箱、照片和录音。作者自己也读不到，因为应用里
+      // 没有「我的反馈」列表页：发出去就是一条消息，不是社区内容。
+      //
+      // 反过来说，这条**必须**在改动 read 分支时一起检查：read 的默认行为是
+      // 「登录即可读」，将来新增任何带个人数据的集合，都得在这里点名排除。
+      // invite_redemptions 是邀请兑换账本，一行记「谁用了谁的码」。它必须能
+      // 被**双方**读到：兑的人要据此显示自己拿到的天数，出码的人要据此数出
+      // 自己带来了几位朋友。除此之外谁都读不到 —— 它带着两个 uid。
+      //
+      // 第一条 `docId == request.auth.uid` 不是冗余的简写，是**必须**的：
+      // 客户端读自己那一行用的是文档 id，而「我从没用过邀请码」意味着那一行
+      // **不存在**。文档不存在时 `resource` 是未定义的，于是下面两个
+      // `resource.data.…` 会让整个表达式求值失败 —— 规则一报错就是拒绝，所以
+      // 一个**从未兑换过的账号**读自己的空行会拿到 403，而不是「没有这一行」。
+      // 客户端只会看到「读失败」，于是每个新账号打开邀请页都是
+      // 「Could not check your invites」。让 id 等于自己先短路，缺行变成
+      // NOT_FOUND（客户端读作「没有」），而**别人**的缺行仍然被拒，
+      // 所以这一条也不构成「按 uid 探测谁没用过码」的枚举口子。
+      // invite_codes 从这一支里整个排除，它的读法见下面的 allow get。
+      allow read: if request.auth != null
+                  && (collection != 'users' || docId == request.auth.uid)
+                  && (collection != 'entitlements'
+                      || docId == request.auth.uid)
+                  && (collection != 'records'
+                      || resource.data.userId == request.auth.uid)
+                  && (collection != 'reports'
+                      || resource.data.reporterId == request.auth.uid)
+                  && (collection != 'invite_redemptions'
+                      || docId == request.auth.uid
+                      || resource.data.redeemerUid == request.auth.uid
+                      || resource.data.ownerUid == request.auth.uid)
+                  && collection != 'invite_codes'
+                  && collection != 'feedback';
+
+      // invite_codes：按码取值放行，按集合列举拒绝。
+      //
+      // 这一条**必须**单独写成 `allow get`，不能塞进上面 read 的分支里：
+      // `read` 同时覆盖 `list`，而能列举这个集合就等于把全站的邀请码一次
+      // 交出去 —— 每个码都能给别人加 3 天，等于谁都能发这个奖励。拆成
+      // get 与 list 两半，恰好是「有人告诉了我这个码」与「让我看看有哪些码」
+      // 之间的区别，也正是这个集合存在的理由：`users` 的读规则是
+      // 「只能读自己那一行」，所以家长拿到朋友的码之后，客户端没有任何
+      // 办法判断它是否存在，只能靠这里。
+      allow get: if request.auth != null && collection == 'invite_codes';
+
+      // 建：
+      //   - posts / comments / reports 走各自的字段级校验；
+      //   - users 只允许给自己建档案（见 isProfileCreate）；
+      //   - records 只允许给自己写日志（见 isRecordCreate）；
+      //   - feedback 只允许给自己写一条消息（见 isFeedbackCreate）；
+      //   - 其余集合一律不可建，**含 entitlements**（理由见下）。
+      //
+      // entitlements 必须永远不在这份名单里（D102）。
+      // 之前这里有一支兜底 `collection != 'posts' && ...`，等于「任何登录
+      // 用户可以创建 babybloom 下任意其他集合的文档」—— 客户端于是能在
+      // Admin SDK 首次写入**之前**抢先 create 一份 {tier:'vip', 无到期}，
+      // 把自己变成永久 VIP，而真正的购买记录会被它挡住。一支兜底分支放行
+      // 「未来所有集合」，就必然包括那个唯一不能放行的集合。
+      // 兜底换成显式白名单：新增集合要显式加进来，而不是默认放行。
+      //
+      // 加新集合时**两个方向都要看**：create 是显式白名单（默认拒绝），
+      // 而 read 是默认放行 —— 新增一个带个人数据的集合，光加白名单是不够的，
+      // 还得像 feedback 那样在 read 里点名排除。
+      allow create: if request.auth != null
+                    && (
+                         (collection == 'posts' && isPostCreate())
+                      || (collection == 'comments' && isCommentCreate())
+                      || (collection == 'reports' && isReportCreate())
+                      || (collection == 'users' && isProfileCreate())
+                      || (collection == 'records' && isRecordCreate())
+                      || (collection == 'feedback' && isFeedbackCreate())
+                      || (collection == 'invite_codes'
+                          && isInviteCodeCreate())
+                      || (collection == 'invite_redemptions'
+                          && isInviteRedemptionCreate())
+                    );
+
+      // 改：**没有** entitlements。权益由服务端（Admin SDK / 收据校验）写入，
+      // 客户端改一分都不行 —— 只读不写才是「伪造不了」的全部含义。
+      allow update: if request.auth != null
+                    && (
+                         (collection == 'posts' && isPostUpdate())
+                      || (collection == 'comments' && isCommentUpdate())
+                      || (collection == 'users' && isProfileUpdate())
+                      || (collection == 'records' && isRecordUpdate())
+                    );
+
+      // 删：仅作者本人可删自己的内容。
+      //
+      // invite_redemptions 的删除权只给兑码的人（redeemerUid）。这一条是
+      // 「删除账号」的一部分，而且它是**唯一一处一个人的删除会动到别人**
+      // 的地方：那一行正是出码人那 3 天的凭据，删掉它，对方的奖励在下一次
+      // 读账本时就少一天。之所以这么做，是因为留下的那个选项更糟 ——
+      // 一个要求被忘掉的账号，其 uid 还挂在一条记录里。这个取舍写进了隐私
+      // 政策，而不是让家长自己发现。
+      allow delete: if request.auth != null
+                    && (
+                         (collection == 'posts'
+                          && resource.data.userId == request.auth.uid)
+                      || (collection == 'comments'
+                          && resource.data.userId == request.auth.uid)
+                      || (collection == 'reports'
+                          && resource.data.reporterId == request.auth.uid)
+                      || (collection == 'users'
+                          && docId == request.auth.uid
+                          && resource.data.uid == request.auth.uid)
+                      || (collection == 'records'
+                          && resource.data.userId == request.auth.uid)
+                      || (collection == 'invite_codes'
+                          && resource.data.ownerUid == request.auth.uid)
+                      || (collection == 'invite_redemptions'
+                          && resource.data.redeemerUid == request.auth.uid)
+                    );
+
+      // ---- 字段级校验函数 ----
+
+      // 建帖：作者必须是自己，计数与治理字段必须是安全默认值。
+      //
+      // `likeCount` 是可选的：客户端把它当计算属性（likedByIds.length），
+      // 从不写进文档。早期版本要求它必须存在且为 0，导致正常发帖被 403 ——
+      // 规则要求的字段客户端根本不发。这里改成「若提供则必须为 0」，
+      // 既容忍客户端不写，也堵住预置高赞的刷量。
+      function isPostCreate() {
+        return request.resource.data.userId == request.auth.uid
+               && request.resource.data.commentCount == 0
+               && request.resource.data.status == 'published'
+               && request.resource.data.pinned == false
+               && request.resource.data.likedByIds == []
+               && (
+                    !('likeCount' in request.resource.data)
+                 || request.resource.data.likeCount == 0
+               );
+      }
+
+      function isCommentCreate() {
+        return request.resource.data.userId == request.auth.uid
+               && request.resource.data.status == 'published'
+               && request.resource.data.likedByIds == [];
+      }
+
+      function isReportCreate() {
+        return request.resource.data.reporterId == request.auth.uid
+               && request.resource.data.status == 'pending';
+      }
+
+      // 健康日志：建的时候必须写自己，且形状要对。
+      //
+      // 这里不满足于只校验 userId。集合是所有家长的日志共用一个命名空间，
+      // 如果形状随便写，它就成了「登录用户可用的任意 JSON 存储」——与这条
+      // 集合的用途无关，却要跟着这套规则一起维护。四个类型是客户端的全部
+      // 取值（见 RecordType），多一个都说明写入方不是这个 App。
+      function isRecordCreate() {
+        return request.resource.data.userId == request.auth.uid
+               && request.resource.data.type in ['feeding', 'sleep',
+                                                 'diaper', 'growth']
+               && request.resource.data.atMs is int
+               && request.resource.data.payload is map;
+      }
+
+      // 改自己的记录：归属不能挪到别人名下，形状不能变。
+      function isRecordUpdate() {
+        return resource.data.userId == request.auth.uid
+               && request.resource.data.userId == resource.data.userId
+               && request.resource.data.type in ['feeding', 'sleep',
+                                                 'diaper', 'growth']
+               && request.resource.data.atMs is int
+               && request.resource.data.payload is map;
+      }
+
+      // 反馈：家长写给我们的一条消息，可选带照片和录音。
+      //
+      // 字段形状不是形式主义：这个集合若只校验 userId，它就成了「登录用户
+      // 可用的任意 JSON 存储」—— 与「反馈」这件事无关，却要跟着这套规则一起
+      // 养，而且谁都能往里塞任意大小的内容。
+      //
+      // 校验的必须是**客户端实际写下的字段**。这里特别看最后一条之前的那几
+      // 行：文档里存的是 `createdAt`（Timestamp），**不是** `createdAtMs` ——
+      // 仓库层在写入前把后者换掉了（`firestore_feedback_repository.dart`）。
+      // 要求一个客户端从来不发的字段，结果就是每一条反馈都被 403 挡下，
+      // 而屏幕上只会说「发送失败」。isPostCreate 早期因为 likeCount 犯过
+      // 一模一样的错。
+      //
+      // audioUrl / platform 是可选键，所以条件里不出现：没有录音、拿不到平台
+      // 名时客户端根本不会写这两个键。
+      function isFeedbackCreate() {
+        return request.resource.data.userId == request.auth.uid
+               && request.resource.data.message is string
+               && request.resource.data.message.size() > 0
+               && request.resource.data.message.size() <= 2000
+               && request.resource.data.email is string
+               && request.resource.data.imageUrls is list
+               && request.resource.data.imageUrls.size() <= 3;
+      }
+
+      // 个人资料：apps/babybloom/users/{uid}
+      //
+      // 归属用「文档 id」和「文档里的 uid」两处一起锁：只查其中一个，
+      // 会留下「把自己的资料写进别人 id」或「往自己 id 里塞别人 uid」的口子。
+      //
+      // 之前 users 落在 create 的兜底分支里 —— 那个分支对非 posts/comments/
+      // reports 的集合不做任何归属校验，等于任何登录用户都能给任意 uid 建档；
+      // 而 update 又完全没放行 users，所以档案建了之后连昵称都改不了。
+      function isProfileCreate() {
+        return docId == request.auth.uid
+               && request.resource.data.uid == request.auth.uid;
+      }
+
+      // 改自己的资料：昵称/头像/邀请码/邮箱都可改，但归属不能变。
+      //
+      // `inviteCode` 在这里是可改的，而它正是下面 isInviteCodeCreate 用来
+      // 认「这个码是你的」的那个字段。能被改不是漏洞：改了只会换掉自己
+      // 以后能发的码，**改不到奖励的去向** —— 兑换行里记的 ownerUid 由码
+      // 文档钉住，而码文档一旦建好就不可改不可覆盖（update 分支没有它）。
+      function isProfileUpdate() {
+        return docId == request.auth.uid
+               && resource.data.uid == request.auth.uid
+               && request.resource.data.uid == resource.data.uid;
+      }
+
+      // 邀请码：apps/babybloom/invite_codes/{code}
+      //
+      // 两条约束，各堵一个口子：
+      //
+      // 1. `code == docId` —— 文档 id 就是码本身。缺了它，客户端可以往一个
+      //    id 里塞另一个码，「按码取值」取回来的就不是它。
+      // 2. `get(users/我).inviteCode == docId` —— 注册的码必须**就是自己
+      //    档案上那个码**。跨文档读在这里是必需的：没有它，任何登录用户都能
+      //    把别人的 uid 挂到自己编的码上，奖励发给谁就由写入方随便指了。
+      //
+      // 这个集合只允许建、不允许改：码一旦指向某个账号，就永远指向它。
+      function isInviteCodeCreate() {
+        return request.resource.data.code == docId
+               && request.resource.data.ownerUid == request.auth.uid
+               && request.resource.data.createdAtMs is int
+               && get(/databases/$(database)/documents/apps/babybloom/users/$(request.auth.uid))
+                    .data.inviteCode == docId;
+      }
+
+      // 兑换：apps/babybloom/invite_redemptions/{兑码人的 uid}
+      //
+      // docId 就是兑码人的 uid，所以「一个账号只能兑一次」是**地址的性质**，
+      // 而不是一条需要写对的规则：第二次写落在同一个文档上，被挡在 update
+      // 分支之外（update 里没有这个集合）。
+      //
+      // 四个条件缺一不可：
+      //   - 归属三处一致：docId、redeemerUid、登录身份；
+      //   - 码必须真实存在，且这一行记的 ownerUid 必须与码文档里的 ownerUid
+      //     一致 —— 这是**跨文档核对**，客户端说「这个码是他的」不算数；
+      //   - 不能兑自己的码；
+      //   - `redeemedAt == request.time`。所有奖励天数都是从这一行的时间戳
+      //     算起的（见 `stackedRewardExpiryMs`），所以这个值必须是服务端盖的
+      //     章。这里不是「接近服务端时间」的近似判断，而是**等于**：客户端
+      //     写的是 `serverTimestamp()`，规则要求它落在服务端的表上。少了这条，
+      //     一台把系统时间调到 2099 的手机能换到 73 年 VIP。
+      function isInviteRedemptionCreate() {
+        return docId == request.auth.uid
+               && request.resource.data.redeemerUid == request.auth.uid
+               && request.resource.data.code is string
+               && request.resource.data.ownerUid is string
+               && request.resource.data.redeemedAt == request.time
+               && request.resource.data.ownerUid != request.auth.uid
+               && get(/databases/$(database)/documents/apps/babybloom/invite_codes/$(request.resource.data.code))
+                    .data.ownerUid == request.resource.data.ownerUid;
+      }
+
+      // 作者改自己的帖子：可改正文/分类/月龄段，但计数、治理字段与
+      // 点赞名单一律锁定——否则作者可以借「编辑正文」之名清空 likedByIds，
+      // 把别人点的赞全部拔掉。
+      //
+      // 但「锁定」不能写成无条件相等：`likeCount` 是 likedByIds.length 的
+      // 计算属性、`createdAtMs` 的真实存储名是 createdAt（Timestamp），两者
+      // 客户端从不写进文档。读取一个不存在的键会让整条表达式求值失败，
+      // 于是 isPostUpdate() 落到只认点赞的那一支，表现就是「作者编辑自己
+      // 的帖子永远 403」——而这里本来写着允许编辑。用 unchanged() 表达
+      // 「两侧都没有，或两侧都有且相等」。
+      function unchanged(key) {
+        return (
+                 !(key in request.resource.data) && !(key in resource.data)
+               )
+               || (
+                 (key in request.resource.data)
+                 && (key in resource.data)
+                 && request.resource.data[key] == resource.data[key]
+               );
+      }
+
+      function isAuthorPostEdit() {
+        return resource.data.userId == request.auth.uid
+               && request.resource.data.userId == resource.data.userId
+               && unchanged('likeCount')
+               && unchanged('commentCount')
+               && unchanged('status')
+               && unchanged('pinned')
+               && unchanged('createdAtMs')
+               && request.resource.data.likedByIds.toSet()
+                    == resource.data.likedByIds.toSet();
+      }
+
+      // 点赞/取消：任何人（包括非作者）只能动 likedByIds 这一个字段，
+      // 且改动必须是「加入我自己」或「移除我自己」，一次只动一个 uid。
+      // 之前的写法只校验 hasOnly(['likedByIds'])，任何登录用户都能改任何
+      // 帖子的 likedByIds（塞满假 uid 刷赞），这里补上归属与增量校验。
+      //
+      // 用 Set 做集合差（Firestore Rules 的 Set 支持 toSet / difference）：
+      //   点赞 新 = 旧 ∪ {我}  → 新−旧 == {我} 且 旧−新 == {}
+      //   取消 新 = 旧 − {我}  → 旧−新 == {我} 且 新−旧 == {}
+      // 两条路径都只允许我自己的 uid 进出，杜绝刷赞与拔出他人点赞。
+      function isLikeToggle() {
+        let before = resource.data.likedByIds.toSet();
+        let after = request.resource.data.likedByIds.toSet();
+        return request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['likedByIds'])
+               && request.resource.data.likedByIds is list
+               && (
+                    (after.difference(before) == [request.auth.uid].toSet()
+                     && before.difference(after).size() == 0)
+                 || (before.difference(after) == [request.auth.uid].toSet()
+                     && after.difference(before).size() == 0)
+               );
+      }
+
+      // 评论计数：写/删一条评论后，客户端顺带把帖子文档的 commentCount ±1。
+      //
+      // 这是唯一允许非作者改动帖子文档的路径 —— 评论者通常不是帖主 ——
+      // 因此卡得很死：只能单独动 commentCount 这一个键，且必须是整数。
+      // 正文、分类、治理字段（status/pinned）与点赞名单一律动不了。
+      //
+      // 不用比较数值：`FieldValue.increment()` 是服务端变换，规则里的
+      // `request.resource.data` 看不到增量结果，所以只判「改了哪个键」。
+      // 代价如实记下：登录用户能把任意帖子的计数改成任意整数。计数是展示
+      // 数据、不是凭证，与点赞数同级；换取的是计数不会因一次丢包永久跑偏。
+      function isCommentCountChange() {
+        return request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['commentCount'])
+               && request.resource.data.commentCount is int;
+      }
+
+      function isPostUpdate() {
+        return isAuthorPostEdit() || isLikeToggle() || isCommentCountChange();
+      }
+
+      // 评论作者改自己的评论：正文字段锁定，计数、治理字段与点赞名单锁定。
+      function isAuthorCommentEdit() {
+        return resource.data.userId == request.auth.uid
+               && request.resource.data.userId == resource.data.userId
+               && unchanged('status')
+               && unchanged('createdAtMs')
+               && request.resource.data.likedByIds.toSet()
+                    == resource.data.likedByIds.toSet();
+      }
+
+      function isCommentUpdate() {
+        return isAuthorCommentEdit() || isLikeToggle();
+      }
+    }
+
+    // 应用元数据文档本身（apps/babybloom）：仅允许首次创建，
+    // 之后不可改写，避免被滥用。
+    match /apps/{appId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if false;
+    }
+  }
+}

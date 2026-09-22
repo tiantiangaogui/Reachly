@@ -1,0 +1,31 @@
+{
+  "url": "https://reachly-app.app.workbuddy.host/",
+  "PASS": false,
+  "dom": {
+    "flutterView": 1,
+    "glassPane": 1,
+    "sceneHost": 0,
+    "canvas": 0,
+    "semanticsPlaceholder": 1,
+    "bodyChildCount": 5,
+    "title": "reachly_app"
+  },
+  "runtimeErrors": [
+    {
+      "msg": "Uncaught ",
+      "name": "",
+      "file": "https://reachly-app.app.workbuddy.host/main.dart.js",
+      "line": 6342,
+      "col": 19,
+      "toString": "MissingPluginException(No implementation found for method getAll on channel plugins.flutter.io/shared_preferences)"
+    }
+  ],
+  "pageErrors": [
+    "Error"
+  ],
+  "failedRequests": [],
+  "semanticsText": "",
+  "localStorageKeys": [],
+  "localStorage": {},
+  "screenshot": "C:/project/Reachly/_verify/boot_cloud_live.png"
+}

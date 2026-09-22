@@ -1,0 +1,54 @@
+{
+  "uid": "\"16XpVpPsvvQv2zvo5HguQZ4J6yI2\"",
+  "writes": [
+    {
+      "method": "POST",
+      "status": 200,
+      "path": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "path": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    }
+  ],
+  "errors": [],
+  "results": [
+    {
+      "step": "L1 点击 Apple 登录",
+      "ok": true
+    },
+    {
+      "step": "L2 进入年龄门",
+      "ok": true
+    },
+    {
+      "step": "L3 进入权限页",
+      "ok": true
+    },
+    {
+      "step": "L4 落到首页",
+      "ok": true
+    },
+    {
+      "step": "L5 拿到 Firebase uid",
+      "ok": true
+    },
+    {
+      "step": "L6 Firebase Auth 持久化",
+      "ok": true
+    },
+    {
+      "step": "L7 结算页出现",
+      "ok": true
+    },
+    {
+      "step": "L8 云端写入发生",
+      "ok": true
+    },
+    {
+      "step": "L9 写入全部成功",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://reachly-app.app.workbuddy.host/?v=1789886275162",
+  "PASS": false,
+  "dom": {
+    "canvas": 0,
+    "glassPane": 1,
+    "sceneHost": 0,
+    "title": "Reachly"
+  },
+  "runtimeErrors": [
+    {
+      "msg": "unhandledrejection",
+      "toString": "TypeError: Failed to fetch dynamically imported module: https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js"
+    }
+  ],
+  "pageErrors": [
+    "Failed to fetch dynamically imported module: https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js"
+  ],
+  "failedRequests": [
+    "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2 :: net::ERR_FAILED",
+    "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js :: net::ERR_FAILED"
+  ],
+  "semanticsText": "",
+  "screenshot": "C:/project/Reachly/_verify/cloud_final.png"
+}

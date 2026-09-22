@@ -1,0 +1,19 @@
+PASS | G1 通话开始 | 00:025 min to goDaily HelloEndMuteCameraSpeaker
+  通话中，保持摄像头开启，等待 275 秒以达到 270 秒门槛...
+  [45s] 00:475 min to goDaily HelloEndMuteCameraSpeaker
+  [90s] 01:324 min to goDaily HelloEndMuteCameraSpeaker
+  [135s] 02:173 min to goDaily HelloEndMuteCameraSpeaker
+  [180s] 03:022 min to goDaily HelloEndMuteCameraSpeaker
+  [225s] 03:472 min to goDaily HelloEndMuteCameraSpeaker
+  [270s] 04:321 min to goDaily HelloEndMuteCameraSpeaker
+PASS | G2 结算页判定通过 | Call ended / 04:49 / You both stayed / Great connection / Quest completed! / Daily Hello with Tom — 4 min 49 sec / With / Tom / Duration / 4 min 49 sec / Type / Video call / QUEST CHECK / Call connected / 4:49 / Long enough
+  可见按钮: [{"t":"View reward 🎉\nView reward 🎉","y":796,"h":52},{"t":"Done","y":860,"h":48}]
+PASS | G3 奖励页渲染 Ember/XP | +10 Ember / +20 XP earned / Balance / 10 Ember · 20 XP / 🏆
+New badge unlocked! Tap to see / Awesome! 🎉
+Awesome! 🎉
+PASS | G4 徽章解锁页 | ACHIEVEMENT UNLOCKED / 👋 / First Light / Complete your very first video call / ✨ / Reward earned / +50 Ember · +80 XP / Nice! 🎊
+
+===== RUNTIME ERRORS =====
+(none)
+
+SCORE pass=4/4

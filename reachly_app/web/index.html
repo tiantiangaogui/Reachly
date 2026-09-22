@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Reachly — stay close to the people who matter.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Reachly">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Reachly</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <!-- Agora Web SDK 4.24.8：Web 端音视频直连它（挂 window.AgoraRTC），
+       由本站 vendor/ 自托管，避免依赖 download.agora.io 外网。
+       缺了它 Web 端通话会降级为「能力不可用」提示（不是白屏）。
+       历史：此前引入的是 iris 桥接脚本 vendor/iris-web-rtc.js
+       （agora_rtc_engine 的 alpha Web 后端），因渲染缺陷弃用。 -->
+  <script src="vendor/AgoraRTC_N-4.24.8.js"></script>
+  <script>
+    // 用本站托管的 Firebase JS SDK 预填全局变量。
+    // firebase_core_web 检测到 firebase_core 已存在时会跳过从 gstatic 拉取。
+    window.__firebaseSdkReady = (async () => {
+      const [core, auth, firestore] = await Promise.all([
+        import("./firebase/firebase-app.js"),
+        import("./firebase/firebase-auth.js"),
+        import("./firebase/firebase-firestore-pipelines.js"),
+      ]);
+      window.firebase_core = core;
+      window.firebase_auth = auth;
+      window.firebase_firestore = firestore;
+    })();
+  </script>
+  <script>
+    // 由 Flutter 加载器读取的构建配置：canvaskit 指向本地目录。
+    {{flutter_js}}
+    {{flutter_build_config}}
+    window.__firebaseSdkReady.then(() => {
+      _flutter.loader.load({
+        config: { canvasKitBaseUrl: "canvaskit/" }
+      });
+    });
+  </script>
+</body>
+</html>

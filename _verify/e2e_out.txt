@@ -1,0 +1,28 @@
+
+########## A ##########
+create camera : YES
+推视频轨      : NO
+onUserJoined  : YES
+远端首帧      : NO
+Waiting 占位  : NO
+渲染节点      : ["DIV#agora_rtc_engine/AgoraSurfaceView_0 0x0","DIV#agora_rtc_engine/AgoraSurfaceView_1 0x0"]
+日志:
+   17:00:36:987 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; create camera video success, trackId: track-cam-63becc82
+   [RTC] 本地预览开启失败（不影响发送视频）：AgoraRtcException(-1, null)
+   [RTC] joined channel=reachly_ftom_20260920 uid=2022048515
+   17:00:37:839 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-ff0c7] Publish success, id track-mic-5a3f7369
+   [RTC] remote user joined uid=1620642564
+
+########## B ##########
+create camera : YES
+推视频轨      : YES
+onUserJoined  : YES
+远端首帧      : NO
+Waiting 占位  : NO
+渲染节点      : ["DIV#agora_rtc_engine/AgoraSurfaceView_0 0x0","DIV#agora-video-player-track-cam-f5e4a0b9 0x0","VIDEO#video_track-cam-f5e4a0b9 2x2","DIV#agora_rtc_engine/AgoraSurfaceView_1 0x0"]
+日志:
+   17:00:37:181 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; create camera video success, trackId: track-cam-f5e4a0b9
+   [RTC] joined channel=reachly_ftom_20260920 uid=1620642564
+   [RTC] remote user joined uid=2022048515
+   17:00:38:368 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-bda1f] Publish success, id track-mic-dbf5a0eb
+   17:00:38:451 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-bda1f] Publish success, id track-cam-f5e4a0b9

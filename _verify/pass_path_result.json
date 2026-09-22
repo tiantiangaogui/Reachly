@@ -1,0 +1,77 @@
+{
+  "uid": "tC2E9fp76fbAhYnTqamT9aOwXi43",
+  "callSeconds": 320,
+  "writes": [
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Write/channel"
+    }
+  ],
+  "errors": [],
+  "results": [
+    {
+      "step": "P1 点击 Apple 登录",
+      "ok": true
+    },
+    {
+      "step": "P2 落到首页",
+      "ok": true
+    },
+    {
+      "step": "P3 拿到 Firebase uid",
+      "ok": true
+    },
+    {
+      "step": "P4 进入通话页",
+      "ok": true
+    },
+    {
+      "step": "P5 结算页出现",
+      "ok": true
+    },
+    {
+      "step": "P6 云端写入发生",
+      "ok": true
+    },
+    {
+      "step": "P7 写入全部成功",
+      "ok": true
+    }
+  ]
+}

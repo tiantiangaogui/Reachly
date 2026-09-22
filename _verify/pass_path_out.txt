@@ -1,0 +1,25 @@
+PASS | P1 点击 Apple 登录 | 已点击
+PASS | P2 落到首页 | Good afternoon / Friend 👋 / Lv 1 / Call now / Friends to call / See all
+PASS | P3 拿到 Firebase uid | uid=A4PdY14DcOPVMfZUiORRCaojI293
+PASS | P4 进入通话页 | Starting video call / Tom / Video · Daily Hello quest / Cancel / Connect
+  通话中，跑满 320 秒后挂断（达标，触发 settleCall）...
+    ... 40s
+    ... 80s
+    ... 120s
+    ... 160s
+    ... 200s
+    ... 240s
+    ... 280s
+    ... 320s
+PASS | P5 结算页出现 | Call ended / 05:23 / You both stayed / Great connection / Quest completed! / Daily Hello with Tom — 5 min 23 sec / With / Tom / Duration / 5 min 23 sec / Type / Video call
+
+===== Firestore 写请求 =====
+  总计 11 次写请求, HTTP 200
+PASS | P6 云端写入发生 | 11 次
+PASS | P7 写入全部成功 | 200
+
+===== RUNTIME ERRORS =====
+(none)
+
+SCORE pass=7/7
+UID_FOR_ASSERT=A4PdY14DcOPVMfZUiORRCaojI293

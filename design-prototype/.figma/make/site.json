@@ -1,0 +1,10 @@
+{
+  "description": "Create visually appealing product pages using guided design prompts, enhancing user experience and boosting online sales for e-commerce businesses.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

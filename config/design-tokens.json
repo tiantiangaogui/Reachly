@@ -1,0 +1,145 @@
+{
+  "$schema": "https://example.com/reachly/schemas/design-tokens.schema.json",
+  "version": 1,
+  "generated_at": "2026-09-18",
+  "brand": {
+    "name": "Reachly",
+    "tagline_en": "Turn 'we should catch up' into an actual call.",
+    "visual_keywords": ["warm", "authentic", "light", "non-addictive", "cozy", "breathable", "warm minimalism"],
+    "anti_keywords": ["cold blue/purple feed-app palette", "dark gaming neon", "cluttered density"]
+  },
+  "canvas": {
+    "device": "iPhone 15 Pro",
+    "pt_width": 393,
+    "pt_height": 852,
+    "scale": 3,
+    "px_width": 1179,
+    "px_height": 2556,
+    "safe_top_pt": 59,
+    "safe_bottom_pt": 34,
+    "tab_bar_height_pt": 49,
+    "note": "所有设计图以 iPhone 15 Pro 为基准；其它机型按同一 Safe Area 与 4pt 网格缩放。"
+  },
+  "colors": {
+    "light": {
+      "primary": "#FF7A45",
+      "primary_soft": "#FFE3D4",
+      "secondary": "#7BA05B",
+      "secondary_soft": "#E4EDDD",
+      "background": "#F5F2EE",
+      "surface": "#FFFFFF",
+      "surface_alt": "#EFEBE4",
+      "ink": "#2B2622",
+      "ink_secondary": "#6B645E",
+      "ink_tertiary": "#9A928A",
+      "stroke": "#E6E0D8",
+      "success": "#3E8E5A",
+      "danger": "#D64545",
+      "warning": "#E8A33D",
+      "info": "#4A7BA6",
+      "streak_gradient": ["#FFB35C", "#FF7A45", "#F0453B"],
+      "ember": "#FF7A45",
+      "bond_acquaintance": "#8A827A",
+      "bond_friend": "#7BA05B",
+      "bond_close": "#F5A623",
+      "bond_best": "#FF6B6B",
+      "bond_soul": ["#A56BFF", "#FF7A45"]
+    },
+    "dark": {
+      "primary": "#FF8A5C",
+      "primary_soft": "#4A2E20",
+      "secondary": "#8FB573",
+      "secondary_soft": "#2A3422",
+      "background": "#1C1A18",
+      "surface": "#262321",
+      "surface_alt": "#2E2A27",
+      "ink": "#F2EDE8",
+      "ink_secondary": "#A89F96",
+      "ink_tertiary": "#7A726A",
+      "stroke": "#3A3531",
+      "success": "#5FB87E",
+      "danger": "#E2685F",
+      "warning": "#EBB458",
+      "info": "#6C9CC4",
+      "streak_gradient": ["#FFC27A", "#FF8A5C", "#F2554B"],
+      "ember": "#FF8A5C",
+      "bond_acquaintance": "#8A827A",
+      "bond_friend": "#8FB573",
+      "bond_close": "#F5B64A",
+      "bond_best": "#FF7A7A",
+      "bond_soul": ["#B487FF", "#FF8A5C"]
+    }
+  },
+  "typography": {
+    "family_ios": "SF Pro",
+    "fallback": "Roboto",
+    "numerals": "SF Pro with tabular figures (timers, counters, durations)",
+    "scale": [
+      { "name": "display", "size_pt": 34, "weight": "bold" },
+      { "name": "title1", "size_pt": 28, "weight": "bold" },
+      { "name": "title2", "size_pt": 22, "weight": "semibold" },
+      { "name": "title3", "size_pt": 20, "weight": "semibold" },
+      { "name": "headline", "size_pt": 17, "weight": "semibold" },
+      { "name": "body", "size_pt": 17, "weight": "regular" },
+      { "name": "subhead", "size_pt": 15, "weight": "regular" },
+      { "name": "footnote", "size_pt": 13, "weight": "regular" },
+      { "name": "caption", "size_pt": 12, "weight": "regular" },
+      { "name": "caption2", "size_pt": 11, "weight": "regular" }
+    ],
+    "weights": ["regular", "medium", "semibold", "bold"]
+  },
+  "spacing": {
+    "unit_pt": 4,
+    "scale_pt": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64],
+    "page_margin_pt": 20,
+    "card_padding_pt": 20
+  },
+  "radius_pt": {
+    "sm": 12,
+    "md": 16,
+    "lg": 20,
+    "xl": 28,
+    "full": 999
+  },
+  "shadows": [
+    { "name": "card", "x": 0, "y": 8, "blur": 24, "color": "rgba(43,38,34,0.10)" },
+    { "name": "elevated", "x": 0, "y": 16, "blur": 32, "color": "rgba(43,38,34,0.14)" }
+  ],
+  "icons": {
+    "style": "linear rounded",
+    "stroke_pt": 1.8,
+    "corner_rounding": true,
+    "base_size_pt": 24,
+    "sf_symbols_priority": ["flame.fill", "person.2.fill", "video.fill", "rosette", "person.crop.circle", "phone.arrow.up.right.fill", "mic.fill", "camera.fill", "speaker.wave.2.fill", "ellipsis.circle.fill"]
+  },
+  "illustration": {
+    "style": "warm flat with soft gradients, rounded organic shapes, friendly minimal faces, cozy human connection theme",
+    "palette": ["#FF7A45", "#FFB35C", "#7BA05B", "#F5F2EE", "#6B645E"]
+  },
+  "motion": {
+    "standard_ms": 300,
+    "page_transition_ms": 400,
+    "reward_celebration_max_ms": 1200,
+    "easing": "easeOutCubic"
+  },
+  "accessibility": {
+    "contrast_min": "4.5:1",
+    "touch_target_min_pt": 44,
+    "dynamic_type_max": "XXXL",
+    "voiceover": true
+  },
+  "components": [
+    { "name": "tab_bar", "height_pt": 49, "icon_size_pt": 26, "center_call_button_diameter_pt": 56, "radius_pt": 999 },
+    { "name": "quest_card_main", "height_pt": 168, "radius_pt": 20 },
+    { "name": "quest_card_side", "height_pt": 96, "radius_pt": 16 },
+    { "name": "friend_card", "height_pt": 72, "avatar_pt": 48, "radius_pt": 16 },
+    { "name": "button_primary", "height_pt": 52, "radius_pt": 26, "padding_h_pt": 24 },
+    { "name": "button_secondary", "height_pt": 48, "radius_pt": 24, "padding_h_pt": 20 },
+    { "name": "call_control_button", "diameter_pt": 56, "hangup_pt": 64, "radius_pt": 999 },
+    { "name": "badge_display", "diameter_pt": 72, "states": ["locked", "unlocked", "luminescent"] },
+    { "name": "avatar", "diameter_pt": 48, "online_dot_pt": 12, "ring_pt": 2 },
+    { "name": "streak_flame", "height_pt": 32 },
+    { "name": "snackbar", "height_pt": 52, "radius_pt": 14 },
+    { "name": "sheet_handle", "width_pt": 36, "height_pt": 5 }
+  ]
+}

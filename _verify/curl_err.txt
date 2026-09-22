@@ -1,0 +1,4 @@
+*   Trying 127.0.0.1:8787...
+* connect to 127.0.0.1 port 8787 from 0.0.0.0 port 62981 failed: Connection refused
+* Failed to connect to 127.0.0.1:8787 after 2043 ms: Could not connect to server
+* closing connection #0

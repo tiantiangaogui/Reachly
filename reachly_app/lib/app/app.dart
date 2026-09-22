@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+import '../features/call/call_overlay.dart';
+import 'router.dart';
+import 'theme/theme.dart';
+
+/// 应用根组件：MaterialApp + go_router + 全局通话覆盖层。
+///
+/// ## 为什么在 `builder` 里挂 `CallOverlay`
+///
+/// `MaterialApp.builder` 拿到的 child 是**整个 Navigator**（含所有路由页）。
+/// 把覆盖层套在这里，它就在所有页面**之上**，且与路由表完全解耦：
+/// 新增页面、改路由结构都不需要动这里。反过来，如果用 `GoRoute` 实现
+/// 来电页，就只能盖住路由栈里位于它下面的页面 —— 底部 tab bar、
+/// 二级设置页、shell branch 都可能露出来。
+///
+/// 另外，来电必须能在**任何**页面被收到，包括用户根本没打开过通话中心
+/// 的情况。覆盖层挂在根部 = 订阅从 App 启动就存在。
+///
+/// ## 代价：`builder` 的 context 在 Navigator 之上
+///
+/// `WidgetsApp` 的构建顺序是 `Builder(context) → builder(context, routing)`，
+/// 即 `builder` 收到的 context 是 `Router` 的**父级**。所以覆盖层里
+/// `context.go(...)` 会抛 `No GoRouter found in context`。
+/// 需要从覆盖层导航时必须用 [reachlyNavigatorKey]（已传给 routerConfig）。
+class ReachlyApp extends StatelessWidget {
+  const ReachlyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'Reachly',
+      debugShowCheckedModeBanner: false,
+      theme: ReachlyTheme.light(),
+      darkTheme: ReachlyTheme.dark(),
+      themeMode: ThemeMode.system,
+      routerConfig: createRouter(),
+      builder: (BuildContext context, Widget? child) {
+        // child 理论上非空（Router 一定提供），null 时退化成空盒子
+        // 而不是让整个 App 崩掉。
+        return CallOverlay(child: child ?? const SizedBox.shrink());
+      },
+    );
+  }
+}

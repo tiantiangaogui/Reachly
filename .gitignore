@@ -1,0 +1,63 @@
+# ============================================================
+# Reachly .gitignore
+# 原则：源码/文档/脚本入库；构建产物、验证截图、**一切密钥** 绝不入库
+# ============================================================
+
+# ── 密钥与证书（绝不入库）─────────────────────────────────
+# _deploy/.env 里有真实的 AGORA_APP_CERTIFICATE
+**/.env
+!**/.env.example
+*.p8
+*.p12
+*.pem
+*.keystore
+*.jks
+*serviceAccount*.json
+*service-account*.json
+
+# ── Flutter / Dart 构建产物 ────────────────────────────────
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/*.iml
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+.dart_tool/
+
+# ── Node ──────────────────────────────────────────────────
+**/node_modules/
+
+# ── 部署工作区 _deploy/（42M 构建产物 + .env，可按 DEPLOY_WEB.md 重建）
+# 只保留部署脚手架 4 件套，其余一律不入库
+_deploy/*
+!_deploy/package.json
+!_deploy/README.md
+!_deploy/.gitignore
+!_deploy/.env.example
+
+# ── 交付包 _delivery/（zip + 解包副本，可用 _tools/build_delivery.py 重建）
+_delivery/
+
+# ── 验证产物（截图 / 被比对的构建副本；验证脚本 .js 保留入库）
+_verify/*.png
+_verify/screenshots/
+_verify/live/
+_verify/served_local.js
+_verify/served_live.js
+
+# ── Puppeteer 临时用户资料目录（每次跑验证脚本都会生成，单个可达 100MB）
+chrome-profile*/
+**/chrome-profile*/
+
+# ── 日志与缓存 ────────────────────────────────────────────
+*.log
+_tools/.last_bundle_hash
+
+# ── 系统/编辑器 ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

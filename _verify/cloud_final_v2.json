@@ -1,0 +1,18 @@
+{
+  "url": "https://reachly-app.app.workbuddy.host/?v=1789886820340",
+  "PASS": true,
+  "dom": {
+    "canvas": 0,
+    "glassPane": 1,
+    "sceneHost": 0,
+    "title": "Reachly"
+  },
+  "runtimeErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2 :: net::ERR_FAILED",
+    "https://fonts.gstatic.com/s/a/1306435ed883e4a1e6dad370e6d035955da71f4df9c07ca192833f7cb58a18d7.ttf :: net::ERR_FAILED"
+  ],
+  "semanticsText": "Reachly Stay close to who matters Welcome Turn \"we should catch up\" into an actual call. Continue with Apple By continuing you agree to our Terms of Service and Privacy Policy. Reachly is intended for people 13 and older.",
+  "screenshot": "C:/project/Reachly/_verify/cloud_final_v2.png"
+}

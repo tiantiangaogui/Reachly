@@ -1,0 +1,14 @@
+{
+  "name": "reachly-agora-token-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reachly 的 Agora RTC 入会 token 签发服务（官方 AgoraDynamicKey 实现）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {}
+}

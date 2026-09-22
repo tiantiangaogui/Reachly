@@ -1,0 +1,52 @@
+=== 入会时序（关键事件）===
+  0 --- clicked Connect: {"x":279,"y":837.5}
+  1 [16:23:08:331][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_initialize_0320339","data":"{\"context\":{\"appId\":\"c83e644f0ca8412ca4299f6fed96222e\"}}","data_size":56,"result":"","length":[],"buffer_count":0}
+  2 [16:23:08:336][Iris log]:[callIrisApiAsync][result] RtcEngine_initialize_0320339 ret 0
+  3 [16:23:08:336][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_setAppType","data":"{\"appType\":4}","data_size":13,"result":"","length":[],"buffer_count":0}
+  4 [16:23:08:337][Iris log]:[callIrisApiAsync][result] RtcEngine_setAppType ret 0
+  5 [16:23:08:337][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_registerEventHandler_5fc0465","data":"{}","data_size":2,"result":"","length":[1],"buffer_count":1}
+  6 [16:23:08:338][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_enableAudio","data":"{}","data_size":2,"result":"","length":[],"buffer_count":0}
+  7 [16:23:08:340][Iris log]:[callIrisApiAsync][result] RtcEngine_registerEventHandler_5fc0465 ret 0
+  8 [16:23:08:340][Iris log]:[callIrisApiAsync][result] RtcEngine_enableAudio ret 0
+  9 [16:23:08:340][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_enableVideo","data":"{}","data_size":2,"result":"","length":[],"buffer_count":0}
+ 10 [16:23:08:341][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_startPreview_4fd718e","data":"{\"sourceType\":0}","data_size":16,"result":"","length":[],"buffer_count":0}
+ 11 [16:23:08:342][Iris log]:[callIrisApiAsync][result] RtcEngine_enableVideo ret 0
+ 12 [16:23:08:371][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_setupLocalVideo_acc9c38","data":"{\"canvas\":{\"uid\":0,\"view\":\"agora_rtc_engine/AgoraSurfaceView_0\"}}","data_size":65,"result":"","length":[1],"buffer_count":1}
+ 13 [16:23:08:371][Iris log]:[callIrisApiAsync][result] RtcEngine_setupLocalVideo_acc9c38 ret 0
+ 14 [16:23:08:711][Iris log]:[callIrisApiAsync][result] RtcEngine_startPreview_4fd718e ret -1
+ 15 [RTC] 视频启用失败，降级为音频：AgoraRtcException(-1, null)
+ 16 [16:23:08:713][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_enableLocalVideo_5039d15","data":"{\"enabled\":false}","data_size":17,"result":"","length":[],"buffer_count":0}
+ 17 [16:23:08:714][Iris log]:[callIrisApiAsync][result] RtcEngine_enableLocalVideo_5039d15 ret 0
+ 18 [16:23:08:714][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_muteLocalVideoStream_5039d15","data":"{\"mute\":true}","data_size":13,"result":"","length":[],"buffer_count":0}
+ 19 [16:23:08:715][Iris log]:[callIrisApiAsync][result] RtcEngine_muteLocalVideoStream_5039d15 ret 0
+ 20 [16:23:08:715][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_setClientRole_3426fa6","data":"{\"role\":1,\"options\":null}","data_size":25,"result":"","length":[],"buffer_count":0}
+ 21 [16:23:08:716][Iris log]:[callIrisApiAsync][result] RtcEngine_setClientRole_3426fa6 ret 0
+ 22 [16:23:08:716][Iris log]:[callIrisApiAsync][start] {"event":"RtcEngine_joinChannel_cdbb747","data":"{\"token\":\"007eJxTYBArua16cYNQL3f0tXflpcr8Yc2Pih8I/vHKEk1+depw6SIFhmQL41QzE5M0g+RECxNDo+REEyNLyzSztNQUSzMjI6PUN9PXZwnwMTA8uK/AyMjAyMDCwMgA4jOBSWYwyQImZRiKUhOT
+ 23 16:23:08:718 Agora-SDK [DEBUG]: color: #64B5F6; [lock-client-publish-5] is created.
+ 24 16:23:08:857 Agora-SDK [DEBUG]: color: #64B5F6; Using remote candidate from AP 157.148.128.171:4706
+ 25 [RTC] joined channel=reachly_ftom_20260920_ec0e64 uid=2022048515
+ 26 [16:23:08:860][Iris debug]:publishTrack track-mic-5dc476eb
+ 27 16:23:08:860 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-284d4] Publishing tracks, id track-mic-5dc476eb
+ 28 16:23:08:860 Agora-SDK [DEBUG]: color: #64B5F6; [lock-client-publish-5] is locked, current queue 1.
+ 29 16:23:08:863 Agora-SDK [DEBUG]: color: #64B5F6; [client-284d4] publish high stream
+ 30 16:23:08:864 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 2. From P2PChannel.publish
+ 31 16:23:08:881 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-284d4] [pc-1] selectedcandidatepairchange: local {"candidateType":"prflx","protocol":"udp"}, remote {"candidateType":"host","protocol":"udp","address":"157.148.128.171","port":4706} )
+ 32 16:23:08:894 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.publish
+ 33 16:23:08:894 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-284d4] Publish success, id track-mic-5dc476eb
+ 34 16:23:08:894 Agora-SDK [DEBUG]: color: #64B5F6; [lock-client-publish-5] is not locked, current queue 0.
+ 35 [16:23:08:895][Iris log]:[callIrisApiAsync][result] RtcEngine_joinChannel_cdbb747 ret 0
+ 36 16:23:09:63 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-284d4] [p2pId: 1]: P2PConnection.SelectedRemoteCandidateChanged({"candidateType":"unknown","address":"unknown","port":0,"protocol":"unknown"} -> {"candidateType":"host","address":"157.148
+ 37 16:23:11:853 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 1. From P2PChannel.updateRemoteRTPCapabilities
+ 38 16:23:11:854 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is locked, current queue 1. From P2PConnection.updateRemoteRTPCapabilities
+ 39 16:23:11:854 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.updateRemoteRTPCapabilities
+ 40 16:23:11:854 Agora-SDK [DEBUG]: color: #64B5F6; codecs has not changed, no need to updateRemoteCodec, codecs: av1,h265,h264,vp9,vp8
+ 41 16:23:11:854 Agora-SDK [DEBUG]: color: #64B5F6; [P2PConnection] updateRemoteRTPCapabilities no need to exchange SDP.
+ 42 16:23:11:854 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is not locked, current queue 0. From P2PConnection.updateRemoteRTPCapabilities
+ 43 16:23:11:854 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 1. From P2PChannel.updateRemoteRTPCapabilities
+ 44 16:23:11:855 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is locked, current queue 1. From P2PConnection.updateRemoteRTPCapabilities
+ 45 16:23:11:855 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.updateRemoteRTPCapabilities
+ 46 16:23:11:855 Agora-SDK [DEBUG]: color: #64B5F6; codecs has not changed, no need to updateRemoteCodec, codecs: av1,h265,h264,vp9,vp8
+ 47 16:23:11:855 Agora-SDK [DEBUG]: color: #64B5F6; [P2PConnection] updateRemoteRTPCapabilities no need to exchange SDP.
+ 48 16:23:11:855 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is not locked, current queue 0. From P2PConnection.updateRemoteRTPCapabilities
+
+=== 页面异常 === []

@@ -1,0 +1,55 @@
+
+########## peerA ##########
+--- UI ---
+  [] 00:16
+  [] —
+  [] 5 min to go
+  [] Daily Hello
+  [] Waiting for video
+  [button] Mute
+  [button] Camera
+  [button] End
+  [button] Speaker
+--- Agora/TSC 日志（末尾 12 条）---
+  16:22:08:591 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 1. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:592 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is locked, current queue 1. From P2PConnection.updateRemoteRTPCapabilities
+  16:22:08:592 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:592 Agora-SDK [DEBUG]: color: #64B5F6; codecs has not changed, no need to updateRemoteCodec, codecs: av1,h265,h264,vp9,vp8
+  16:22:08:592 Agora-SDK [DEBUG]: color: #64B5F6; [P2PConnection] updateRemoteRTPCapabilities no need to exchange SDP.
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is not locked, current queue 0. From P2PConnection.updateRemoteRTPCapabilities
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 1. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is locked, current queue 1. From P2PConnection.updateRemoteRTPCapabilities
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; codecs has not changed, no need to updateRemoteCodec, codecs: av1,h265,h264,vp9,vp8
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; [P2PConnection] updateRemoteRTPCapabilities no need to exchange SDP.
+  16:22:08:593 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is not locked, current queue 0. From P2PConnection.updateRemoteRTPCapabilities
+--- 异常 --- []
+
+########## peerB ##########
+--- UI ---
+  [] 00:16
+  [] —
+  [] 5 min to go
+  [] Daily Hello
+  [] Waiting for video
+  [button] Mute
+  [button] Camera
+  [button] End
+  [button] Speaker
+--- Agora/TSC 日志（末尾 12 条）---
+  16:22:08:400 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 1. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:401 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is locked, current queue 1. From P2PConnection.updateRemoteRTPCapabilities
+  16:22:08:401 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:401 Agora-SDK [DEBUG]: color: #64B5F6; codecs has not changed, no need to updateRemoteCodec, codecs: av1,h265,h264,vp9,vp8
+  16:22:08:401 Agora-SDK [DEBUG]: color: #64B5F6; [P2PConnection] updateRemoteRTPCapabilities no need to exchange SDP.
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is not locked, current queue 0. From P2PConnection.updateRemoteRTPCapabilities
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is locked, current queue 1. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is locked, current queue 1. From P2PConnection.updateRemoteRTPCapabilities
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PChannel-mutex-10] is not locked, current queue 0. From P2PChannel.updateRemoteRTPCapabilities
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; codecs has not changed, no need to updateRemoteCodec, codecs: av1,h265,h264,vp9,vp8
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; [P2PConnection] updateRemoteRTPCapabilities no need to exchange SDP.
+  16:22:08:402 Agora-SDK [DEBUG]: color: #64B5F6; [lock-P2PConnection-mutex-11] is not locked, current queue 0. From P2PConnection.updateRemoteRTPCapabilities
+--- 异常 --- []
+
+RESULT tracksA=PASS tracksB=PASS
+A 是否还显示 Waiting for video: YES（未收到远端）

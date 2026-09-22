@@ -1,0 +1,21 @@
+A 入会后日志: ["[RTC] 视频启用失败，降级为音频：AgoraRtcException(-1, null)","[RTC] joined channel=reachly_ftom_20260920_8f4649 uid=964114004","16:33:07:183 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-204b5] Publish success, id track-mic-b19235ca"]
+
+########## A ##########
+RTC 日志: [
+ "[RTC] 视频启用失败，降级为音频：AgoraRtcException(-1, null)",
+ "[RTC] joined channel=reachly_ftom_20260920_8f4649 uid=964114004",
+ "16:33:07:183 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-204b5] Publish success, id track-mic-b19235ca"
+]
+UI: ["00:52","—","5 min to go","Daily Hello","Waiting for video","Mute","Camera","End","Speaker"]
+收到 onUserJoined: NO
+仍显示 Waiting: YES
+
+########## B ##########
+RTC 日志: [
+ "[RTC] 视频启用失败，降级为音频：AgoraRtcException(-1, null)",
+ "[RTC] joined channel=reachly_ftom_20260920_eb38dc uid=964114004",
+ "16:33:43:104 Agora-SDK [INFO]: color: #1E88E5; font-weight: bold; [client-e8142] Publish success, id track-mic-e3bd9f4e"
+]
+UI: ["00:15","—","5 min to go","Daily Hello","Waiting for video","Mute","Camera","End","Speaker"]
+收到 onUserJoined: NO
+仍显示 Waiting: YES

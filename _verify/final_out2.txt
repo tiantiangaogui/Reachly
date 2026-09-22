@@ -1,0 +1,14 @@
+
+########## A ##########
+加入: ["[RTC] joined channel=reachly_ftom_20260920 uid=2022048515"]
+onUserJoined: YES
+first frame : NO
+Waiting 占位: NO（已绑远端）
+UI: ["00:20","5 min to go","Daily Hello","—","End","Mute","Camera","Speaker"]
+
+########## B ##########
+加入: ["[RTC] joined channel=reachly_ftom_20260920 uid=1620642564"]
+onUserJoined: YES
+first frame : NO
+Waiting 占位: NO（已绑远端）
+UI: ["00:20","5 min to go","Daily Hello","—","End","Mute","Camera","Speaker"]

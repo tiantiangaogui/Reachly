@@ -1,0 +1,19 @@
+{
+  "streak_3": true,
+  "streak_60": true,
+  "streak_30": true,
+  "streak_100": true,
+  "deep_1h": true,
+  "deep_10h": true,
+  "deep_50h": true,
+  "deep_500h": true,
+  "bond_10": true,
+  "bond_50": true,
+  "bond_100": true,
+  "connector_5": true,
+  "connector_25": true,
+  "connector_50": true,
+  "early_bird": true,
+  "night_owl": true,
+  "lucky_7": true
+}

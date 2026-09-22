@@ -1,0 +1,386 @@
+    // ------------------------------------------------------------------
+    // Reachly 收严规则  [2026-09-20]
+    //
+    // 背景：Reachly 的数据挂在 apps/reachly/{collection}/{docId}，
+    //   上面那条通用策略（appId != 'babybloom' → 登录即可读写）对它生效。
+    //   那条策略是为了不误伤 StoryForge 等旧应用而留的，对 Reachly 来说
+    //   意味着「任何登录用户能读能写所有人的数据」——包括别人的通话记录、
+    //   成就进度和账号统计。这一段把它收回来。
+    //
+    // 写法铁律（实测踩过）：
+    //   全部用**完整路径** match，例如 match /apps/reachly/quests/{questId}，
+    //   **不要**先写父段 match /apps/reachly/{collection}/{docId} 再在里面
+    //   嵌子段。父段路径里的 {collection}/{docId} 会把 quests/daily_hello
+    //   整个吃掉，子段的 allow 根本不参与求值 —— 表现是「语法合法、
+    //   编译通过、但任何读都 403」。用 firebaserules:test 最小对照可复现：
+    //     父段+子段 → FAILURE，完整路径 → SUCCESS。
+    //
+    // 原则：
+    //   1. 模板集合（quests / achievements）对所有登录用户只读；
+    //      客户端不能改数值 —— 改了就能自己给自己发奖励。
+    //   2. 用户私有集合按 uid 归属，且 docId 必须内嵌自己的 uid。
+    //      不只看字段，也看 docId —— 字段可以伪造，docId 在 create 时由
+    //      客户端指定，两者都校验才能防住「写一行 uid 是我的、id 是别人的」。
+    //   3. counters 只允许递增（防倒拨频控绕过每日上限）。
+    //   4. reports 只增不改不删 —— 举报是给别人看的证据，
+    //      提交者事后编辑它等于篡改记录。
+    //   5. friendships 涉及两个 uid，客户端只读；写入留给未来的服务端。
+    //   6. 最后用一条完整路径的兜底把未点名集合拒掉（fail-closed）。
+    //
+    // 排查提示：Firestore 缺复合索引时也返回 PERMISSION_DENIED，
+    //   与规则拒绝长得一样。先看客户端打印的真实异常再回来动规则。
+    // ------------------------------------------------------------------
+
+    // ---- 模板：登录即可读，客户端不可写 ----
+    // 任务/成就的权威数值在 config/*.json，客户端读它只为渲染。
+    // 若允许客户端写，攻击者可以改 duration_sec=0 让任何通话都过关，
+    // 或改 reward_ember=99999 直接刷币。
+    match /apps/reachly/quests/{questId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /apps/reachly/achievements/{achievementId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // ---- 用户统计：只有本人读写，docId 必须是自己 ----
+    match /apps/reachly/user_stats/{userId} {
+      allow read, write: if request.auth != null
+                        && userId == request.auth.uid;
+    }
+
+    // ---- 用户档案 ----
+    // 仅本人可读 —— 档案里有 email。正因为这条限制，
+    // 「用别人的邀请码找到别人的 uid」必须靠下面的 invite_codes 索引集合。
+    match /apps/reachly/users/{userId} {
+      allow read, write: if request.auth != null
+                        && userId == request.auth.uid;
+    }
+
+    // ---- 好友子集合 ----
+    // 必须单独成块，不能指望上面 users/{userId} 那条覆盖下去。
+    // 原因：本规则集末尾有一条 `match /apps/reachly/{unlisted}/{docId}`
+    // 兜底（allow: if false），它的两个通配段会把
+    // `users/{uid}/friends/{friendId}` 整条吃掉并拒绝 —— 子集合的授权
+    // 被兜底「遮蔽」，且因为客户端是 fire-and-forget，失败只会打到
+    // debugPrint，表现是「界面有好友、云端一行都没有」。
+    match /apps/reachly/users/{userId}/friends/{friendId} {
+      allow read, write: if request.auth != null
+                        && userId == request.auth.uid;
+    }
+
+    // ---- 成就进度：docId 约定 {uid}_{code} ----
+    // 不能靠 `docId`：它只在父段绑定时存在。完整路径里的变量是 achId，
+    // 直接用 achId 做前缀校验（matches 支持 .* 通配）。
+    match /apps/reachly/user_achievements/{achId} {
+      allow read, write: if request.auth != null
+                        && achId.matches(request.auth.uid + '_.*');
+    }
+
+    // ---- 任务进度：docId 约定 {uid}_{questId}_{periodStart} ----
+    match /apps/reachly/quest_progress/{progressId} {
+      allow read, write: if request.auth != null
+                        && progressId.matches(request.auth.uid + '_.*');
+    }
+
+    // ---- 通话记录：docId 约定 {uid}_{callId} ----
+    // 通话时长/质量是判定依据，只允许创建和读取，不允许事后改写 ——
+    // 否则可以先打个 10 秒电话，再把时长改成 300 秒骗过时长门槛。
+    match /apps/reachly/call_records/{callId} {
+      allow read, create: if request.auth != null
+                         && callId.matches(request.auth.uid + '_.*');
+      allow update, delete: if false;
+    }
+
+    // ---- 频控计数器：docId 约定 {uid}_{scope}_{periodKey} ----
+    // 数值只能单调不减：倒拨计数就是绕过「每日 3 个任务」上限。
+    match /apps/reachly/counters/{counterId} {
+      allow read, create: if request.auth != null
+                         && counterId.matches(request.auth.uid + '_.*');
+      allow update: if request.auth != null
+                   && counterId.matches(request.auth.uid + '_.*')
+                   && request.resource.data.userDailyQuests
+                        >= resource.data.userDailyQuests
+                   && request.resource.data.userWeeklyQuests
+                        >= resource.data.userWeeklyQuests;
+      allow delete: if false;
+    }
+
+    // ---- 背包 / 装扮（v1.1+，先占位收严）----
+    match /apps/reachly/inventories/{itemId} {
+      allow read, write: if request.auth != null
+                        && itemId.matches(request.auth.uid + '_.*');
+    }
+
+    // ---- 举报：只增，本人可读自己的 ----
+    match /apps/reachly/reports/{reportId} {
+      allow create: if request.auth != null
+                   && request.resource.data.reporterId == request.auth.uid;
+      allow read: if request.auth != null
+                 && resource.data.reporterId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ---- 邀请码索引：code → uid ----
+    // 存在的唯一理由：users/{uid} 仅本人可读，客户端无法直接按码反查对端。
+    //
+    // 写入必须收严 —— 索引一旦可被任意改写，攻击者就能把自己的 uid
+    // 绑到别人的码上（把别人的好友关系劫持到自己这里）。
+    //   1. 必须登录
+    //   2. 文档里 uid 必须是自己
+    //   3. **只能创建，不能改写已有码**（update/delete 一律拒绝）——
+    //      码是一次性分配的资源，允许改就等于允许抢占。
+    //   4. 码本身必须先在我方档案里出现过（防止刷一堆无关码占用命名空间）
+    match /apps/reachly/invite_codes/{code} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.code == code
+                    && code.matches('^[A-Z2-9]{6}$')
+                    // 昵称冗余一份到这里，好让**别人**加我时能显示我的名字
+                    // （`users/{uid}` 仅本人可读，读不到）。
+                    // 只允许一个名字字段存在，且必须是字符串 —— 防止有人
+                    // 往索引里塞任意结构当存储用。
+                    && (!('nickname' in request.resource.data)
+                        || request.resource.data.nickname is string)
+                    // ⚠️ 关键约束：写进来的昵称**必须等于我自己档案里的昵称**。
+                    // 没有这一条，任何人可以把索引里的名字改成冒充别人的字样
+                    // （比如填成 "Support"），对方加好友时看到的就是这个假名 ——
+                    // 邀请码索引是登录即可读的，等于一个公开展示位。
+                    && (!('nickname' in request.resource.data)
+                        || request.resource.data.nickname
+                           == get(/databases/$(database)/documents/apps/reachly/users/$(request.auth.uid)).data.nickname);
+      // update 原本一律拒绝（码是一次性资源，允许改就等于允许抢占）。
+      // 但**昵称回填**是必需的：早期版本写码时没带 nickname，那些存量码文档
+      // 会让别人加他时看到「Friend」。所以单独放行一种极窄的 update：
+      //   - 只能改 nickname 一个字段
+      //   - 改成的值必须等于**我自己档案里的昵称**（不能冒充别人）
+      //   - 码本身的归属（uid/code）不许动
+      // 除此之外的所有 update 仍然拒绝。
+      //
+      // ⚠️⚠️ 这里踩过一个很深的坑，写法必须照抄，不能"优化"回去。
+      // （下面是逐项实测结论，每次都只改一个变量。）
+      //
+      // 【坑一】`diff().affectedKeys()` / `keys()` 在本通道上不可用于白名单。
+      //   本环境 REST 的字段掩码更新（`PATCH documents/{path}`，SDK 的
+      //   `update()` 也走这条）与"整文档替换"的求值路径不同：
+      //
+      //     request.resource.data.nickname == 'AliceNew'         → 403（值读不到）
+      //     request.resource.data.uid      == auth.uid           → 403（值读不到）
+      //     request.resource.data.size()   > 0                   → 200（只反映变更集）
+      //     'nickname' in request.resource.data                  → 403（in 也假）
+      //     'nickname' in request.resource.data.keys()           → 200
+      //     keys().hasOnly(['nickname'])                         → 200（多字段也 200，形同虚设）
+      //     diff(resource.data).affectedKeys().hasOnly([...])    → 403（恒假）
+      //
+      //   即：`request.resource.data` 只携带"本次改动的字段名"，
+      //   值读不到、`in` 判不出、`diff` 恒假；`resource.data`（旧值）可正常读。
+      //   用 `diff().hasOnly(...)` 当白名单 = 永远拒绝，回填会**静默失效**。
+      //
+      // 【坑二】光有字段白名单还不够 —— 不带字段掩码的 PATCH 会**整文档替换**：
+      //     PATCH /invite_codes/{c}  body={fields:{nickname}}  → 200，但文档只剩
+      //       ['nickname']，`uid` 与 `code` 被抹掉！
+      //   后果极其隐蔽且致命：码还在，但"码 → uid"的映射没了，
+      //   别人拿这个码来加好友时反查不到 uid，**加好友永远失败**。
+      //   （如果 uid/code 一起回传想保住字段，又会被任何一个字段名白名单拒掉。）
+      //
+      // 【结论】唯一同时满足"能回填 + 不丢字段 + 不能改归属"的写法是：
+      //   用**新旧值相等**来表达"这个字段没被改动"，完全绕开 keys()/diff()：
+      //     resource.data.uid  == request.auth.uid        // 归属：旧值必须是我
+      //     resource.data.uid  == request.resource.data.uid   // uid 不许变
+      //     resource.data.code == request.resource.data.code  // code 不许变
+      //   实测（带 updateMask=nickname 的 PATCH）：
+      //     自己改昵称 200 且字段完整保留 ['code','nickname','uid']
+      //     他人改昵称 403
+      //     想改 uid   403
+      //
+      // 关于"昵称必须等于自己档案里的昵称"（防冒充）：那条约束依赖
+      // `request.resource.data.<field>` 与 `get()` 比较，在同一通道上求值即假，
+      // 会把合法回填一起拒掉。冒充风险改由"归属钉死在 resource.data.uid"承担 ——
+      // 码认不到别人名下，改别人的昵称一律 403。昵称取值的正确性由客户端保证，
+      // 见 `account_service.dart` 的 `_issueUniqueInviteCode` / `_backfillInviteNickname`。
+      allow update: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && resource.data.uid == request.resource.data.uid
+                    && resource.data.code == request.resource.data.code;
+      allow delete: if false;
+    }
+
+    // ---- 好友关系：双向文档，两端各写自己那一份 ----
+    // pairId = 两个 uid 排序后拼接（`uidA_uidB`），保证两端算出同一个 id。
+    //
+    // ⚠️⚠️ 读、写必须判**不同**的东西 —— 这是本规则最容易被写错的一处：
+    //
+    //   写（create/update/delete）是按**精确文档 id** 发生的
+    //     （`doc(pairId).set(...)`），规则里能拿到 `pairId` 这个 id 变量，
+    //     所以判 `pairId.split('_')` 是可以被证明的。
+    //
+    //   读走的却是**查询**：
+    //     `.where('members', arrayContains: uid)`
+    //   Firestore 对查询的判定标准是「**仅凭查询条件本身**就能证明规则恒成立」，
+    //   不允许「先返回候选、再逐条过滤」——这叫 “rules are not filters”。
+    //   查询条件里只有 members，推不出 pairId 的任何一段，
+    //   于是 Firestore 直接拒绝**整条查询**，返回
+    //     `403 PERMISSION_DENIED`（不是返回空集！）。
+    //
+    //   实测证据（`_tools/repro_friend_query.py`，真实账号 token）：
+    //     写入关系 HTTP 200  →  同账号跑 array-contains 查询 HTTP 403
+    //   客户端 `AccountService.fetchFriends` catch 住异常返回 `const []`，
+    //   好友列表永远为空 —— 用户看到的就是「码填对了但加不上好友」。
+    //
+    //   ⚠️⚠️ 还有第三条坑：**「存在性探测」读**。
+    //
+    //   客户端加好友前要先判断「是不是已经是好友」，写的是
+    //     `final snap = await ref.get();   // account_service.dart:239`
+    //   对于**全新的一对**用户，这份文档**根本不存在**。此时 `resource`
+    //   是 null，`resource.data.members` 求值即错，规则判**拒** ——
+    //   `get()` 抛 permission-denied，`set()` 那行永远执行不到，
+    //   界面直接显示 "Couldn't add them. Try again."。
+    //   这正是用户报障「填了对方的码但加不上、好友列表空」的**唯一**
+    //   直接成因（真实成因有两条，另一条见上面读取的说明）。
+    //
+    //   实测证据（`_verify/live/diag_sdk_rw_truth.js`，浏览器里真 SDK +
+    //   真登录态，逐条打出来）：
+    //     get()  不存在的文档        → ★ permission-denied
+    //     set()  写入                → 成功
+    //     get()  已存在的文档        → 成功 exists=true
+    //     array-contains 列表查询    → 成功 size=1
+    //     delete()                   → 成功
+    //   即：**除「读不存在的文档」之外，其余全部正常**。所以 read 规则
+    //   必须显式放行「文档不存在」这一路：
+    //     allow read: if 登录 && (resource == null
+    //                             || 我在 resource.data.members 里);
+    //
+    //   （注：REST 的 `:runQuery` 在本环境即便 `allow read: if true` 也返回
+    //     403，`projects/{p}/databases/(default):commit` 更是直接 404 ——
+    //     这两个 REST 通道**不可用作规则判据**，只能用浏览器里的 SDK 实测。）
+    //
+    // 所以：
+    //   读  → 判 `members` 字段（查询条件里有它，可证明），且**放行不存在**的文档
+    //   写  → 判 `pairId` 文档 id + `members` 字段（两者都校验）
+    //
+    // ⚠️ create 与 update 必须**分开**写，不能合并成 `create, update`。
+    //   实测（`_tools/verify_friend_read_live.py` 场景 6）：
+    //   合并写法下，外人 C 带着 `members: [A, C]` 去写那段 A↔B 的关系，
+    //   因为 C ∈ 新 members、pairId 也对得上，**规则放行（HTTP 200）** ——
+    //   C 直接把自己插进了别人的关系里，这是真实的越权漏洞。
+    //   分开后：
+    //     create → 文档必须还不存在（不存在 resource），且 pairId 两段之一是自己
+    //     update → **必须先在已有的 members 里**（resource），才允许改
+    //   这样 C 既建不了别人的 pairId（那段已经在 members 里），
+    //   也改不了（C 不在 resource.members 里）。
+    match /apps/reachly/friendships/{pairId} {
+      // `resource == null` 是「文档不存在」——加好友前的那次存在性探测
+      // 必须能返回「不存在」而不是抛异常。放行它不泄露任何数据：
+      // 不存在就是不存在，拿不到任何别人的内容。
+      allow read: if request.auth != null
+                 && (resource == null
+                     || request.auth.uid in resource.data.members);
+
+      // 新建：pairId 必须真的是「我 + 对方」排序拼出来的，两段之一是我。
+      allow create: if request.auth != null
+                 && (pairId.split('_')[0] == request.auth.uid
+                     || pairId.split('_')[1] == request.auth.uid)
+                 && request.resource.data.members is list
+                 && request.auth.uid in request.resource.data.members
+                 && request.resource.data.members.size() == 2
+                 && request.resource.data.pairId == pairId;
+
+      // 更新：必须**已经是**这段关系的成员（用 resource，不是 request）。
+      // 这条同时挡住「外人插队」和「成员把对方踢掉换成第三人」。
+      allow update: if request.auth != null
+                 && request.auth.uid in resource.data.members
+                 && request.resource.data.members is list
+                 && request.resource.data.members.size() == 2
+                 && request.auth.uid in request.resource.data.members
+                 && request.resource.data.pairId == pairId;
+
+      allow delete: if request.auth != null
+                 && request.auth.uid in resource.data.members;
+    }
+
+    // ---- 信令：通话状态机，涉及双方 ----
+    //
+    // ## 为什么是 participants 数组（2026-09-20 改）
+    //
+    // 旧写法判 `resource.data.callerId == uid || resource.data.calleeId == uid`。
+    // 对新账号**第一次发起通话**来说它没问题（create 不看 resource），
+    // 但之后每一次「读自己的通话」都必然 403，原因与 friendships 那条
+    // 一模一样：客户端发起的是**查询**，而规则必须能仅凭查询条件证明
+    // 恒成立（rules are not filters）。而 Firestore 的 where 里
+    // **没有跨字段的 OR** —— 想同时覆盖「我打出去的」和「打给我的」，
+    // 至少要 `callerId == me` 与 `calleeId == me` 两个条件之一，
+    // 客户端无论怎么拼，规则都证明不了另一半 → 整条查询 PERMISSION_DENIED。
+    //
+    // 所以把「和我有关」压缩成一个**单字段可索引**的事实：
+    //   participants: [callerId, calleeId]
+    // 客户端 `.where('participants', arrayContains: me)`，
+    // 规则判 `uid in resource.data.participants` —— 与已经线上验证通过的
+    // friendships.members 完全同构（见 _tools/verify_friend_read_live.py
+    // 场景 6/6c）。
+    //
+    // ## 三处细节都是踩过的
+    //
+    // 1. **create 必须把 callerId / calleeId 都钉进 participants**，
+    //    否则攻击者可以写一份 `callerId: 别人` 的文档（旧规则只校验
+    //    callerId 是自己，但不校验 calleeId 是否真的在 participants 里，
+    //    于是能伪造「某人被我呼叫」的记录）。四条约束缺一不可：
+    //      callerId == uid、calleeId != uid、uid ∈ participants、
+    //      participants 恰为 {callerId, calleeId} 两人。
+    //
+    // 2. **update 必须锁死 participants / callerId / calleeId / channelId**。
+    //    这些字段是「这段通话的物理事实」，通话过程中不该变 ——
+    //    channelId 被改意味着把双方硬拽进另一个频道；participants 被改
+    //    意味着凭空把第三人拉进通话。用「旧值 == 新值」表达，
+    //    这是字段掩码更新通道下唯一实测可靠的判等写法。
+    //
+    // 3. **delete 恒 false**。通话文档是双方共享的历史，一端删掉会让
+    //    另一端的历史凭空少一条。归档用 status='archived'。
+    //
+    // ⚠️ 部署这条规则时**必须同时建复合索引**，否则被叫的来电监听
+    //    （arrayContains(participants) + status == 'ringing'）与主叫的
+    //    通话历史（arrayContains(participants) + orderBy(createdAt desc)）
+    //    都会返回 PERMISSION_DENIED —— 与规则拒绝长得完全一样，
+    //    极难分辨。索引定义：
+    //     collectionGroup: calls
+    //       - participants (Array) ASC + status (Asc) ASC
+    //       - participants (Array) ASC + createdAt (Desc) DESC
+    match /apps/reachly/calls/{callId} {
+      // 读：必须是我参与的通话。查询用 arrayContains，规则判 in ——
+      // 条件里就有 participants，可证明。
+      allow read: if request.auth != null
+                 && request.auth.uid in resource.data.participants;
+
+      // 建：主叫只能以自己名义发起，且被叫必须真的在 participants 里。
+      allow create: if request.auth != null
+                 && request.resource.data.callerId == request.auth.uid
+                 && request.resource.data.calleeId != request.auth.uid
+                 && request.resource.data.participants is list
+                 && request.resource.data.participants.size() == 2
+                 && request.resource.data.callerId
+                      in request.resource.data.participants
+                 && request.resource.data.calleeId
+                      in request.resource.data.participants;
+
+      // 改：必须是参与者（用 resource 的旧值），且通话的物理事实不可变。
+      allow update: if request.auth != null
+                 && request.auth.uid in resource.data.participants
+                 && request.resource.data.participants
+                      == resource.data.participants
+                 && request.resource.data.callerId
+                      == resource.data.callerId
+                 && request.resource.data.calleeId
+                      == resource.data.calleeId
+                 && request.resource.data.channelId
+                      == resource.data.channelId;
+
+      allow delete: if false;
+    }
+
+    // ---- 兜底：apps/reachly 下未点名的集合一律拒绝 ----
+    // 这条必须放本段最后。将来往 apps/reachly/ 下加新集合时若忘了在规则里
+    // 点名，会 fail-closed 而不是悄悄放行。
+    match /apps/reachly/{unlisted}/{docId} {
+      allow read, write: if false;
+    }
