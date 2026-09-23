@@ -68,3 +68,5 @@ dist/
 *.apk
 # NDK/CMake 的构建缓存（vendored agora fork 里会生成，含绝对路径）
 **/.cxx/
+# 探针输出（可能含临时凭证，如 RTC token）
+_verify/*.txt
