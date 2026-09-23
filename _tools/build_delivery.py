@@ -27,6 +27,10 @@ ZIP = ROOT / "_delivery" / "Reachly_交付包.zip"
 
 # 相对路径前缀：整个子树排除
 EXCLUDE_DIRS = [
+    # 版本库本体。2026-09-23 项目接入 git 之后如果不排除它，交付包会从
+    # 11.6 MB 涨到 31.6 MB（+130 个文件全是 .git 内部对象），而且把这些
+    # 「历史快照」一起交出去毫无意义 —— 真要看历史请给提交地址。
+    ".git",
     "reachly_app/build",
     "reachly_app/.dart_tool",
     "reachly_app/_archive",
@@ -49,8 +53,15 @@ EXCLUDE_FILES = [
 # `_verify` 只留脚本，不留大截图/构建产物
 EXCLUDE_VERIFY_SUFFIXES = (".png",)
 
-# 根目录这些「开发过程记录」移到 docs/history/ 下，交付包里更整齐
-HISTORY_MDS = [
+# ── 开发过程记录 ────────────────────────────────────────────
+# 这些历史诊断/方案文档**已经在仓库里**位于 `docs/history/`（2026-09-23 搬入），
+# 打包时不需要再做重定位：交付包与仓库结构保持一致，只有一份真相。
+#
+# 搬家前的写法是「打包时把它们塞进 zip 的 docs/history/」—— 仓库乱、
+# 交付包整齐，两边不一致。现在这份名单的作用只有一个：**发现有人把它们
+# 搬回根目录时给出警告**（根目录只留三份「现行」文档：
+# README / DEPLOY_LOG / 代码全面审查报告）。
+HISTORY_DOCS = [
     "DEVELOPMENT_PLAN.md",
     "MVP_COMPLETION_REPORT.md",
     "PHASE3_DELIVERY.md",
@@ -111,7 +122,12 @@ def main() -> None:
     if STAGE.parent.exists():
         shutil.rmtree(STAGE.parent)
     STAGE.mkdir(parents=True)
-    (STAGE / "docs" / "history").mkdir(parents=True)
+
+    stray = [n for n in HISTORY_DOCS if (ROOT / n).exists()]
+    if stray:
+        print("⚠️  这些历史文档又被放回根目录了，请挪回 docs/history/：")
+        for n in stray:
+            print("     %s" % n)
 
     copied = 0
     for src in sorted(ROOT.rglob("*")):
@@ -120,11 +136,8 @@ def main() -> None:
             continue
         if src.is_dir():
             continue
-        # 根目录的开发过程记录 → docs/history/
-        if src.parent == ROOT and src.name in HISTORY_MDS:
-            dst = STAGE / "docs" / "history" / src.name
-        else:
-            dst = STAGE / rel
+        # 结构与仓库一致：docs/history/ 下的文档按原相对路径进包。
+        dst = STAGE / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         copied += 1

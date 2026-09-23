@@ -230,9 +230,15 @@ Reachly/
 │   ├── data-model-spec.md           #   数据模型规格（表结构、枚举、写入约束）
 │   ├── tech-architecture-spec.md    #   技术架构规格
 │   ├── ui-design-spec.md            #   UI 设计说明书
-│   └── legal/                       #   用户协议 / 隐私政策的 md + html 导出件
+│   ├── legal/                       #   用户协议 / 隐私政策的 md + html 导出件
+│   └── history/                     #   ★ 开发过程记录（历次诊断 / 修复 / 当轮验收方案）
+│       └── README.md                #     索引：结论演进链 + 仍未闭环的开放项
 └── config/                          # 机器可读配置（任务、成就、数据模型、设计令牌）
 ```
+
+**根目录只放「现行」文档**：`README.md`（入口）、`DEPLOY_LOG.md`（发布台账）、
+`代码全面审查报告.md`（待办清单）、`文件清单.md`（交付包清单）。
+过程记录一律进 `docs/history/`（`_tools/build_delivery.py` 会在有人搬回根目录时警告）。
 
 ## 给开发 Agent 的使用指引
 
