@@ -85,6 +85,25 @@ MUTATIONS = [
         '    final bool mediaOk = mediaType == CallMediaType.voice &&',
         'test/call_hangup_test.dart',
     ),
+    (
+        'M7', '权限页的 Allow 不向系统申请（退回「只改界面」）',
+        'lib/features/onboarding/permissions_page.dart',
+        '    final CallPermissionStatus? s = await requestCallPermissions(\n'
+        '      camera: kind == _PermissionKind.camera,\n'
+        '      microphone: kind == _PermissionKind.microphone,\n'
+        '    );',
+        '    const CallPermissionStatus? s = null;  // 缺陷注入：跳过系统申请',
+        'test/permissions_page_probe_test.dart',
+    ),
+    (
+        'M8', '权限页把「系统拒绝」也画成已授权',
+        'lib/features/onboarding/permissions_page.dart',
+        '      final bool ok =\n'
+        '          kind == _PermissionKind.camera ? s.camera : s.microphone;\n'
+        '      _state[kind] = ok ? _PermState.granted : _PermState.denied;',
+        '      _state[kind] = _PermState.granted;  // 缺陷注入：拒绝也打勾',
+        'test/permissions_page_probe_test.dart',
+    ),
 ]
 
 
