@@ -26,12 +26,18 @@ import sys
 
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reachly_app')
 APP = os.path.abspath(APP)
-FLUTTER = r'C:\flutter\bin\flutter.bat'
 
-# 环境：国内镜像（否则 pub 解析会卡住）
+# flutter 可执行文件：优先取环境变量（CI 里由 flutter-action 注入 PATH，
+# `shutil.which` 就能找到；Windows 本机则是 C:\flutter\bin\flutter.bat）。
+# 写死路径会让这个脚本在 Linux CI 上直接跑不起来。
+FLUTTER = os.environ.get('FLUTTER_BIN') or shutil.which('flutter') or (
+    r'C:\flutter\bin\flutter.bat' if os.name == 'nt' else 'flutter')
+
+# 环境：国内镜像只在 Windows 本机需要（GitHub runner 直连 pub.dev 更快）。
 ENV = dict(os.environ)
-ENV['PUB_HOSTED_URL'] = 'https://pub.flutter-io.cn'
-ENV['FLUTTER_STORAGE_BASE_URL'] = 'https://storage.flutter-io.cn'
+if os.name == 'nt':
+    ENV.setdefault('PUB_HOSTED_URL', 'https://pub.flutter-io.cn')
+    ENV.setdefault('FLUTTER_STORAGE_BASE_URL', 'https://storage.flutter-io.cn')
 
 # (编号, 说明, 目标文件, 原文, 注入后, 应当失败的测试文件)
 MUTATIONS = [

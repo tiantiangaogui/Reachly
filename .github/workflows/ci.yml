@@ -1,0 +1,69 @@
+name: CI
+
+# 什么时候跑：
+#   - 推 main：保证主干始终是「analyze 干净 + 测试全绿」的状态
+#   - PR：合并前拦住破坏
+#   - 手动：可在 Actions 页手动触发（含变异测试那个 job）
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Flutter 版本**钉死**与本机一致（3.41.6 / Dart 3.11.4）。
+# 不钉版本会出现「本地 analyze 干净、CI 却报一堆新 lint」这种最烦人的红 ——
+# 升级 Flutter 应当是一次**显式的提交**，而不是被 CI 悄悄替你升级。
+env:
+  FLUTTER_VERSION: 3.41.6
+
+jobs:
+  analyze-and-test:
+    name: analyze + test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: reachly_app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 依赖（含本地 fork _vendor/agora_rtc_engine）
+        run: flutter pub get
+
+      - name: 静态分析
+        run: flutter analyze
+
+      # 这里的测试大量是「源码契约探针」：它们读 lib/ 源码断言关键形态
+      # （例如路由不得再用 state.extra、结算必须先跳转后 unawaited）。
+      # 这些断言是本项目抓「悄悄改坏」的主要手段，所以必须在 CI 里跑。
+      - name: 测试
+        run: flutter test --reporter expanded
+
+  mutation:
+    name: 变异测试（验证断言真的会红）
+    # 只手动触发：它要跑 6 轮「注入缺陷 → 跑测试 → 还原」，耗时且只关心
+    # 「新写的断言有没有效」，不适合每次 push 都跑。
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 依赖
+        working-directory: reachly_app
+        run: flutter pub get
+
+      - name: 注入缺陷并检查测试是否变红
+        run: python3 _tools/mutation_check.py

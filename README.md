@@ -147,14 +147,73 @@ python tool/check_web_plugins.py               # 校验 Web 插件桥接脚本
 
 ---
 
+## 维护流程
+
+代码已纳入 GitHub：<https://github.com/tiantiangaogui/Reachly>（**当前为公开库**，见文末建议）。
+发布台账在 **`DEPLOY_LOG.md`**：一行 = 一次线上发布，记录「提交 → 入口文件 → 链接」，
+回滚与对账都靠它。
+
+### 日常改动
+
+| 步骤 | 命令 | 说明 |
+|---|---|---|
+| 1 | `git pull` | 先同步 |
+| 2 | 改代码 | 改完必须 `flutter analyze` + `flutter test` |
+| 3 | `git commit` | 一次提交一件事；信息里写清**为什么**，以及**验收证据**（跑了什么、结果如何） |
+| 4 | `git push` | 推 `main` 会自动跑 CI（`flutter analyze` + `flutter test`） |
+
+危险改动（重构、批量替换）开短分支：`git switch -c fix/xxx`，CI 绿了再合。
+
+### 新增 / 修改测试的纪律
+
+本项目的历史教训是**假绿**：断言写着、看着在测，但把缺陷做进去它也不会红
+（真实案例：在剥完注释的源码里找 `///` 定界 → 必为 -1；断言一个已改名的方法名
+「不出现」→ 恒真）。因此：
+
+1. **新断言必须能被证明会红**：跑 `python _tools/mutation_check.py`
+   —— 它往生产代码注入缺陷、期望相关测试失败、再自动还原。不红就不是断言，是装饰。
+2. **不得把当前缺陷冻成「期望行为」**。要记录现状时，注释里注明「这是待修缺陷」并留编号。
+3. 源码型断言别依赖**缩进 / 字面量 / 固定行窗口**，一格式化就误报；
+   用 `indexOf(x, 起点)` 或花括号配平取值。
+4. 别测「测试自己复刻的逻辑」：规则抽到生产代码里（见 `BondRules.advance`、
+   `FriendSyncRules.decideOnEmpty`），测试盯那一份。
+
+### 发布 Web
+
+```bash
+python _tools/release_web.py     # 前置测试 → 构建 → 入口改哈希名 → 同步 _deploy/web
+# 然后把 _deploy 部署到云端（appId: wbapp_jIiVHDKA9331hv3nKhErGm）
+python _tools/release_web.py --record https://reachly-live.app.workbuddy.host/
+```
+
+入口改哈希名这步**不能省**：CDN 按路径缓存且忽略查询串，入口名不变就永远拿到旧产物。
+台账必须在部署**成功之后**记 —— 先记就会变成假账，回滚按它 checkout 会跑偏。
+
+### 回滚
+
+1. 在 `DEPLOY_LOG.md` 找到上一次可用的**提交**；
+2. `git switch --detach <提交>`（要接着修就 `git switch -c hotfix/xxx`）；
+3. 重跑 `python _tools/release_web.py` 并重新部署；
+4. 补一行台账（回滚也是一次发布）。
+
+### 密钥
+
+- `_deploy/.env` 含 **Agora App Certificate**，**不入库**（`.gitignore` 已拦截）。
+  它只存在本地 —— **丢了线上就签不出 token、通话全废**，请另行备份到受控位置。
+- 入库前自检：`git check-ignore -v _deploy/.env` 应命中忽略规则。
+
+---
+
 ## 目录结构
 
 ```text
 Reachly/
-├── README.md                        # 本文件：入口 + 技术人员配置清单
+├── README.md                        # 本文件：入口 + 技术人员配置清单 + 维护流程
+├── DEPLOY_LOG.md                    # 发布台账：提交 → 入口文件 → 链接（回滚依据）
+├── .github/workflows/ci.yml         # CI：analyze + test（手动触发含变异测试）
 ├── reachly_app/                     # ★ 可运行的 Flutter 应用
 │   ├── lib/                         #   源码（features/ 按页面域划分，core/ 放模型与服务）
-│   ├── test/                        #   400+ 条测试，多数是「冻结不变量」的源码断言
+│   ├── test/                        #   33 个文件 / 424 条测试（多为源码契约探针）
 │   ├── tool/                        #   构建后处理（cachebust、Web 插件校验、法律文本导出）
 │   ├── web/                         #   宿主页面 + 两个 vendor 脚本（缺了通话不可用）
 │   └── DEPLOY_WEB.md                #   Web 发布流程 + 历次踩坑
@@ -162,7 +221,7 @@ Reachly/
 │   ├── server.js                    #   静态托管 + /api/agora/token
 │   ├── index.js                     #   读 .env 后启动（缺 AGORA_* 会警告）
 │   └── src/                         #   Agora 官方 AccessToken2 / RtcTokenBuilder2
-├── _tools/                          # 运维与诊断脚本（规则部署、只读探针、文本校验）
+├── _tools/                          # 运维脚本（release_web 一键发布、mutation_check 变异测试、诊断探针）
 ├── _verify/                         # 真浏览器验收脚本（Puppeteer，语义树断言）
 ├── docs/                            # 产品设计说明书与规格
 │   ├── product-design-spec.md       #   主产品设计说明书（含 Mermaid 图）
