@@ -8,6 +8,7 @@ import '../models/achievement.dart';
 import '../models/active_slots.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
+import '../models/report_entry.dart';
 import '../models/user.dart';
 import '../services/account_service.dart';
 import 'firestore_sync.dart';
@@ -83,6 +84,7 @@ class ReachlyStore {
   static const String _kDoNotDisturb = 'reachly.do_not_disturb';
   static const String _kShowCallDiagnostics = 'reachly.show_call_diagnostics';
   static const String _kActiveSlots = 'reachly.active_slots';
+  static const String _kReports = 'reachly.reports';
   static const String _kTermsVersion = 'reachly.terms_version';
   static const String _kTermsAcceptedAt = 'reachly.terms_accepted_at';
 
@@ -381,6 +383,29 @@ class ReachlyStore {
     unawaited(_sync?.pushCounters(counters, _dateKey(DateTime.now())));
   }
 
+  // ── 举报与屏蔽 ──────────────────────────────────────────
+  /// 举报记录（含「同时屏蔽」的那些）。
+  ///
+  /// **只存本地**。云端写入需要 `apps/reachly/reports` 这条路径，
+  /// 而规则是对未列出的集合 fail-closed 的 —— 没部署规则前写过去只会
+  /// 被静默拒绝，那样「举报成功」反而变成新的假动作。
+  /// 因此这一版只承诺本地能兑现的事：屏蔽真的生效（见 `CallOverlay`
+  /// 的来电拦截），举报原因作为记录留在这台设备上。
+  List<ReportEntry> get reports {
+    final String? raw = _prefs.getString(_kReports);
+    if (raw == null || raw.isEmpty) return const <ReportEntry>[];
+    final List<dynamic> list = jsonDecode(raw) as List<dynamic>;
+    return list
+        .map((e) => ReportEntry.fromJson(e as Map<String, dynamic>))
+        .whereType<ReportEntry>()
+        .toList();
+  }
+
+  Future<void> saveReports(List<ReportEntry> entries) => _prefs.setString(
+        _kReports,
+        jsonEncode(entries.map((ReportEntry e) => e.toJson()).toList()),
+      );
+
   // ── 通话历史（最近通话列表用）──────────────────────────
   List<CallHistoryEntry> get callHistory {
     final String? raw = _prefs.getString(_kCallHistory);
@@ -478,6 +503,9 @@ class ReachlyStore {
       _kDoNotDisturb,
       _kShowCallDiagnostics,
       _kActiveSlots,
+      // 举报与屏蔽名单也一起清：删号后还留着「你举报过谁」既没有账号
+      // 可归属，也与「删号即删除我们知道的关于你的一切」矛盾。
+      _kReports,
       // 同意的记录也一起清掉：删号后再留着「某人曾在某时同意过」，
       // 既没有账号可归属，也与「删号即删除我们知道的关于你的一切」矛盾。
       _kTermsVersion,

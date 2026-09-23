@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
@@ -224,7 +225,8 @@ class _Body extends ConsumerWidget {
                 : '${friend.name} is offline',
             icon: Icons.videocam_rounded,
             onPressed: friend.isCallable
-                ? () => context.push('/call/setup', extra: 'friend:${friend.id}')
+                ? () => context
+                    .push(AppRoutes.callSetup('friend:${friend.id}'))
                 : null,
           ),
           const SizedBox(height: 12),
@@ -241,8 +243,11 @@ class _Body extends ConsumerWidget {
               Expanded(
                 child: SecondaryButton(
                   label: 'Report',
-                  onPressed: () =>
-                      context.push('/report', extra: friend.name),
+                  // 名字给页面拼标题用，id 给屏蔽名单用 —— 拦截按 uid 比对，
+                  // 少传 id 的话「已拉黑」就只是个写着玩的开关。
+                  onPressed: () => context.push(
+                    AppRoutes.report(id: friend.id, name: friend.name),
+                  ),
                 ),
               ),
             ],

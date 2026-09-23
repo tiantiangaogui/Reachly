@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
@@ -218,8 +219,8 @@ class _MainQuestTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(ReachlyRadius.full),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(ReachlyRadius.full),
-                  onTap: () => context.push('/call/setup',
-                      extra: 'quest:${quest.questId}'),
+                  onTap: () => context
+                      .push(AppRoutes.callSetup('quest:${quest.questId}')),
                   child: const Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 16, vertical: 9),

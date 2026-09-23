@@ -1,39 +1,67 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../core/models/report_entry.dart';
+import '../../core/providers/reachly_providers.dart';
 
 /// 举报 / 拉黑（p62 的举报分支）。
 ///
-/// 合规要求：社交类 App 必须提供举报与拉黑路径，且提交后立即生效。
-class ReportPage extends StatefulWidget {
-  const ReportPage({super.key, this.targetName = ''});
+/// 合规要求：社交类 App 必须提供举报与拉黑路径。
+///
+/// ## 这一版真正做了什么（文案必须与这里一致）
+///
+/// - **拉黑（`block` 开关）真正生效**：写进本地屏蔽名单后，对方再打进来会被
+///   静默拒接 —— 见 `CallOverlay` 的拦截分支。所以这一页才敢说
+///   「they can no longer call you」。
+/// - **举报本身只落在本机**：云端 `apps/reachly/reports` 不在安全规则里，
+///   规则对未列出的集合是 fail-closed 的，写过去会被静默拒绝。
+///   ~~「we will review it within 24 hours」~~ 这类无人兑现的承诺已删除 ——
+///   与其给用户一个假的处理时效，不如只说实际发生的事。
+///
+/// 要改成「举报真的到达服务端」，需要新增该集合并在 Firebase 侧部署规则，
+/// 属独立一步（见 `README.md` 的技术交接说明）。
+class ReportPage extends ConsumerStatefulWidget {
+  const ReportPage({super.key, this.targetId = '', this.targetName = ''});
 
+  /// 对方 uid。来自路由 query，**不能省**：屏蔽拦截按 uid 比对，
+  /// 没有它就只能记录不能拦截。
+  final String targetId;
   final String targetName;
 
   @override
-  State<ReportPage> createState() => _ReportPageState();
+  ConsumerState<ReportPage> createState() => _ReportPageState();
 }
 
-class _ReportPageState extends State<ReportPage> {
+class _ReportPageState extends ConsumerState<ReportPage> {
   String? _reason;
   bool _block = true;
+  bool _busy = false;
   bool _submitted = false;
 
-  static const List<(String, String, IconData)> _reasons = [
-    (
-      'harassment',
-      'Harassment or bullying',
-      Icons.sentiment_very_dissatisfied_rounded
-    ),
-    ('inappropriate', 'Inappropriate content', Icons.visibility_off_rounded),
-    ('spam', 'Spam or scam', Icons.report_gmailerrorred_rounded),
-    ('underage', 'Appears to be under 13', Icons.child_care_rounded),
-    ('other', 'Something else', Icons.more_horiz_rounded),
-  ];
+  /// 没有 uid 时不给「同时拉黑」这个选项 —— 拦不住的开关比没有开关更糟。
+  bool get _canBlock => widget.targetId.isNotEmpty;
 
-  void _submit() => setState(() => _submitted = true);
+  Future<void> _submit() async {
+    // 先取到本地变量再判空：`_reason` 是字段，字段不会被类型提升，
+    // 后面 `reasonCode: reason` 那里就得再判一次。
+    final String? reason = _reason;
+    if (reason == null || _busy) return;
+    setState(() => _busy = true);
+    await ref.read(sessionProvider.notifier).submitReport(
+          targetId: widget.targetId,
+          targetName: widget.targetName,
+          reasonCode: reason,
+          block: _canBlock && _block,
+        );
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _submitted = true;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,9 +95,10 @@ class _ReportPageState extends State<ReportPage> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  _block
-                      ? 'They have been blocked and will not be able to call you again.'
-                      : 'We have received your report and will review it within 24 hours.',
+                  _canBlock && _block
+                      ? 'They have been blocked. They can no longer call you, '
+                          'and they are not told that you blocked them.'
+                      : 'Your report has been noted.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 15,
@@ -138,56 +167,60 @@ class _ReportPageState extends State<ReportPage> {
                 ),
               ),
               const SizedBox(height: 22),
-              for (final (code, label, icon) in _reasons)
+              for (final ReportReason r in ReportReason.all)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _ReasonTile(
-                    label: label,
-                    icon: icon,
-                    selected: _reason == code,
-                    onTap: () => setState(() => _reason = code),
+                    label: r.label,
+                    icon: r.icon,
+                    selected: _reason == r.code,
+                    onTap: () => setState(() => _reason = r.code),
                   ),
                 ),
-              const SizedBox(height: 12),
-              ReachlyCard(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Also block this person',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: ReachlyColors.ink,
+              if (_canBlock) ...[
+                const SizedBox(height: 12),
+                ReachlyCard(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Also block this person',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: ReachlyColors.ink,
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 2),
-                          Text(
-                            'They cannot call you or see your profile',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: ReachlyColors.inkTertiary,
+                            SizedBox(height: 2),
+                            Text(
+                              'They will not be able to call you',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: ReachlyColors.inkTertiary,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    Switch.adaptive(
-                      value: _block,
-                      activeThumbColor: ReachlyColors.primary,
-                      onChanged: (v) => setState(() => _block = v),
-                    ),
-                  ],
+                      Switch.adaptive(
+                        value: _block,
+                        activeThumbColor: ReachlyColors.primary,
+                        onChanged: _busy
+                            ? null
+                            : (v) => setState(() => _block = v),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: 24),
               PrimaryButton(
-                label: 'Submit report',
-                onPressed: _reason == null ? null : _submit,
+                label: _busy ? 'Submitting…' : 'Submit report',
+                onPressed: _reason == null || _busy ? null : _submit,
               ),
             ],
           ),

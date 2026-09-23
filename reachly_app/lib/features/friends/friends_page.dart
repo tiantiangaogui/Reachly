@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/friend.dart';
@@ -204,7 +205,7 @@ class _FriendTile extends StatelessWidget {
 
     return ReachlyCard(
       padding: const EdgeInsets.all(16),
-      onTap: () => context.push('/friends/detail', extra: friend.id),
+      onTap: () => context.push(AppRoutes.friendDetail(friend.id)),
       child: Row(
         children: [
           ReachlyAvatar(url: friend.avatarUrl, size: 48, statusColor: dot),
@@ -249,8 +250,8 @@ class _FriendTile extends StatelessWidget {
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: friend.isCallable
-                    ? () =>
-                        context.push('/call/setup', extra: 'friend:${friend.id}')
+                    ? () => context
+                        .push(AppRoutes.callSetup('friend:${friend.id}'))
                     : null,
                 child: Icon(
                   Icons.videocam_rounded,

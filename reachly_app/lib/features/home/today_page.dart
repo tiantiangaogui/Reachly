@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
@@ -273,7 +274,7 @@ class _MainQuestCard extends StatelessWidget {
           if (!done)
             _CallNowButton(
               onPressed: () =>
-                  context.push('/call/setup', extra: 'quest:${quest.questId}'),
+                  context.push(AppRoutes.callSetup('quest:${quest.questId}')),
             ),
         ],
       ),
@@ -555,7 +556,8 @@ class _FriendCard extends StatelessWidget {
           ),
           IconButton(
             onPressed: friend.isCallable
-                ? () => context.push('/call/setup', extra: 'friend:${friend.id}')
+                ? () => context
+                    .push(AppRoutes.callSetup('friend:${friend.id}'))
                 : null,
             icon: Icon(
               Icons.call_rounded,

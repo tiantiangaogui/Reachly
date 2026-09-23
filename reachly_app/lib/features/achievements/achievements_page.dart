@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
@@ -135,7 +136,7 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
                         unlocked: isUnlocked,
                         progress: data.achievementProgress[a.code] ?? 0,
                         onTap: isUnlocked || !a.hidden
-                            ? () => context.push('/badge', extra: a.code)
+                            ? () => context.push(AppRoutes.badge(a.code))
                             : null,
                       );
                     },

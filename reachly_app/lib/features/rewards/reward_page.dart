@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
@@ -196,8 +197,7 @@ class RewardPage extends ConsumerWidget {
                                 delay: const Duration(milliseconds: 500),
                                 child: GestureDetector(
                                   onTap: () => context.push(
-                                    '/unlock',
-                                    extra: newBadges.first.code,
+                                    AppRoutes.unlock(newBadges.first.code),
                                   ),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(

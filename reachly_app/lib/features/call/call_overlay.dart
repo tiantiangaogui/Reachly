@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,6 +38,13 @@ import 'incoming_ring_page.dart';
 /// 覆盖层读的是 `status == 'ringing'` 的流，所以一旦被叫点了接听，
 /// 文档变成 `accepted`，这个来电会**自动从流里消失**，覆盖层随之收起，
 /// 页面交给 `/call/active` 的路由。不需要在这里手动维护「已弹过」集合。
+///
+/// ## 屏蔽名单在这里生效
+///
+/// 这是「拉黑」唯一真正起作用的地方：屏蔽关系只存本地，没有服务端可依赖，
+/// 所以拦截必须发生在**接收端**。命中名单的来电被就地静默拒接
+/// （写 `declined`），不弹页面也不出声 —— 对方看到的就是一次没接通的呼叫，
+/// 与正常无人接听没有区别，符合「不告诉对方你屏蔽了他」的承诺。
 class CallOverlay extends ConsumerStatefulWidget {
   const CallOverlay({super.key, required this.child});
 
@@ -72,9 +81,22 @@ class _CallOverlayState extends ConsumerState<CallOverlay> {
       final CallSignal? fresh = list
           .where((CallSignal s) => !_presented.contains(s.callId))
           .firstOrNull;
-      if (fresh != null && mounted) {
-        setState(() => _active = fresh);
+      if (fresh == null || !mounted) return;
+
+      // 屏蔽名单拦截：不弹页面、不出声，直接写 declined。
+      //
+      // 这里**必须**把 callId 记进 `_presented`：不记的话下一次流更新
+      // 还会把它当成新来电再拒一次，白写一遍 Firestore。
+      if (session.isBlocked(fresh.callerId)) {
+        _presented.add(fresh.callId);
+        unawaited(CallSignalingService.decline(
+          fresh.callId,
+          uid: session.userId,
+        ));
+        return;
       }
+
+      setState(() => _active = fresh);
     });
 
     // 覆盖层显示期间，那一通电话如果在云端不再是 ringing（比如对方超时

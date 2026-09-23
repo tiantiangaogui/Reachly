@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import 'route_params.dart';
 import '../features/achievements/achievements_page.dart';
 import '../features/achievements/badge_detail_page.dart';
 import '../features/achievements/unlock_page.dart';
@@ -148,8 +149,11 @@ GoRouter createRouter() {
       ),
       GoRoute(
         path: '/friends/detail',
+        // 参数走 query（不是 `extra`）：`extra` 只活在这一个进程的那一次跳转里，
+        // Web 上刷新页面或从链接直达时它就是空的 —— 页面会显示
+        // 「friend not found」，而地址栏里明明写着是谁。见 `AppRoutes`。
         builder: (context, state) => FriendDetailPage(
-          friendId: (state.extra as String?) ?? '',
+          friendId: state.uri.queryParameters[AppRoutes.kFriendId] ?? '',
         ),
       ),
 
@@ -163,7 +167,7 @@ GoRouter createRouter() {
       GoRoute(
         path: '/call/setup',
         builder: (context, state) => CallSetupPage(
-          args: (state.extra as String?) ?? '',
+          args: state.uri.queryParameters[AppRoutes.kTarget] ?? '',
         ),
       ),
       // 呼出中（主叫）。订阅 calls/{callId} 等待对方接听。
@@ -199,13 +203,13 @@ GoRouter createRouter() {
       GoRoute(
         path: '/unlock',
         builder: (context, state) => UnlockPage(
-          code: state.uri.queryParameters['code'],
+          code: state.uri.queryParameters[AppRoutes.kCode],
         ),
       ),
       GoRoute(
         path: '/badge',
         builder: (context, state) => BadgeDetailPage(
-          code: (state.extra as String?) ?? '',
+          code: state.uri.queryParameters[AppRoutes.kCode] ?? '',
         ),
       ),
 
@@ -257,8 +261,13 @@ GoRouter createRouter() {
         // 调用方传的是**名字**（不是 `friend:{id}`）：这一页会把
         // targetName 直接嵌进「What happened with X?」这句话里，
         // 传 id 会显示成「What happened with friend:abc123?」。
-        builder: (context, state) =>
-            ReportPage(targetName: (state.extra as String?) ?? ''),
+        //
+        // `id` 与 `name` 是两个参数而不是一个：屏蔽拦截按 uid 比对，
+        // 只有名字的话这一页就只剩记录能力了（见 ReportPage 的说明）。
+        builder: (context, state) => ReportPage(
+          targetId: state.uri.queryParameters[AppRoutes.kReportId] ?? '',
+          targetName: state.uri.queryParameters[AppRoutes.kReportName] ?? '',
+        ),
       ),
     ],
     errorBuilder: (context, state) => const NotFoundPage(),

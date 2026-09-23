@@ -11,6 +11,7 @@ import '../models/active_slots.dart';
 import '../models/call_record.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
+import '../models/report_entry.dart';
 import '../models/user.dart';
 import '../repository/reachly_store.dart';
 import '../services/account_service.dart';
@@ -40,6 +41,7 @@ class SessionState {
     this.activeSlots = const <String>[],
     this.termsVersion = '',
     this.termsAcceptedAtMs = 0,
+    this.reports = const <ReportEntry>[],
   });
 
   final bool ready;
@@ -95,6 +97,24 @@ class SessionState {
   /// 以及为将来条款升版后的「重新取得同意」留出判据。
   bool get termsAccepted => termsVersion == kLegalVersion;
 
+  /// 举报记录（含「同时屏蔽」的条目）。见 [ReportEntry]。
+  final List<ReportEntry> reports;
+
+  /// 屏蔽名单 —— [reports] 里勾了屏蔽的那些。
+  ///
+  /// 屏蔽列表页只认这个，举报页写的是同一份数据：两处读同一个来源，
+  /// 就不会出现「举报了但名单里没有」。
+  List<ReportEntry> get blockedAccounts =>
+      reports.where((ReportEntry e) => e.blocked).toList();
+
+  /// 某个 uid 是否被我屏蔽。来电拦截用（[CallOverlay]）。
+  ///
+  /// 空 uid 一律返回 false：信令里 uid 缺失时不能把来电当成屏蔽对象拒掉，
+  /// 那会把一通正常电话静默掐断。
+  bool isBlocked(String uid) =>
+      uid.isNotEmpty &&
+      reports.any((ReportEntry e) => e.blocked && e.targetId == uid);
+
   /// 启动路由决策：返回应该落地的首个位置。
   String get initialLocation {
     if (!signedIn) return '/signin';
@@ -118,6 +138,7 @@ class SessionState {
     List<String>? activeSlots,
     String? termsVersion,
     int? termsAcceptedAtMs,
+    List<ReportEntry>? reports,
   }) {
     return SessionState(
       ready: ready ?? this.ready,
@@ -134,6 +155,7 @@ class SessionState {
       activeSlots: activeSlots ?? this.activeSlots,
       termsVersion: termsVersion ?? this.termsVersion,
       termsAcceptedAtMs: termsAcceptedAtMs ?? this.termsAcceptedAtMs,
+      reports: reports ?? this.reports,
     );
   }
 }
@@ -329,6 +351,7 @@ class SessionNotifier extends Notifier<SessionState> {
       activeSlots: ActiveSlots.parse(_store.activeSlots),
       termsVersion: _store.termsVersion,
       termsAcceptedAtMs: _store.termsAcceptedAt,
+      reports: _store.reports,
     );
   }
 
@@ -383,6 +406,52 @@ class SessionNotifier extends Notifier<SessionState> {
   Future<void> setShowCallDiagnostics(bool value) async {
     await _store.setShowCallDiagnostics(value);
     state = state.copyWith(showCallDiagnostics: value);
+  }
+
+  /// 提交举报，并按 [block] 决定是否同时把对方加进屏蔽名单。
+  ///
+  /// 对同一个人重复提交是幂等的：已有记录**就地更新**（原因、时间、屏蔽位），
+  /// 不会在名单里叠出两行同一个人。
+  ///
+  /// [targetId] 为空时只留记录、不写屏蔽位 —— 来电拦截是按 uid 比对的，
+  /// 没有 uid 的屏蔽位永远不会命中，那样只会给用户一个假的「已屏蔽」。
+  Future<void> submitReport({
+    required String targetId,
+    required String targetName,
+    required String reasonCode,
+    required bool block,
+  }) async {
+    final List<ReportEntry> next = List<ReportEntry>.of(state.reports);
+    final ReportEntry entry = ReportEntry(
+      targetId: targetId,
+      targetName: targetName.isEmpty ? 'Unknown' : targetName,
+      reasonCode: reasonCode,
+      reportedAt: DateTime.now(),
+      blocked: block && targetId.isNotEmpty,
+    );
+    final int at =
+        next.indexWhere((ReportEntry e) => e.targetId == targetId);
+    if (at >= 0) {
+      next[at] = entry;
+    } else {
+      next.insert(0, entry);
+    }
+    await _store.saveReports(next);
+    state = state.copyWith(reports: next);
+  }
+
+  /// 解除屏蔽。
+  ///
+  /// **只翻屏蔽位，不删举报记录**：解除屏蔽的含义是「让他重新能打通你」，
+  /// 不是「撤回我举报过这件事」。删了记录会让屏蔽列表页凭空少一条历史，
+  /// 而用户只是想让对方能再打进来。
+  Future<void> unblockAccount(String targetId) async {
+    final List<ReportEntry> next = state.reports
+        .map((ReportEntry e) =>
+            e.targetId == targetId ? e.copyWith(blocked: false) : e)
+        .toList();
+    await _store.saveReports(next);
+    state = state.copyWith(reports: next);
   }
 
   /// 改我自己的活跃档位。

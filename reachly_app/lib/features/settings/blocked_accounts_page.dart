@@ -1,38 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../core/models/report_entry.dart';
+import '../../core/providers/reachly_providers.dart';
 
 /// 已屏蔽账号（p64）。
 ///
-/// MVP 阶段屏蔽关系只存在本地，不写服务端；解除屏蔽立即生效。
-class BlockedAccountsPage extends StatefulWidget {
+/// ## 这里的分量在于**名单必须是真的**
+///
+/// 上一版这一页是硬编码的 `Emma / Reported on Aug 14`：名单是假的，
+/// 而举报页却告诉用户「已经拉黑了，对方不能再打给你」。两页合起来
+/// 构成了一个完整的谎 —— 用户以为屏蔽生效了，实际什么都没发生。
+///
+/// 现在名单来自本地存储（`ReachlyStore.reports` 里 `blocked == true` 的那些），
+/// 且**拦截真的挂在通话链路上**（`CallOverlay` 收到来电时按 uid 拒接）。
+/// 因此这一页的文案只承诺实际做到的事：不能再打进来。
+/// 「移出好友列表」「停止双方任务」这两条从未实现，已从说明里删除。
+class BlockedAccountsPage extends ConsumerWidget {
   const BlockedAccountsPage({super.key});
 
   @override
-  State<BlockedAccountsPage> createState() => _BlockedAccountsPageState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<ReportEntry> blocked = ref.watch(sessionProvider).blockedAccounts;
 
-class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
-  /// 本地屏蔽列表（id → 名字）。阶段 2 换 Firestore 后从远端读取。
-  final List<_Blocked> _blocked = <_Blocked>[
-    _Blocked(id: 'f_emma', name: 'Emma', reason: 'Reported on Aug 14'),
-  ];
-
-  void _unblock(_Blocked entry) {
-    setState(() => _blocked.removeWhere((e) => e.id == entry.id));
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('${entry.name} is unblocked'),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: ReachlyColors.ink,
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ReachlyColors.background,
       body: SafeArea(
@@ -61,13 +54,12 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
                 ],
               ),
               const SizedBox(height: 24),
-              if (_blocked.isEmpty)
+              if (blocked.isEmpty)
                 const EmptyState(
                   icon: Icons.shield_outlined,
                   title: 'No blocked accounts',
-                  subtitle:
-                      'Anyone you block will show up here. They will not be '
-                      'able to call you or see your quests.',
+                  subtitle: 'Anyone you block will show up here. '
+                      'They will not be able to call you.',
                 )
               else ...<Widget>[
                 ReachlyCard(
@@ -75,12 +67,12 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
                   radius: ReachlyRadius.lg,
                   child: Column(
                     children: <Widget>[
-                      for (int i = 0; i < _blocked.length; i++) ...<Widget>[
+                      for (int i = 0; i < blocked.length; i++) ...<Widget>[
                         _BlockedRow(
-                          entry: _blocked[i],
-                          onUnblock: () => _unblock(_blocked[i]),
+                          entry: blocked[i],
+                          onUnblock: () => _unblock(context, ref, blocked[i]),
                         ),
-                        if (i < _blocked.length - 1)
+                        if (i < blocked.length - 1)
                           const Divider(
                               height: 1, color: ReachlyColors.stroke),
                       ],
@@ -98,9 +90,9 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Blocking removes the person from your friend list '
-                          'and stops all calls and quests between you. '
-                          'They are not told that you blocked them.',
+                          'Calls from blocked people are turned away before '
+                          'your phone rings, and they are not told that you '
+                          'blocked them. Unblocking lets them reach you again.',
                           style: TextStyle(
                             fontSize: 13,
                             height: 1.5,
@@ -118,20 +110,28 @@ class _BlockedAccountsPageState extends State<BlockedAccountsPage> {
       ),
     );
   }
-}
 
-class _Blocked {
-  const _Blocked({required this.id, required this.name, required this.reason});
-
-  final String id;
-  final String name;
-  final String reason;
+  Future<void> _unblock(
+    BuildContext context,
+    WidgetRef ref,
+    ReportEntry entry,
+  ) async {
+    await ref.read(sessionProvider.notifier).unblockAccount(entry.targetId);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${entry.targetName} is unblocked'),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: ReachlyColors.ink,
+      ),
+    );
+  }
 }
 
 class _BlockedRow extends StatelessWidget {
   const _BlockedRow({required this.entry, required this.onUnblock});
 
-  final _Blocked entry;
+  final ReportEntry entry;
   final VoidCallback onUnblock;
 
   @override
@@ -156,7 +156,7 @@ class _BlockedRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  entry.name,
+                  entry.targetName,
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -165,7 +165,7 @@ class _BlockedRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  entry.reason,
+                  entry.subtitle,
                   style: const TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,

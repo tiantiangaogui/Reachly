@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/call_record.dart';
@@ -79,10 +80,17 @@ class _Body extends StatelessWidget {
                   label: 'Video call',
                   color: ReachlyColors.primary,
                   onTap: () => context.push(
-                    '/call/setup',
-                    extra: quest == null
-                        ? _defaultExtra(CallMediaType.video)
-                        : _defaultExtra(CallMediaType.video),
+                    // 有主任务时必须带上它的 id —— 从通话中心发起的这一通
+                    // 同样要能推进任务，否则用户在这里打的电话「不算数」，
+                    // 而今日页上那个「Call now」却算。
+                    //
+                    // 此前这里两个分支写的是同一个表达式（`quest == null ?
+                    // A : A`），任务上下文从来没传出去过。
+                    AppRoutes.callSetup(
+                      quest == null
+                          ? _defaultExtra(CallMediaType.video)
+                          : 'quest:${quest.questId}',
+                    ),
                   ),
                 ),
               ),
@@ -93,8 +101,7 @@ class _Body extends StatelessWidget {
                   label: 'Voice call',
                   color: ReachlyColors.secondary,
                   onTap: () => context.push(
-                    '/call/setup',
-                    extra: _defaultExtra(CallMediaType.voice),
+                    AppRoutes.callSetup(_defaultExtra(CallMediaType.voice)),
                   ),
                 ),
               ),
@@ -266,8 +273,8 @@ class _RecentRow extends ConsumerWidget {
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: callable
-                    ? () => context.push('/call/setup',
-                        extra: 'friend:${entry.friendId}')
+                    ? () => context
+                        .push(AppRoutes.callSetup('friend:${entry.friendId}'))
                     : null,
                 child: Icon(
                   Icons.call_rounded,

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:reachly_app/app/route_params.dart';
 import 'package:reachly_app/core/models/achievement.dart';
 import 'package:reachly_app/core/models/call_record.dart';
 import 'package:reachly_app/core/models/friend.dart';
@@ -293,36 +294,33 @@ void main() {
     });
   });
 
-  group('★ 缺陷核验：/unlock 的成就 code 传递', () {
-    test('★ 已证实的缺陷：路由读 query、调用方传 extra —— code 被静默丢弃', () {
+  group('★ /unlock 的成就 code 传递（原缺陷已修，改为正向守卫）', () {
+    // 曾经的缺陷：路由读 query、调用方传 extra —— 通道不匹配，code 恒为 null，
+    // 「New badge unlocked!」点进来的那一页永远拿不到这一枚，只能退化成
+    // 「最近解锁的那枚」。修法不是给路由补一个 extra 分支（那只会让两条通道
+    // 并存），而是两边都走 `AppRoutes`（见 lib/app/route_params.dart）。
+    //
+    // 所以这条断言盯的是**通道与键名的同源性**，不是某一行代码长什么样：
+    // 只要还有一边自己拼字符串，同类缺陷就会换个形式回来。
+    test('调用方与路由走同一条通道（query），且键名同源', () {
       final String router = File('lib/app/router.dart').readAsStringSync();
-      final int routeAt = router.indexOf("path: '/unlock'");
-      expect(routeAt, greaterThan(-1));
-      final String routeBody = router.substring(routeAt, routeAt + 260);
-      final bool readsQuery =
-          routeBody.contains("state.uri.queryParameters['code']");
-      final bool readsExtra = routeBody.contains("state.extra as String?");
-
-      final String src =
+      final String reward =
           File('lib/features/rewards/reward_page.dart').readAsStringSync();
-      final int callAt = src.indexOf("'/unlock'");
-      expect(callAt, greaterThan(-1));
-      final String callSite = src.substring(callAt, callAt + 120);
-      final bool passesExtra = callSite.contains('extra:');
 
-      // ignore: avoid_print
-      print('[探针] /unlock — 路由读 query=$readsQuery / 路由读 extra=$readsExtra '
-          '/ 调用方传 extra=$passesExtra');
+      expect(
+          router.contains('state.uri.queryParameters[AppRoutes.kCode]'), isTrue,
+          reason: '路由必须从 query 读 code，且键名取自 AppRoutes');
 
-      // 现状固化：路由只认 query，调用方只传 extra → code 恒为 null。
-      expect(readsQuery, isTrue, reason: '路由当前从 query 参数取 code');
-      expect(readsExtra, isFalse, reason: '路由没有读 extra 的分支');
-      expect(passesExtra, isTrue, reason: '调用方在用 extra 传 code');
-      // 传递通道不匹配 = 这个参数从来没生效过。
-      expect(readsQuery && passesExtra, isTrue,
-          reason: '证实缺陷：通道不匹配，RewardPage 点「New badge unlocked!」'
-              '进来永远拿不到那一枚的确切 code，UnlockPage 会退化成'
-              '「按配置顺序的第一枚已解锁成就」。');
+      expect(reward.contains('AppRoutes.unlock('), isTrue,
+          reason: '调用方必须用 AppRoutes.unlock(...) 构造位置');
+      expect(reward.contains("'/unlock'"), isFalse,
+          reason: '不许自己拼 /unlock 字面量 —— 键名拼错不会报错，只会静默丢参');
+
+      // 通道 + 键名 + 编码的最终判据：构造出来的位置真的能解析回 code。
+      // 这一条不读源码，跑的是真实构造器。
+      final Uri uri = Uri.parse(AppRoutes.unlock('deep_1h'));
+      expect(uri.path, '/unlock');
+      expect(uri.queryParameters[AppRoutes.kCode], 'deep_1h');
     });
 
     test('UnlockPage 的兜底分支：code 丢了会显示什么', () {
