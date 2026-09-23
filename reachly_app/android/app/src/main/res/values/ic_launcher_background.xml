@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 取自主图标底色的近似值（gen_android_icons.py 采样四角得到）。
+     前景层不透明，该色实际不会露出。 -->
+<resources>
+    <color name="ic_launcher_background">#FDFCEA</color>
+</resources>
