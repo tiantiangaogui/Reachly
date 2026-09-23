@@ -4,6 +4,8 @@ import 'dart:math';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/foundation.dart';
 
+import 'call_permissions.dart';
+
 /// Agora 对频道名的硬限制。
 ///
 /// 单独定义为常量而不是散落的魔法数字：频道名超长时**网关不会告诉你
@@ -847,6 +849,11 @@ class AgoraRtcService
     required int uid,
     String token = '',
   }) async {
+    // Android 的摄像头/麦克风是运行时权限，必须在 initialize/startPreview
+    // 之前拿到 —— 否则预览只会静默失败成黑屏、对端听不到声音，UI 无任何
+    // 报错。纯语音通话不弹摄像头授权框。iOS/Web 不走这里（内部自带守卫）。
+    await ensureCallPermissions(video: profile == RtcMediaProfile.audioVideo);
+
     if (_engine != null) {
       // **不要**在已有引擎时复用：`_engine != null` 在多标签页下通常意味着
       // 「另一个标签页正在通话」（本实例是进程级单例，而页面是每标签页一份）。

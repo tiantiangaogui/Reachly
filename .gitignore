@@ -61,3 +61,10 @@ _tools/.last_bundle_hash
 Thumbs.db
 .idea/
 *.swp
+
+# ── Android / 打包产物 ────────────────────────────────────
+# 打好的 APK（单包 ~240MB，且含构建机绝对路径）。产物放 dist/，不入库。
+dist/
+*.apk
+# NDK/CMake 的构建缓存（vendored agora fork 里会生成，含绝对路径）
+**/.cxx/
