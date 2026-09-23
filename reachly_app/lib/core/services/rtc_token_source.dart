@@ -94,7 +94,12 @@ class HttpRtcTokenSource implements RtcTokenSource {
     }
     if (!kIsWeb) {
       // 非 Web 平台没有「当前页面 origin」这个概念，相对路径无从解析。
-      debugPrint('[RTC] token 端点是相对路径，但当前平台无法推导 origin');
+      // **这不是网络抖动，是配置形态不适用于原生**：必须在构建时注入绝对
+      // 地址（`_tools/build_apk.py` 已默认注入）。搞错的后果很隐蔽 ——
+      // 有证书模式下空 token 入会会被网关拒绝，用户只看到「通话双方都没有
+      // 画面」，而 release 包里没有控制台可看。
+      debugPrint('[RTC] token 端点是相对路径（$endpoint），原生平台无法解析 —— '
+          '请用 --dart-define=AGORA_TOKEN_ENDPOINT=<绝对地址> 重新构建');
       return null;
     }
     // 用当前页面的 origin 补齐。这样站点换域名、换端口都不用动配置。

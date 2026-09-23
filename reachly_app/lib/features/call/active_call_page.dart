@@ -497,7 +497,21 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
       );
       if (!mounted) return;
       if (!tokenSource.configured) {
+        // 没配端点 = 可能刻意的无证书模式，按原行为试一次空 token 入会。
         debugPrint('[RTC] 未配置 AGORA_TOKEN_ENDPOINT，将尝试无 token 入会');
+      } else if (token == null || token.isEmpty) {
+        // **配了端点却拿不到 token ⇒ 不要发这个注定被拒的入会。**
+        //
+        // 本项目 App ID 是证书模式，空 token 会被网关拒绝
+        // （`CAN_NOT_GET_GATEWAY_SERVER: dynamic use static key`）。发出去的
+        // 话用户看到的是一通打不通的电话 / 全黑画面，而原因只躺在 debugPrint
+        // 里 —— Android 首次出包正是踩了这个坑：包内 token 端点是相对路径，
+        // Web 能靠页面 origin 补全、原生不能。这里把原因摆到界面上。
+        rtc.reportLocalFailure(
+          'Could not reach the call server. '
+          'Check your connection and try again.',
+        );
+        return;
       }
       await rtc.join(
         channelId: session.channelId,

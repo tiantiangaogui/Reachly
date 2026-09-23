@@ -72,6 +72,24 @@ ENV.update({
     "ANDROID_HOME": str(SDK),
 })
 
+# 入会 token 服务地址（**必须是绝对地址**）。
+#
+# `Env.agoraTokenEndpoint` 的默认值是相对路径 `/api/agora/token`，这是为 Web 端
+# 设计的：浏览器能按当前页面的 origin 补全主机名，且站点换域名不用重编译。
+# 但原生包**没有「当前页面」这个概念** —— `Uri.base` 给不出 origin，Dart 侧
+# 直接拒绝解析（见 `rtc_token_source.dart` 的 `if (!kIsWeb)` 分支），于是拿不到
+# token；本项目 App ID 是证书模式，空 token 入会会被网关拒绝
+# （`CAN_NOT_GET_GATEWAY_SERVER: dynamic use static key`），
+# 表现为「通话双方都看不到画面/声音」。
+#
+# 真实事故（2026-09-23）：APK 第一次出包没注入这个值 → Web 端一直正常、
+# 一和 APK 通话就两端全黑。所以这里把它做成**构建脚本的默认行为**，
+# 并在自检里硬性要求它是绝对 http(s) 地址。
+TOKEN_ENDPOINT = os.environ.get(
+    "AGORA_TOKEN_ENDPOINT",
+    "https://reachly-live.app.workbuddy.host/api/agora/token",
+)
+
 
 def run(args: list[str], cwd: Path = ROOT, capture: bool = False) -> str:
     # Windows 上 .bat 不能直接交给 CreateProcess，得走 cmd /c
@@ -119,10 +137,25 @@ def preflight() -> None:
     if not PUB_CACHE.exists():
         print("   · PUB_CACHE 不存在，首次 pub get 会拉全量依赖（较慢）")
 
+    # 入会 token 端点必须是绝对地址（理由见文件头 TOKEN_ENDPOINT 的说明）。
+    # 这是硬性要求而不是提醒：搞错的后果是「通话两端全黑」，且没有任何提示。
+    if not TOKEN_ENDPOINT.startswith(("http://", "https://")):
+        sys.exit(
+            f"✗ AGORA_TOKEN_ENDPOINT 必须是绝对地址，当前是：{TOKEN_ENDPOINT}\n"
+            f"  相对路径只有 Web 端能用（靠页面 origin 补全）；原生包取不到 token，\n"
+            f"  有证书模式下入会会被网关直接拒绝 —— 表现为通话两端都没有画面。"
+        )
+    print(f"   · token 端点 {TOKEN_ENDPOINT}")
+
 
 def build() -> Path:
     print("② 构建 APK（release）")
-    run([FLUTTER, "build", "apk", "--release"], cwd=APP)
+    # 必须注入 token 端点：`Env.agoraTokenEndpoint` 的默认值是相对路径，
+    # 原生端解析不出主机名（见文件头 TOKEN_ENDPOINT 的说明）。
+    run([
+        FLUTTER, "build", "apk", "--release",
+        f"--dart-define=AGORA_TOKEN_ENDPOINT={TOKEN_ENDPOINT}",
+    ], cwd=APP)
     apk = APP / "build" / "app" / "outputs" / "flutter-apk" / "app-release.apk"
     if not apk.exists():
         sys.exit(f"✗ 构建结束但没找到产物：{apk}")

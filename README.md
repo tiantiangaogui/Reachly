@@ -157,6 +157,7 @@ python tool/check_web_plugins.py               # 校验 Web 插件桥接脚本
 | 权限 | Manifest 已声明 CAMERA / RECORD_AUDIO / MODIFY_AUDIO_SETTINGS / INTERNET / BLUETOOTH_CONNECT（12+）/ POST_NOTIFICATIONS（13+） |
 | 运行时权限 | Android 6+ 需运行时申请，否则通话**黑屏无麦且无报错**。实现在 `MainActivity.kt` 的原生 MethodChannel（`reachly/call_permissions`），纯语音通话只申请麦克风。**刻意不用 `permission_handler`**：它具备申请定位/通讯录的能力，与上架清单「不读通讯录、不收集定位」冲突（`listing_claims_probe_test` 会拦） |
 | core library desugaring | `flutter_local_notifications` 22.x 的硬要求，已在 `android/app/build.gradle.kts` 开启（`isCoreLibraryDesugaringEnabled` + `desugar_jdk_libs:2.1.4`） |
+| **入会 token 端点** | `_tools/build_apk.py` 会注入 `--dart-define=AGORA_TOKEN_ENDPOINT=https://…/api/agora/token`。**必须是绝对地址**：`Env.agoraTokenEndpoint` 的默认值是相对路径（`/api/agora/token`，为 Web 设计、靠页面 origin 补出主机名），而**原生包没有「当前页面」这个概念** —— 解析不出主机名就拿不到 token，本项目 App ID 是证书模式，空 token 入会必被网关拒绝，表现为**通话两端都没有画面**（2026-09-23 首次出包踩过，构建脚本现已默认注入并自检） |
 | Apple 登录 | Android 走 Web 式 OAuth，需要 `--dart-define=APPLE_SERVICE_ID=…` 与 `APPLE_REDIRECT_URI=…`；未注入时按钮会明确提示改用邮箱，不会崩 |
 
 **构建环境的两个硬约束**（踩过坑，脚本已内置自检）：

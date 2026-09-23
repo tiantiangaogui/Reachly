@@ -185,6 +185,15 @@ abstract class RtcService {
   /// 默认实现便于测试替身沿用：直接返回入参。
   int allocateLocalUid({required String selfId, required String peerId, String nonce = ''}) =>
       LocalUidFactory.fallback(selfId: selfId, peerId: peerId);
+
+  /// 由装配层报告一条**本地前置检查**的失败原因，让 UI 直接显示出来。
+  ///
+  /// 为什么需要它：这类原因（最典型的是「这个构建拿不到入会 token」）此前
+  /// 只写进 `debugPrint`，而 release 包里没有控制台 —— 用户看到的是一通打不
+  /// 通的电话或全黑的画面，日志里那句解释根本不在用户手上，排查只能靠猜。
+  /// 实测代价（2026-09-23）：Android 包内 token 端点是相对路径（Web 能靠页面
+  /// origin 补全、原生不能），表现为「Web 端一直正常、打成 APK 就两端全黑」。
+  void reportLocalFailure(String message);
 }
 
 /// 支持视频渲染的服务额外实现这个接口。
@@ -384,6 +393,9 @@ class NoopRtcService implements RtcService {
 
   @override
   Future<void> leave() async {}
+
+  @override
+  void reportLocalFailure(String message) {}
 
   @override
   Future<void> enableLocalVideoPublish(bool enabled) async {}
@@ -677,6 +689,11 @@ class AgoraRtcService
 
   @override
   ValueListenable<String?> get errorListenable => lastError;
+
+  @override
+  void reportLocalFailure(String message) {
+    lastError.value = message;
+  }
 
   @override
   VideoViewController? localVideoController(int localUid) {

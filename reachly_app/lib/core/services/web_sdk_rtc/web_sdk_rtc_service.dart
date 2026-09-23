@@ -171,6 +171,11 @@ class WebSdkRtcService
   ValueListenable<String?> get cameraErrorListenable => cameraError;
   @override
   ValueListenable<String?> get errorListenable => lastError;
+
+  @override
+  void reportLocalFailure(String message) {
+    lastError.value = message;
+  }
   @override
   ValueListenable<int> get surfaceEpochListenable => surfaceEpoch;
 
