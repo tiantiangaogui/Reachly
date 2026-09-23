@@ -142,10 +142,19 @@ void main() {
         reason: '必须先退出通话页、再在后台结算。'
             '顺序反过来用户就要盯着通话页等结算写完',
       );
+      // ⚠️ 这里原先断言的是 `await _settleAfterHangUp\(` **不出现** ——
+      // 而那个方法名早已改成 `_settleCall`，lib 里查无此名，
+      // 于是这条断言**永远为真**（假绿：真要有人写出 `await _settleCall(`
+      // 它也不会红）。现在正面钉住真实写法。
       expect(
-        RegExp(r'await\s+_settleAfterHangUp\(').hasMatch(hangUp),
+        RegExp(r'unawaited\(\s*_settleCall\(').hasMatch(hangUp),
+        isTrue,
+        reason: '结算必须 unawaited —— 它是「通话之外」的记账，不该拖住退出',
+      );
+      expect(
+        RegExp(r'await\s+_settleCall\(').hasMatch(hangUp),
         isFalse,
-        reason: '结算不得被 await —— 它是「通话之外」的记账，不该拖住退出',
+        reason: '不得 await 结算：弱网下用户要盯着通话页等记账写完',
       );
     });
 

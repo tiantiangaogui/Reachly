@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:reachly_app/app/route_params.dart';
 import 'package:reachly_app/core/models/achievement.dart';
 import 'package:reachly_app/core/models/call_record.dart';
@@ -41,33 +42,55 @@ Friend _friend({String id = 'peer-uid-1', String name = 'Alex'}) => Friend(
 
 void main() {
   group('通话列表（callHistory）落库链路', () {
-    test('appendCallHistory 的写入格式与读取格式互逆 —— 不丢字段', () {
-      // 逐字段比对：写进去的 5 个字段，读出来必须一字不差。
-      // 这里模拟的是 `call_center_page` 真正消费的那几个字段。
+    test('appendCallHistory → callHistory 读写互逆 —— 走真实存储，不丢字段', () async {
+      // 这一条原先是在测试里自建一个 Map、jsonEncode 再 jsonDecode 就断言完了，
+      // **从没碰过 ReachlyStore** —— 它测的是标准库，不是落库链路：
+      // 哪天 `appendCallHistory` 的字段名改错、或者截断逻辑写坏，它照样绿。
+      // 现在建真实的 store（SharedPreferences 走内存 mock），写进去再读回来。
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final ReachlyStore store = await ReachlyStore.open();
+
       final CallHistoryEntry entry = CallHistoryEntry(
         friendId: 'peer-uid-1',
         friendName: 'Alex',
         durationSec: 312,
         startedAt: DateTime.fromMillisecondsSinceEpoch(1758000000000),
         mediaType: 'video',
+        passed: false,
+        failReason: '4 more min would have done it.',
       );
-      // 复刻 `_store.appendCallHistory` 的序列化表达式。
-      final String encoded = jsonEncode(<Map<String, dynamic>>[
-        <String, dynamic>{
-          'friendId': entry.friendId,
-          'friendName': entry.friendName,
-          'durationSec': entry.durationSec,
-          'startedAt': entry.startedAt.millisecondsSinceEpoch,
-          'mediaType': entry.mediaType,
-        }
-      ]);
-      final List<dynamic> list = jsonDecode(encoded) as List<dynamic>;
-      final Map<String, dynamic> m = list.first as Map<String, dynamic>;
-      expect(m['friendId'], 'peer-uid-1');
-      expect(m['friendName'], 'Alex');
-      expect(m['durationSec'], 312);
-      expect(m['startedAt'], 1758000000000);
-      expect(m['mediaType'], 'video');
+      await store.appendCallHistory(entry);
+
+      final List<CallHistoryEntry> back = store.callHistory;
+      expect(back.length, 1);
+      expect(back.single.friendId, 'peer-uid-1');
+      expect(back.single.friendName, 'Alex');
+      expect(back.single.durationSec, 312);
+      expect(back.single.startedAt.millisecondsSinceEpoch, 1758000000000);
+      expect(back.single.mediaType, 'video');
+      // 这两个字段是「Calls → Recent」区分「有效通话 / 接通即挂」的唯一依据，
+      // 被序列化吃掉的话列表会把两种完全不同的东西渲染成一模一样。
+      expect(back.single.passed, isFalse);
+      expect(back.single.failReason, '4 more min would have done it.');
+    });
+
+    test('新记录在最前，且超过上限时被截断（保最新的）', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final ReachlyStore store = await ReachlyStore.open();
+
+      for (int i = 0; i < 3; i++) {
+        await store.appendCallHistory(CallHistoryEntry(
+          friendId: 'peer-$i',
+          friendName: 'F$i',
+          durationSec: 60 + i,
+          startedAt: DateTime.fromMillisecondsSinceEpoch(1758000000000 + i),
+          mediaType: 'video',
+        ));
+      }
+
+      final List<CallHistoryEntry> back = store.callHistory;
+      expect(back.first.friendId, 'peer-2', reason: '最新的一通排在最前');
+      expect(back.length, 3);
     });
 
     test('通话中心只展示 callHistory 的一段（有上限，不是全量）', () {

@@ -21,6 +21,7 @@ import '../services/cloudinary_service.dart';
 import '../services/rtc_factory.dart';
 import '../services/rtc_service.dart';
 import '../utils/achievement_engine.dart';
+import '../utils/friend_sync_rules.dart';
 import '../utils/quest_generator.dart';
 import '../utils/quest_judge.dart';
 
@@ -860,18 +861,24 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
     final ReachlyData base = state.valueOrNull ?? current;
 
     if (fetched.friends.isEmpty) {
-      // 查询失败（权限/网络）绝不能清本地 —— 那会把「暂时读不到」
-      // 变成「永久删掉」。失败分类已在 fetchFriends 里归好类。
-      if (!fetched.succeeded) {
-        debugPrint('好友同步跳过：云端查询失败（${fetched.failure}）');
-        return FriendSyncOutcome.failed;
+      // 「查询失败（权限/网络）绝不能清本地」这条判断的唯一实现是
+      // `FriendSyncRules.decideOnEmpty` —— 抽出去是为了让它能被真实测试覆盖，
+      // 而不是靠测试里复刻一份同样的 if 链（副本绿着、实现错了没人发现）。
+      switch (FriendSyncRules.decideOnEmpty(
+        succeeded: fetched.succeeded,
+        deleteOnEmpty: deleteOnEmpty,
+        hasLocalFriends: current.friends.isNotEmpty,
+      )) {
+        case EmptyFriendsAction.keep:
+          debugPrint('好友同步跳过：云端查询失败（${fetched.failure}）');
+          return FriendSyncOutcome.failed;
+        case EmptyFriendsAction.clear:
+          await store.overwriteFriendsLocally(const <Friend>[]);
+          state = AsyncData(_withFriends(base, const <Friend>[]));
+          return FriendSyncOutcome.cleared;
+        case EmptyFriendsAction.nothing:
+          return FriendSyncOutcome.empty;
       }
-      if (deleteOnEmpty && current.friends.isNotEmpty) {
-        await store.overwriteFriendsLocally(const <Friend>[]);
-        state = AsyncData(_withFriends(base, const <Friend>[]));
-        return FriendSyncOutcome.cleared;
-      }
-      return FriendSyncOutcome.empty;
     }
 
     final List<Friend> remote = fetched.friends;

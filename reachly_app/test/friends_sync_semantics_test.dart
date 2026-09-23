@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reachly_app/core/models/friend.dart';
 import 'package:reachly_app/core/services/account_service.dart';
+import 'package:reachly_app/core/utils/friend_sync_rules.dart';
 
 /// 好友读取结果类型的语义回归。
 ///
@@ -70,60 +73,58 @@ void main() {
   });
 
   group('好友列表为空时的清空条件', () {
-    /// 复刻 `ReachlyDataNotifier.syncFriendsFromCloud` 的判定逻辑。
-    /// 只有「查询成功 + 确实为空 + 显式允许删」三者同时成立才返回 true。
-    bool shouldClearLocal({
-      required FriendsFetchResult fetched,
+    // 这一段原先在测试里**复刻**了一份判定逻辑（`shouldClearLocal`），
+    // 与生产代码零耦合 —— 实现改了它照样绿。现在判定唯一实现在
+    // `FriendSyncRules.decideOnEmpty`，下面直接测那一份。
+    EmptyFriendsAction decide({
+      required bool succeeded,
       required bool deleteOnEmpty,
       required bool hasLocalFriends,
-    }) {
-      if (fetched.friends.isNotEmpty) return false;
-      if (!fetched.succeeded) return false;
-      return deleteOnEmpty && hasLocalFriends;
-    }
+    }) =>
+        FriendSyncRules.decideOnEmpty(
+          succeeded: succeeded,
+          deleteOnEmpty: deleteOnEmpty,
+          hasLocalFriends: hasLocalFriends,
+        );
 
     test('查询失败时绝不清空本地好友', () {
       expect(
-        shouldClearLocal(
-          fetched: const FriendsFetchResult(
-            friends: <Friend>[],
-            succeeded: false,
-            failure: 'permission-denied',
-          ),
-          deleteOnEmpty: true,
-          hasLocalFriends: true,
-        ),
-        isFalse,
+        decide(succeeded: false, deleteOnEmpty: true, hasLocalFriends: true),
+        EmptyFriendsAction.keep,
         reason: '一次权限错误不该把用户的好友全删掉',
       );
     });
 
     test('查询成功且确实为空、且允许删时，才清空', () {
       expect(
-        shouldClearLocal(
-          fetched: const FriendsFetchResult(
-            friends: <Friend>[],
-            succeeded: true,
-          ),
-          deleteOnEmpty: true,
-          hasLocalFriends: true,
-        ),
-        isTrue,
+        decide(succeeded: true, deleteOnEmpty: true, hasLocalFriends: true),
+        EmptyFriendsAction.clear,
       );
     });
 
     test('未显式允许删时不清空', () {
       expect(
-        shouldClearLocal(
-          fetched: const FriendsFetchResult(
-            friends: <Friend>[],
-            succeeded: true,
-          ),
-          deleteOnEmpty: false,
-          hasLocalFriends: true,
-        ),
-        isFalse,
+        decide(succeeded: true, deleteOnEmpty: false, hasLocalFriends: true),
+        EmptyFriendsAction.nothing,
       );
+    });
+
+    test('本地本来就没有好友时不需要「清空」这个动作', () {
+      expect(
+        decide(succeeded: true, deleteOnEmpty: true, hasLocalFriends: false),
+        EmptyFriendsAction.nothing,
+        reason: '已经是空的，再走一次清空只会多一次落盘与状态推送',
+      );
+    });
+
+    test('生产代码必须真的调用这条规则（不是各留一份 if）', () {
+      // 抽成纯函数之后最大的风险是「测试测新函数、生产还走老 if」——
+      // 那就又回到了「测副本」。补一条接线断言把它焊住。
+      final String providers = File(
+              'lib/core/providers/reachly_providers.dart')
+          .readAsStringSync();
+      expect(providers.contains('FriendSyncRules.decideOnEmpty('), isTrue,
+          reason: 'syncFriendsFromCloud 必须走 FriendSyncRules.decideOnEmpty');
     });
   });
 

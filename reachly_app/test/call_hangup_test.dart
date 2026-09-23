@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reachly_app/core/models/call_record.dart';
 import 'package:reachly_app/core/models/friend.dart';
 import 'package:reachly_app/core/models/quest.dart';
+import 'package:reachly_app/core/models/user.dart';
 import 'package:reachly_app/core/services/call_signaling_service.dart';
+import 'package:reachly_app/core/utils/quest_judge.dart';
 
 /// 锁死「对端挂断时本端如何判断该不该收尾」这条规则。
 ///
@@ -155,15 +157,56 @@ void main() {
   });
 
   group('CallMediaType 与语音任务', () {
-    test('语音任务不要求摄像头', () {
-      // 判定管道第 ⑤ 步：voice 直接通过。这条钉住那个短路 ——
-      // 否则语音通话会被要求「50% 时间开摄像头」而永远无法达成。
-      expect(CallMediaType.voice, isNot(CallMediaType.video));
-      const List<CallMediaType> both = <CallMediaType>[
-        CallMediaType.voice,
-        CallMediaType.video,
-      ];
-      expect(both.length, 2);
+    test('语音通话不要求摄像头（判定管线里的那条短路）', () {
+      // ⚠️ 这一条原先只写了 `expect(voice, isNot(video))` 和一个本地 list 的
+      // 长度断言 —— 拿枚举常量与局部变量互测，**永远为真**，与判题逻辑毫无
+      // 关系。判定里真正的短路在 `quest_judge.dart`：
+      //   mediaOk = mediaType == voice || (双方摄像头比例 >= 0.5)
+      // 所以这里把语音通话真的喂进判定：摄像头比例全 0 也必须通过。
+      const CallQualitySample cameraOff = CallQualitySample(
+        avgRttMs: 86,
+        packetLossPercent: 2.1,
+        cameraOnRatioSelf: 0,
+        cameraOnRatioPeer: 0,
+        muteRatioSelf: 0,
+        muteRatioPeer: 0,
+      );
+      const Friend peer = Friend(
+        id: 'f_probe',
+        name: 'Tom',
+        bondLevel: BondLevel.friend,
+        bondScore: 30,
+        status: PresenceStatus.online,
+      );
+      const Quest quest = Quest(
+        questId: 'q_probe',
+        title: 'Daily Hello',
+        description: '',
+        period: QuestPeriod.daily,
+        scenario: QuestScenario.standard,
+        target: QuestTarget.any,
+        durationSec: 300,
+        rewardEmber: 10,
+        rewardXp: 20,
+        streakEligible: true,
+      );
+
+      CallJudgement judge(CallMediaType media) => QuestJudge.evaluate(
+            quest: quest,
+            friend: peer,
+            durationSec: 300,
+            mediaType: media,
+            quality: cameraOff,
+            counters: RateLimitCounters.empty,
+            previousProgress: null,
+            now: DateTime(2026, 9, 20, 14),
+          );
+
+      expect(judge(CallMediaType.voice).passed, isTrue,
+          reason: '语音通话压根没有摄像头，要求「50% 时间开着」会让语音任务'
+              '永远无法达成 —— 这条短路必须存在');
+      expect(judge(CallMediaType.video).passed, isFalse,
+          reason: '视频通话摄像头全程关着仍应判失败（短路不能反过来漏到视频）');
     });
   });
 

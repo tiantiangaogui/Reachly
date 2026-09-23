@@ -159,13 +159,10 @@ void main() {
     });
 
     test('★ 对端挂断时本端必须结算（否则那 5 通永远丢失）', () {
-      final String page = _stripComments(
-          _read('lib/features/call/active_call_page.dart'));
-      final int idx = page.indexOf('void _finishFromPeer(');
-      expect(idx, isNonNegative);
-      final int next = page.indexOf('\n  ///', idx + 10);
-      final String body =
-          page.substring(idx, next < 0 ? page.length : next);
+      final String body = _bodyOf(
+          _read('lib/features/call/active_call_page.dart'),
+          'void _finishFromPeer(');
+      expect(body, isNotEmpty, reason: '找不到 _finishFromPeer');
       expect(body.contains('_settleCall('), isTrue,
           reason: '★ 实测：10 通里有 5 通是对方挂断的，'
               '当时本端完全不结算 ⇒ 零记录、零进度');
@@ -175,15 +172,43 @@ void main() {
     });
 
     test('没接通的通话不结算（declined / cancelled / timeout 不留记录）', () {
-      final String page = _stripComments(
-          _read('lib/features/call/active_call_page.dart'));
-      final int idx = page.indexOf('void _finishFromPeer(');
-      final int next = page.indexOf('\n  ///', idx + 10);
-      final String body = page.substring(idx, next < 0 ? page.length : next);
+      final String body = _bodyOf(
+          _read('lib/features/call/active_call_page.dart'),
+          'void _finishFromPeer(');
+      expect(body, isNotEmpty, reason: '找不到 _finishFromPeer');
       expect(body.contains('CallSignalStatus.ended'), isTrue,
           reason: '只有 ended 才算「真的通过话」');
     });
   });
+}
+
+/// 取某个成员方法/函数的方法体（含花括号）。
+///
+/// ## 为什么不能沿用「找下一个 `\n  ///`」那种定界
+///
+/// 那套写法要先 `_stripComments`，而**剥注释会把整行 `///` 抹成空行** ——
+/// 之后在剥完的文本里找 `'\n  ///'` 必然返回 -1，"方法体"就退化成整个文件。
+/// 于是 `body.contains('_settleCall(')` 这类断言变成**恒真**：
+/// 真把 `_settleCall` 从 `_finishFromPeer` 里删掉，测试也不会红。
+/// （这条假绿实测确认过，见 `代码全面审查报告.md` T-4。）
+///
+/// 现在的做法：先剥注释（顺带排掉注释里的花括号干扰），再用花括号配平取体。
+String _bodyOf(String source, String signature) {
+  final String src = _stripComments(source);
+  final int start = src.indexOf(signature);
+  if (start < 0) return '';
+  final int open = src.indexOf('{', start);
+  if (open < 0) return '';
+  int depth = 0;
+  for (int i = open; i < src.length; i++) {
+    if (src[i] == '{') {
+      depth++;
+    } else if (src[i] == '}') {
+      depth--;
+      if (depth == 0) return src.substring(open, i + 1);
+    }
+  }
+  return src.substring(open);
 }
 
 String _read(String rel) {

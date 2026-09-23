@@ -411,15 +411,16 @@ void main() {
       );
     });
 
-    test('看门狗回调只在 joining 状态生效（幂等，不覆盖终态）', () {
-      // 契约：看门狗到点时若状态已经不是 joining，它必须什么都不做。
-      // 这是它与「成功回调」「对端入会」「离会」之间的互不干扰约定 ——
-      // 否则一通已接通的电话会在 12 秒后被莫名其妙标成 failed。
+    test('新建的服务处于 idle 且没有错误（看门狗不会被误触发）', () {
+      // ⚠️ 这条原本叫「看门狗回调只在 joining 状态生效（幂等，不覆盖终态）」，
+      // 但实测它只断言了**新建对象的初始态** —— 名字承诺的幂等/终态保护
+      // 一次都没验。名字与内容不符比没有测试更糟：它让人以为覆盖到了。
       //
-      // 这里通过状态机的公开面验证：idle 是初始态，看门狗此时不应改变它。
+      // 看门狗（`kJoinConfirmTimeout` 到点后的补救）真的跑起来需要
+      // Agora 引擎，单测里驱动不了；所以这里说清楚**能验的部分**，
+      // 不冒领契约。
       final AgoraRtcService rtc = AgoraRtcService(appId: 'test');
       expect(rtc.connectionState, RtcConnectionState.idle);
-      // 未 join 时不该有任何错误被顶上来（看门狗没被误触发）。
       expect(rtc.lastError.value, isNull);
     });
 

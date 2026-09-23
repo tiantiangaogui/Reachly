@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reachly_app/core/services/account_service.dart';
 
@@ -87,11 +89,25 @@ void main() {
   });
 
   group('邀请码归一化', () {
-    test('小写输入按大写处理（用户手输常见）', () {
-      // resolveInviteCode 内部 toUpperCase 后再查。这里只验证
-      // 「长度校验发生在归一化之后」这个语义：小写 6 位是合法长度。
-      const String lower = 'abcd23';
-      expect(lower.trim().toUpperCase().length, AccountService.inviteLength);
+    test('长度校验发生在归一化之后（用户手输小写码不该被判非法）', () {
+      // ⚠️ 这一条原先写的是：
+      //   expect('abcd23'.trim().toUpperCase().length, AccountService.inviteLength)
+      // 纯字符串字面量运算 —— 与生产代码没有任何关系，**永远为真**。
+      // 真正要守的是 `_lookupInvite` 里的**顺序**：先 `trim().toUpperCase()`
+      // 再比长度。顺序反过来的话，用户在输入框里敲的小写邀请码会被
+      // 「格式不对」直接拒掉，而他看到的只是「邀请码无效」。
+      final String src =
+          File('lib/core/services/account_service.dart').readAsStringSync();
+      // 从**定义处**向后找，而不是切一段固定长度的窗口：`_lookupInvite(`
+      // 在文件里还有调用点，从首个命中处取窗口会取偏（这条已经踩过一次）。
+      final int def = src.indexOf('Future<_InviteEntry?> _lookupInvite(');
+      expect(def, isNonNegative, reason: '找不到 _lookupInvite 定义');
+      final int normalize = src.indexOf('trim().toUpperCase()', def);
+      final int lengthCheck = src.indexOf('length != inviteLength', def);
+      expect(normalize, isNonNegative, reason: '必须做归一化');
+      expect(lengthCheck, isNonNegative, reason: '必须有长度校验');
+      expect(normalize, lessThan(lengthCheck),
+          reason: '归一化必须在长度校验之前 —— 反了小写邀请码会被直接拒掉');
     });
   });
 }
