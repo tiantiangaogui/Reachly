@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import shutil
 from datetime import datetime
@@ -64,11 +65,21 @@ def sha256_of(path: Path) -> str:
 
 
 def build_html(*, apk_name: str, version: str, code: str, pkg: str,
-               size: str, digest: str, built: str, base_url: str) -> str:
+               size: str, digest: str, built: str, base_url: str,
+               flat: bool = False, with_qr: bool = True) -> str:
     notes = "\n".join(f"        <li>{n}</li>" for n in NOTES)
     # 文件名里的 `+`（版本号 1.1.0+2）在 URL 路径中要转义成 %2B：
     # 部分浏览器/代理会把它当成空格，导致 404。
     apk_href = quote(apk_name, safe="")
+    apk_js = json.dumps(apk_name)
+    # 云端部署时页面与 APK 同目录（flat）；本地服务时页面在 download/ 子目录。
+    prefix = "" if flat else "../"
+    qr_card = "" if not with_qr else f"""
+  <div class="card qr">
+    <h2>手机扫码打开本页</h2>
+    <img src="qr.png" alt="页面二维码">
+    <p class="hint">{base_url}</p>
+  </div>"""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -139,7 +150,17 @@ def build_html(*, apk_name: str, version: str, code: str, pkg: str,
   <p class="sub">Android 验收包 · 仅用于内部测试，不对外分发</p>
 
   <div class="card">
-    <a class="dl" href="../{apk_href}">下载安装包（{size}）</a>
+    <a class="dl" id="dl" href="{prefix}{apk_href}">下载安装包（{size}）</a>
+    <script>
+      // 云端分享链接是 /?sharecode=xxx 形态：静态相对链接会把查询串丢掉，
+      // 请求就成了不带凭证的裸路径（实测 403「链接不完整」）。
+      // 这里用当前页面的 origin + query 重新拼一次，页面在本地服务 / 云端
+      // 分享链接两种形态下都能正确下载。
+      (function () {{
+        var a = document.getElementById('dl');
+        if (a) a.href = location.origin + '/' + {apk_js} + location.search;
+      }})();
+    </script>
     <p class="hint">点击后若提示“无法安装”，先允许浏览器安装未知来源应用</p>
   </div>
 
@@ -176,12 +197,7 @@ def build_html(*, apk_name: str, version: str, code: str, pkg: str,
     </ol>
   </div>
 
-  <div class="card qr">
-    <h2>手机扫码打开本页</h2>
-    <img src="qr.png" alt="页面二维码">
-    <p class="hint">{base_url}</p>
-  </div>
-
+{qr_card}
   <div class="warn">
     这是 <b>debug 签名</b> 的测试包，不能提交应用商店；测试完请装回正式版。
   </div>
@@ -199,28 +215,37 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:8080",
                         help="手机访问本页的地址（用于二维码）")
+    parser.add_argument("--out-dir", default=str(OUT),
+                        help="页面输出目录（默认 dist/download）")
+    parser.add_argument("--flat", action="store_true",
+                        help="页面与 APK 同目录（云端部署用），下载链接改为同级相对路径")
+    parser.add_argument("--no-qr", action="store_true",
+                        help="不生成页面内二维码（公网地址发布后单独出二维码）")
     args = parser.parse_args()
 
     apk, version, code, pkg = newest_apk()
     digest = sha256_of(apk)
     built = datetime.fromtimestamp(apk.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     html = build_html(
         apk_name=apk.name, version=version, code=code, pkg=pkg,
         size=human_size(apk.stat().st_size), digest=digest,
         built=built, base_url=args.base_url.rstrip("/") + "/download/",
+        flat=args.flat, with_qr=not args.no_qr,
     )
-    (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    print(f"✓ 页面  {out / 'index.html'}")
 
-    import qrcode  # 延迟导入：只有需要二维码时才依赖它
-    img = qrcode.make(args.base_url.rstrip("/") + "/download/")
-    img.save(OUT / "qr.png")
+    if not args.no_qr:
+        import qrcode  # 延迟导入：只有需要二维码时才依赖它
+        img = qrcode.make(args.base_url.rstrip("/") + "/download/")
+        img.save(out / "qr.png")
+        print(f"✓ 二维码 {out / 'qr.png'}")
 
-    print(f"✓ 页面  {OUT / 'index.html'}")
-    print(f"✓ 二维码 {OUT / 'qr.png'}")
     print(f"  指向 {apk.name}（{human_size(apk.stat().st_size)}）")
-    print(f"  手机打开 {args.base_url.rstrip('/')}/download/")
+    print(f"  打开 {args.base_url.rstrip('/')}{'/download/' if not args.flat else ''}")
 
 
 if __name__ == "__main__":
