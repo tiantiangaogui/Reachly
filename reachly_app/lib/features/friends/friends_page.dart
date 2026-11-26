@@ -7,6 +7,7 @@ import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/friend.dart';
 import '../../core/providers/reachly_providers.dart';
+import 'online_people_list.dart';
 
 /// 好友列表（p11）。
 ///
@@ -18,7 +19,7 @@ class FriendsPage extends ConsumerStatefulWidget {
   ConsumerState<FriendsPage> createState() => _FriendsPageState();
 }
 
-enum _FriendFilter { all, close, family }
+enum _FriendFilter { all, close, family, online }
 
 class _FriendsPageState extends ConsumerState<FriendsPage> {
   _FriendFilter _filter = _FriendFilter.all;
@@ -36,6 +37,9 @@ class _FriendsPageState extends ConsumerState<FriendsPage> {
             .toList();
       case _FriendFilter.family:
         return source.where((f) => f.isFamily).toList();
+      case _FriendFilter.online:
+        // 在线列表不走本地好友数据（见 OnlinePeopleList）。
+        return const <Friend>[];
     }
   }
 
@@ -86,7 +90,9 @@ class _FriendsPageState extends ConsumerState<FriendsPage> {
                   ),
                 ),
                 Expanded(
-                  child: RefreshIndicator(
+                  child: _filter == _FriendFilter.online
+                      ? OnlinePeopleList(friends: data.friendsByBond)
+                      : RefreshIndicator(
                     color: ReachlyColors.primary,
                     onRefresh: () => ref
                         .read(dataProvider.notifier)
@@ -139,6 +145,7 @@ class _SegmentedControl extends StatelessWidget {
       (_FriendFilter.all, 'All'),
       (_FriendFilter.close, 'Close'),
       (_FriendFilter.family, 'Family'),
+      (_FriendFilter.online, 'Online'),
     ];
 
     return Container(

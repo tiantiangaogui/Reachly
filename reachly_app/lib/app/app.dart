@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/models/online_user.dart';
+import '../core/providers/reachly_providers.dart';
 import '../features/call/call_overlay.dart';
 import 'router.dart';
 import 'theme/theme.dart';
 
-/// 应用根组件：MaterialApp + go_router + 全局通话覆盖层。
+/// 应用根组件：MaterialApp + go_router + 全局通话覆盖层 + 在线心跳。
 ///
 /// ## 为什么在 `builder` 里挂 `CallOverlay`
 ///
@@ -24,11 +28,60 @@ import 'theme/theme.dart';
 /// 即 `builder` 收到的 context 是 `Router` 的**父级**。所以覆盖层里
 /// `context.go(...)` 会抛 `No GoRouter found in context`。
 /// 需要从覆盖层导航时必须用 [reachlyNavigatorKey]（已传给 routerConfig）。
-class ReachlyApp extends StatelessWidget {
+///
+/// ## 在线心跳
+///
+/// Friends 页的 `Online` 列表按 `directory/{uid}.lastActiveAt` 排序，所以
+/// App 在前台时要定期续期：启动、回到前台、以及前台期间每 2 分钟各一次。
+/// 心跳失败只记日志 —— 它是锦上添花，不该影响任何主流程。
+class ReachlyApp extends ConsumerStatefulWidget {
   const ReachlyApp({super.key});
 
   @override
+  ConsumerState<ReachlyApp> createState() => _ReachlyAppState();
+}
+
+class _ReachlyAppState extends ConsumerState<ReachlyApp> {
+  Timer? _heartbeat;
+  AppLifecycleListener? _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _touchPresence);
+    _heartbeat = Timer.periodic(
+      OnlineDirectory.heartbeatInterval,
+      (_) => _touchPresence(),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) => _touchPresence());
+  }
+
+  @override
+  void dispose() {
+    _heartbeat?.cancel();
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+
+  /// 写一次在线心跳。未登录 / 没有 uid 时直接跳过。
+  void _touchPresence() {
+    final SessionState session = ref.read(sessionProvider);
+    if (!session.signedIn || session.userId.isEmpty) return;
+    unawaited(OnlineDirectory.touch(
+      uid: session.userId,
+      displayName: session.displayName,
+      avatarUrl: session.avatarUrl,
+    ));
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // 登录成功的那一刻就上线，不必等下一次定时器。
+    ref.listen<SessionState>(sessionProvider,
+        (SessionState? prev, SessionState next) {
+      if (next.signedIn && !(prev?.signedIn ?? false)) _touchPresence();
+    });
+
     return MaterialApp.router(
       title: 'Reachly',
       debugShowCheckedModeBanner: false,
