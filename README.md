@@ -12,6 +12,34 @@
 
 ---
 
+## 1.1.0 迭代状态（2026-11-26）
+
+> 交接细节见 **[`docs/1.1.0_技术交接.md`](docs/1.1.0_技术交接.md)** —— 含人工合并清单、
+> 必须由技术团队执行的部署项，以及"哪项已验证 / 哪项还没验"。
+
+**已同步 1.0.0（已上架版）**
+
+- 生产环境：Firebase 项目 `reachly-8c81f`、Agora **双 App ID**（debug/release 按 `kDebugMode` 切）、iOS Bundle `com.mutell.realchlypackapp`
+- iOS 工程：`Podfile`、`Runner.entitlements`（Sign in with Apple）、`pbxproj`（含 `CODE_SIGN_ENTITLEMENTS`）、生产 `GoogleService-Info.plist`
+- `apple_auth` 增强（可用性预检 / 错误映射 / `isNewUser`）、首页「Talk about next」
+
+**1.1.0 新增**
+
+- **路由守卫**：未登录 / 未过年龄门 / 未过权限页不能再靠深链直达（原年龄门可被 URL 绕过）
+- **Friends ▸ Online**：按心跳排序的在线列表（新上线在前）+ 「可被发现」开关（默认开，可关）
+- 通话控制：**外放/听筒**、**前后摄像头切换**（仅原生端）
+- 修复：通话结束后摘要页可能卡在 "Working out your results…"（结算竞态）
+- 隐私政策：补「昵称与头像会向其他用户展示」并指出开关位置；删掉已下线功能的失实承诺
+
+**⚠️ 提审前必须完成（按阻塞顺序）**
+
+1. **token 服务恢复 + 换 release 证书** —— 当前 `/api/agora/*` 不可用（见下方第 3 节警告）
+2. `reachly-8c81f` 部署 `apps/reachly/directory` 的 Firestore 规则（否则 Online 列表为空）
+3. `lib/core/services/rtc_service.dart` **人工合并**（双方都改过，不能整份覆盖）
+4. iOS 真机出包 + Apple 登录验证（Windows 上无法出 iOS 包）
+
+---
+
 ## 技术人员配置清单（上线前必读）
 
 代码已经能跑，但下面几项**必须由人在控制台侧配置**，代码里改不了。
@@ -75,7 +103,13 @@ flutter build web --release \
 
 ### 3. Agora RTC + token 服务
 
-**代码位置**：`reachly_app/lib/core/config/env.dart`（`agoraAppId` / `agoraTokenEndpoint`）、
+> **⚠️ 2026-11-26 现状：token 服务当前不在线上，通话不可用。**
+> 发布 APK 下载页时占用了同一个发布位，`https://reachly-live.app.workbuddy.host/api/agora/*`
+> 现在返回「链接不完整」。更关键的是：`_deploy/.env` 里仍是**旧测试服** App ID，
+> 而 1.1.0 已切到**正式服** —— **恢复前必须先换 `AGORA_APP_CERTIFICATE`**，
+> 否则签出的 token 会被网关拒绝（表现为"两端都没画面"）。详见交接文档 §2.2。
+
+**代码位置**：`reachly_app/lib/core/config/env.dart`（`Env.agoraAppId` / `agoraTokenEndpoint`）、
 服务实现 `_deploy/server.js` + `_deploy/src/AccessToken2.js`
 
 **这是本项目唯一需要运维的服务。** 因为 App ID 开了证书，
@@ -159,6 +193,16 @@ python tool/check_web_plugins.py               # 校验 Web 插件桥接脚本
 | core library desugaring | `flutter_local_notifications` 22.x 的硬要求，已在 `android/app/build.gradle.kts` 开启（`isCoreLibraryDesugaringEnabled` + `desugar_jdk_libs:2.1.4`） |
 | **入会 token 端点** | `_tools/build_apk.py` 会注入 `--dart-define=AGORA_TOKEN_ENDPOINT=https://…/api/agora/token`。**必须是绝对地址**：`Env.agoraTokenEndpoint` 的默认值是相对路径（`/api/agora/token`，为 Web 设计、靠页面 origin 补出主机名），而**原生包没有「当前页面」这个概念** —— 解析不出主机名就拿不到 token，本项目 App ID 是证书模式，空 token 入会必被网关拒绝，表现为**通话两端都没有画面**（2026-09-23 首次出包踩过，构建脚本现已默认注入并自检） |
 | Apple 登录 | Android 走 Web 式 OAuth，需要 `--dart-define=APPLE_SERVICE_ID=…` 与 `APPLE_REDIRECT_URI=…`；未注入时按钮会明确提示改用邮箱，不会崩 |
+
+**验收路径（1.1.0 起）**：只走 **Android APK**，Web 预览不再作为验收手段（来电推送、运行时权限在 Web 上无法验证）。
+
+```bash
+python _tools/build_apk.py     # 出包 → dist/
+python _tools/serve_apk.py     # 生成下载页 + 起服务，打印手机可访问地址（同一 Wi-Fi 扫码装包）
+```
+
+页面会显示版本 / 大小 / 签名 / 安装步骤 / 本轮验收清单，并自动跟随最新产物（每次出包重跑一次即可）。
+下载页可以单独发布成静态站，但**不要**往 `reachly-live` 那个发布位发 —— 它是 token 服务的生产单元。
 
 **构建环境的两个硬约束**（踩过坑，脚本已内置自检）：
 
@@ -305,9 +349,14 @@ Reachly/
 - [x] 1 对 1 音视频通话（Agora，含 token 服务、去电回声、挂断双端同步）
 - [x] 好友关系与 Bond 等级（≥60 秒的真实通话计入）
 - [x] 用户协议与隐私政策（应用内 + `docs/legal/` 导出件）
-- [x] 测试 408 条、`flutter analyze` 无告警
-- [x] Web 端可部署（`reachly_app/DEPLOY_WEB.md`）
-- [ ] **Apple 登录的 Service ID / Return URL 配置**（见上方清单第 1 节）
-- [ ] **上线前关闭 `kEnableEmailLogin`**（见上方清单第 0 节）
+- [x] **路由守卫**（未登录 / 年龄门 / 权限页不可被深链绕过）
+- [x] **Friends ▸ Online**（在线列表 + 心跳 + 「可被发现」开关，默认开）
+- [x] 通话外放/听筒、前后摄像头切换（仅原生端渲染）
+- [x] 测试 **459** 条、`flutter analyze` 无告警
+- [x] 测试登录入口改为构建期开关（生产包默认关；测试包由 `build_apk.py` 注入）
+- [x] 已同步 1.0.0 的生产环境与 iOS 工程（见顶部「1.1.0 迭代状态」）
+- [ ] **token 服务恢复 + release 证书**（当前通话不可用，见第 3 节警告）
+- [ ] `reachly-8c81f` 的 `directory` Firestore 规则部署
+- [ ] `rtc_service.dart` 人工合并（双方都改过）
 - [ ] iOS 真机构建与提审
 - [ ] Web 端回铃音之外的**原生回铃音**（iOS 端目前静音，见 `ringtone_impl_native.dart`）

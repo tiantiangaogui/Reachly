@@ -470,8 +470,10 @@ const LegalDocument kPrivacyPolicy = LegalDocument(
           'We do not read or upload your contacts. Nothing in your phone book '
               'leaves your device.',
           'We do not collect your location.',
-          // [实现] 未接入 IDFA / 归因 SDK；
-          // `NSUserTrackingUsageDescription` 明确声明不追踪
+          // [实现] 未接入 IDFA / 归因 SDK，**没有**申请 ATT ——
+          // 不申请即代表不追踪；`Info.plist` 里也就不需要
+          // `NSUserTrackingUsageDescription`（多写一个未使用的键，
+          // 审核反而会追问"你到底追踪了什么"）。
           'We do not track you across other apps or websites, and we do not '
               'use advertising identifiers.',
           'We do not sell your personal information, and we do not share it '
@@ -503,8 +505,11 @@ const LegalDocument kPrivacyPolicy = LegalDocument(
       heading: '6. Who we share it with',
       blocks: <LegalBlock>[
         LegalBlock.paragraph(
-          'We share data only with the companies that help us run Reachly, '
-          'only what each of them needs, and only for that purpose:',
+          'Your display name and profile photo are visible to other Reachly '
+          'users in the online list, so they can see that you are around. You '
+          'can hide yourself at any time (see "Your choices and rights"). '
+          'Beyond that, we share data only with the companies that help us run '
+          'Reachly, only what each of them needs, and only for that purpose:',
         ),
         LegalBlock.bullets(<String>[
           'Apple \u2014 to sign you in with your Apple ID. Apple handles your '
@@ -567,6 +572,9 @@ const LegalDocument kPrivacyPolicy = LegalDocument(
               'profile photo at any time in Settings.',
           'Control who reaches you \u2014 block any account from their profile, '
               'and manage your blocked list in Settings.',
+          'Choose who sees you \u2014 your display name and photo appear in the '
+              'online list where other users can see you. Turn off '
+              '"Show me to others" in Settings to disappear from it immediately.',
           'Control permissions \u2014 you can withdraw camera, microphone, '
               'photo and notification access at any time in your device '
               'settings. Calls need the camera and microphone, so withdrawing '

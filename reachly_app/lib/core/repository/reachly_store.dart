@@ -83,6 +83,7 @@ class ReachlyStore {
   static const String _kYesterdayMainQuestDone = 'reachly.last_main_quest_date';
   static const String _kNotifyEnabled = 'reachly.notify_enabled';
   static const String _kDoNotDisturb = 'reachly.do_not_disturb';
+  static const String _kDiscoverable = 'reachly.discoverable';
   static const String _kShowCallDiagnostics = 'reachly.show_call_diagnostics';
   static const String _kActiveSlots = 'reachly.active_slots';
   static const String _kReports = 'reachly.reports';
@@ -144,6 +145,16 @@ class ReachlyStore {
   bool get doNotDisturb => _prefs.getBool(_kDoNotDisturb) ?? true;
   Future<void> setDoNotDisturb(bool value) =>
       _prefs.setBool(_kDoNotDisturb, value);
+
+  /// 是否允许自己出现在 Friends ▸ Online 列表里（默认开）。
+  ///
+  /// 在线目录只放昵称 / 头像 / 心跳，但"默认就能被其他用户看到"对 13+
+  /// 产品仍然需要 opt-out —— 这个开关就是那个出口。关掉后：
+  ///   1. 本地记住，下次启动仍为关；
+  ///   2. 立刻改写目录文档的 `discoverable` 字段，不必等下一次心跳。
+  bool get discoverable => _prefs.getBool(_kDiscoverable) ?? true;
+  Future<void> setDiscoverable(bool value) =>
+      _prefs.setBool(_kDiscoverable, value);
 
   /// 通话页左下角那块文字诊断面板是否显示。
   ///
@@ -522,6 +533,7 @@ class ReachlyStore {
       _kYesterdayMainQuestDone,
       _kNotifyEnabled,
       _kDoNotDisturb,
+      _kDiscoverable,
       _kShowCallDiagnostics,
       _kActiveSlots,
       // 举报与屏蔽名单也一起清：删号后还留着「你举报过谁」既没有账号

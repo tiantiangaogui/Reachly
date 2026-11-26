@@ -45,6 +45,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 24),
+              const _DiscoverableCard(),
+              const SizedBox(height: 14),
               const _SectionCard(
                 title: 'What we collect',
                 items: [
@@ -302,6 +304,64 @@ const List<String> _monthNames = <String>[
 String _formatLegalDate(int ms) {
   final DateTime d = DateTime.fromMillisecondsSinceEpoch(ms);
   return '${_monthNames[d.month - 1]} ${d.day}, ${d.year}';
+}
+
+/// 「可被发现」开关 —— 控制自己是否出现在 Friends ▸ Online 列表里。
+///
+/// 在线目录只放昵称 / 头像 / 心跳这些公开字段，但"默认对所有人可见"对 13+
+/// 产品仍然需要 opt-out：关掉后既不再被写进目录，也会立刻把已有文档的
+/// `discoverable` 置为 false（见 `SessionNotifier.setDiscoverable`）。
+class _DiscoverableCard extends ConsumerWidget {
+  const _DiscoverableCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool on = ref.watch(
+      sessionProvider.select((SessionState s) => s.discoverable),
+    );
+
+    return ReachlyCard(
+      padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Show me to others',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: ReachlyColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  on
+                      ? 'Your name and photo appear in the online list, so other '
+                          'Reachly users can see you are around.'
+                      : 'You are hidden from the online list. Nobody can see '
+                          'you there.',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    color: ReachlyColors.inkSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Switch(
+            value: on,
+            activeThumbColor: ReachlyColors.primary,
+            onChanged: (bool value) =>
+                ref.read(sessionProvider.notifier).setDiscoverable(value),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _SectionCard extends StatelessWidget {  const _SectionCard({required this.title, required this.items});

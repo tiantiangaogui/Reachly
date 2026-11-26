@@ -71,6 +71,7 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
       uid: session.userId,
       displayName: session.displayName,
       avatarUrl: session.avatarUrl,
+      discoverable: session.discoverable,
     ));
   }
 
