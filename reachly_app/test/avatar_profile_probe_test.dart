@@ -206,36 +206,34 @@ void main() {
       }
     });
 
-    test('★ 已移除的三项不得自行回来（2026-09-22 的决定）', () {
-      // 用户要求从设置页移除：Notifications / Do Not Disturb / Privacy & Data。
+    test('★ 已移除的两项不得回来；Privacy & Data 为合规有意恢复', () {
+      // 2026-09-22：用户要求从设置页移除 Notifications / Do Not Disturb /
+      // Privacy & Data 三行。
       //
-      // 这三条原先各自都「有理由存在」，所以很容易被人再顺手加回来
-      // （毕竟看起来只是三行）。这条断言把决定钉住，避免来回改。
-      // 要恢复的话应当是有意的决定 —— 那就连这条一起改，而不是悄悄加回。
+      // 2026-11-26 **有意恢复其中一项**：Friends ▸ Online 上线后，必须给用户
+      // 一个**可达的**「可被发现」开关 —— 否则等于"默认对所有人可见且关不掉"，
+      // 这是实打实的合规缺口。所以 Privacy & Data 回到设置页，
+      // 并且它内部那个开关必须真的存在（见 privacy_discoverable_probe_test）。
+      // Notifications / Do Not Disturb 仍然不恢复：对应功能已下线。
       //
-      // 作用域只看 `SettingsPage` 那一段：同一个文件里还有
-      // `NotificationSettingsPage`，那里**必须**保留 DND 的真开关。
-      // ⚠️ 必须剥掉注释再断言。这两个类里都有注释在**解释**被移除的那几项
-      //（「Notifications / Do Not Disturb / Privacy & Data 已移除」），
-      // 不剥的话注释本身就会命中「不得出现 Do Not Disturb」——
-      // 这个坑在本项目已经踩过多次：**源码断言要判代码，不能判注释**。
+      // ⚠️ 断言前必须剥掉注释（本项目踩过多次：源码断言要判代码，不能判注释）。
       final String pageOnly = _stripComments(_settingsPageOnly(settings));
-      for (final String route in <String>[
-        '/settings/notifications',
-        '/settings/privacy',
-      ]) {
+      for (final String route in <String>['/settings/notifications']) {
         expect(pageOnly.contains("context.push('$route')"), isFalse,
             reason: '★ 设置首页又出现了 $route 的入口 —— 该项已被移除');
       }
-      for (final String label in <String>[
-        "'Notifications'",
-        "'Do Not Disturb'",
-        "'Privacy & Data'",
-      ]) {
+      for (final String label in <String>["'Notifications'", "'Do Not Disturb'"]) {
         expect(pageOnly.contains('label: $label'), isFalse,
             reason: '★ 设置首页又出现了 $label 这一行 —— 该项已被移除');
       }
-      // 反向确认作用域没取错（取成空串的话上面全是假通过）。
+
+      // 反向：Privacy & Data 必须在，且指向真正带开关的那一页。
+      expect(pageOnly.contains("label: 'Privacy & Data'"), isTrue,
+          reason: '「可被发现」的 opt-out 必须从设置页可达');
+      expect(pageOnly.contains("context.push('/settings/privacy')"), isTrue,
+          reason: 'Privacy & Data 必须链到带开关的隐私设置页');
+
+      // 作用域自检：取成空串的话上面全是假通过。
       expect(pageOnly.contains("label: 'Availability'"), isTrue,
           reason: '作用域取错了：设置首页本该还留着 Availability');
     });

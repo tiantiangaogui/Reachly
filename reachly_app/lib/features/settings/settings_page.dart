@@ -118,6 +118,15 @@ class SettingsPage extends ConsumerWidget {
                       label: 'Blocked accounts',
                       onTap: () => context.push('/settings/blocked'),
                     ),
+                    const Divider(height: 1, color: ReachlyColors.stroke),
+                    // 「可被发现」的 opt-out 必须**可达**：用户找开关就是在设置页找，
+                    // 藏在法务页/支持页里等于没有（2026-11-26 有意恢复该入口）。
+                    _Row(
+                      icon: Icons.visibility_off_rounded,
+                      label: 'Privacy & Data',
+                      hint: session.discoverable ? 'Visible online' : 'Hidden',
+                      onTap: () => context.push('/settings/privacy'),
+                    ),
                   ],
                 ),
               ),
