@@ -163,6 +163,13 @@ abstract class RtcService {
   /// 切换扬声器/听筒路由（移动端有意义，Web 为 no-op）。
   Future<void> setSpeakerphone(bool on);
 
+  /// 前后摄像头切换。
+  ///
+  /// 注意与"关闭摄像头"区分：这里不改变是否推流，只换镜头。
+  /// Web 没有这个概念（多摄像头设备由浏览器/系统选择），默认 no-op；
+  /// 原生实现转发引擎的 `switchCamera`。
+  Future<void> switchCamera() async {}
+
   /// 是否真的有一枚活跃引擎正在频道里。
   ///
   /// ## 为什么需要这个
@@ -396,6 +403,9 @@ class NoopRtcService implements RtcService {
 
   @override
   void reportLocalFailure(String message) {}
+
+  @override
+  Future<void> switchCamera() async {}
 
   @override
   Future<void> enableLocalVideoPublish(bool enabled) async {}
@@ -1535,6 +1545,14 @@ class AgoraRtcService
       }
     } on Object catch (e) {
       debugPrint('[RTC] 切换本端视频发布失败：$e');
+    }
+  }
+  @override
+  Future<void> switchCamera() async {
+    try {
+      await _engine?.switchCamera();
+    } on Object catch (e) {
+      debugPrint('[RTC] 切换摄像头失败：$e');
     }
   }
 }

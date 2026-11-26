@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,6 +66,12 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
   Timer? _ticker;
   int _seconds = 0;
   bool _muted = false;
+
+  /// 外放 / 听筒。视频通话默认外放（与主流通话 App 一致）。
+  ///
+  /// 只在原生端提供这个开关：Web 没有听筒/外放之分，当初正是因为"点了没有
+  /// 可观测效果"才把这个按钮删掉。现在验收只走 Android，手机上是真实需求。
+  bool _speakerOn = true;
   int _mutedSeconds = 0;
   // 原本还有 `_camOff` / `_camOffSeconds`：摄像头可以关闭。
   // 需求删掉了关闭摄像头的功能（视频通话全程开启），状态也就没有意义了 ——
@@ -304,13 +311,15 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
       ref.read(callEndPhaseProvider.notifier).markPeerEnded();
     }
     ref.read(callSessionProvider.notifier).clear();
+    // 结算依赖必须在导航前抓好（页面 dispose 后 ref.read 会抛，见 P0-5）。
+    final _SettleDeps deps = _captureSettleDeps();
     // 用 pushReplacement 而不是 go：通话页不该留在返回栈里 ——
     // 用户按返回键不该回到一个已经结束的通话。
     context.pushReplacement('/call/summary');
 
     // 结算放到跳转之后（与 `_hangUp` 的 ⑤ 同样的理由：结算慢不该拖住退出）。
     if (reallyTalked && session != null) {
-      unawaited(_settleCall(session, quality));
+      unawaited(_settleCall(session, quality, deps));
     }
   }
 
@@ -578,6 +587,19 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
     if (!ok && mounted) setState(() => _muted = !next);
   }
 
+  /// 外放 ↔ 听筒。只在原生端渲染按钮（见控制栏）。
+  Future<void> _toggleSpeaker() async {
+    final bool next = !_speakerOn;
+    setState(() => _speakerOn = next);
+    await ref.read(rtcServiceProvider).setSpeakerphone(next);
+  }
+
+  /// 前后摄像头切换。**不是**那个被删掉的"关闭摄像头"开关：
+  /// 这里不改变是否推流，只改变用哪颗镜头。
+  Future<void> _flipCamera() async {
+    await ref.read(rtcServiceProvider).switchCamera();
+  }
+
   Future<void> _hangUp() async {
     // 用户意图先落地：它决定对端挂断回调要不要提示「对方已离开」。
     _hungUp = true;
@@ -630,13 +652,15 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
     // 结算（下面 ⑤）是「通话之外」的记账，它慢不该拖住用户。
     ref.read(callSessionProvider.notifier).clear();
     if (!mounted) return;
+    // 结算依赖必须在导航前抓好（页面 dispose 后 ref.read 会抛，见 P0-5）。
+    final _SettleDeps deps = _captureSettleDeps();
     context.pushReplacement('/call/summary');
 
     // ── ⑤ 结算放到跳转之后 ──────────────────────────────────────
     // 摘要页 watch `callResultProvider`，算完会自己刷新；结算期间
     // 由 `callSettlingProvider` 让摘要页显示「结算中」，
     // 而不是把「还在算」误显示成「没有可回顾的通话」。
-    unawaited(_settleCall(session, quality));
+    unawaited(_settleCall(session, quality, deps));
   }
 
   /// 挂断后的结算（判定 → 奖励 → 成就 / 失败记录）。
@@ -650,10 +674,11 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
   Future<void> _settleCall(
     CallSession session,
     CallQualitySample quality,
+    _SettleDeps deps,
   ) async {
-    ref.read(callEndPhaseProvider.notifier).beginSettling();
+    deps.endPhase.beginSettling();
     try {
-      final ReachlyData? data = ref.read(dataProvider).valueOrNull;
+      final ReachlyData? data = deps.data;
       if (data == null) {
         // 本地数据还没就绪：跳过结算而不是卡住。通话记录本身已经在云端，
         // 这里丢掉的只是本次的奖励结算。
@@ -672,31 +697,29 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
         now: DateTime.now(),
       );
 
-      final CallResultNotifier result = ref.read(callResultProvider.notifier);
+      final CallResultNotifier result = deps.result;
       if (judgement.passed) {
         final RewardOutcome reward = QuestJudge.computeReward(
           quest: session.quest,
           durationSec: _seconds,
           streakDays: data.stats.streakDays,
         );
-        final List<Achievement> newly = await ref
-            .read(dataProvider.notifier)
-            .settleCall(
-              quest: session.quest,
-              friend: session.friend,
-              judgement: judgement,
-              reward: reward,
-            );
+        final List<Achievement> newly = await deps.dataNotifier.settleCall(
+          quest: session.quest,
+          friend: session.friend,
+          judgement: judgement,
+          reward: reward,
+        );
         result.set(CallResult(
           judgement: judgement,
           reward: reward,
           newAchievements: newly,
         ));
       } else {
-        await ref.read(dataProvider.notifier).logFailedCall(
-              friend: session.friend,
-              judgement: judgement,
-            );
+        await deps.dataNotifier.logFailedCall(
+          friend: session.friend,
+          judgement: judgement,
+        );
         result.set(CallResult(
           judgement: judgement,
           reward: QuestJudge.computeReward(
@@ -712,9 +735,24 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
     } finally {
       // 无论算成功、跳过还是失败，都要收掉「结算中」——
       // 否则摘要页会永远转圈。
-      ref.read(callEndPhaseProvider.notifier).reset();
+      deps.endPhase.reset();
     }
   }
+
+  /// 在**导航之前**抓住结算所需的依赖。
+  ///
+  /// 为什么必须提前抓：`_settleCall` 是在 `pushReplacement` 之后跑的，此时页面
+  /// 已经 dispose。Riverpod 2.6.1 的 `ref.read` 在 dispose 后**抛 StateError**
+  /// （consumer.dart:548-550，release 同样抛），旧实现把它留在 `_settleCall`
+  /// 里，于是慢网/低端机上结算直接中断、`callEndPhaseProvider` 永远停在
+  /// settling —— 摘要页卡在「Working out your results…」（P0-5）。
+  /// 把依赖当参数传进去之后，`_settleCall` 完全不碰 `ref`。
+  _SettleDeps _captureSettleDeps() => _SettleDeps(
+        endPhase: ref.read(callEndPhaseProvider.notifier),
+        dataNotifier: ref.read(dataProvider.notifier),
+        data: ref.read(dataProvider).valueOrNull,
+        result: ref.read(callResultProvider.notifier),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -975,15 +1013,14 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                   // 所以白色图标在亮画面上依旧可读，不需要再垫一层。
                   color: Colors.transparent,
                   child: Row(
-                    // 只剩两个控件：静音 + 挂断。
-                    //
-                    // 删掉的两项及理由：
-                    //   - 摄像头开关：需求是「删除关闭摄像头的功能」，摄像头
-                    //     全程开启（这是视频通话），留着开关只会让人以为
-                    //     关掉之后对方还能看到画面。相关的 `_camOff` 状态与
-                    //     采样字段也一并移除，见 `_buildSample`。
-                    //   - 扬声器开关：Web 端没有听筒/扬声器之分，
-                    //     这个按钮点了没有任何可观测效果。
+                    // 控件说明：
+                    //   - 静音 / 挂断：两端都有。
+                    //   - 外放·听筒、翻转镜头：**仅原生端**。Web 没有听筒之分，
+                    //     也没有"哪颗镜头"的控制（当初删掉扬声器按钮正是因为
+                    //     "点了没有可观测效果"）；现在验收只走 Android，
+                    //     手机上前者是真实需求、后者是可用的拍摄能力。
+                    //   - "关闭摄像头"仍然**没有**：需求明确要求摄像头全程开启，
+                    //     留着开关会让人以为关掉后对方还看得见。
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       _CallControl(
@@ -993,6 +1030,23 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                         size: 64,
                         onTap: _toggleMute,
                       ),
+                      if (!kIsWeb) ...<Widget>[
+                        _CallControl(
+                          icon: _speakerOn
+                              ? Icons.volume_up_rounded
+                              : Icons.phone_in_talk_rounded,
+                          label: _speakerOn ? 'Speaker' : 'Earpiece',
+                          active: _speakerOn,
+                          size: 56,
+                          onTap: _toggleSpeaker,
+                        ),
+                        _CallControl(
+                          icon: Icons.cameraswitch_rounded,
+                          label: 'Flip',
+                          size: 56,
+                          onTap: _flipCamera,
+                        ),
+                      ],
                       _CallControl(
                         icon: Icons.call_end_rounded,
                         label: 'End',
@@ -1634,4 +1688,23 @@ class _CallControl extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 结算所需的依赖快照。
+///
+/// 由 [_captureSettleDeps] 在**导航之前**抓取，再作为参数传给 `_settleCall`。
+/// 这样结算过程完全不碰 `ref` —— 页面已经 dispose 之后 `ref.read` 会抛
+/// `StateError`（Riverpod 2.6.1，release 同样抛），那正是 P0-5 的成因。
+class _SettleDeps {
+  const _SettleDeps({
+    required this.endPhase,
+    required this.dataNotifier,
+    required this.data,
+    required this.result,
+  });
+
+  final CallEndPhaseNotifier endPhase;
+  final ReachlyDataNotifier dataNotifier;
+  final ReachlyData? data;
+  final CallResultNotifier result;
 }

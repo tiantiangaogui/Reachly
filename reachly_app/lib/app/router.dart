@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'route_params.dart';
+import '../core/providers/reachly_providers.dart';
 import '../features/achievements/achievements_page.dart';
 import '../features/achievements/badge_detail_page.dart';
 import '../features/achievements/unlock_page.dart';
@@ -68,10 +70,62 @@ late GoRouter reachlyRouter;
 /// 全屏流转：splash → signin → age-gate → permissions → today
 /// 主任务链：today → quests → call/setup → call/waiting → call/active
 ///           → call/summary → reward → unlock
-GoRouter createRouter() {
+/// 路由守卫的**纯函数**实现（便于单测，不依赖 BuildContext / Provider）。
+///
+/// 修复 P0-1：此前 `createRouter` 没有任何 `redirect`，页面层也没有自卫跳转
+/// （全项目只有登出后 `go('/signin')`）—— 于是未登录也能用 URL 直达
+/// `/today`、`/settings/delete` 等页面，**13+ 年龄门可被深链直接绕过**。
+///
+/// 判据刻意复用 [SessionState.initialLocation]：启动流程（Splash）与守卫
+/// 必须给出同一个答案，否则会出现「启动落在 A、守卫又把人拽回 B」的抖动。
+///
+/// 返回 `null` 表示放行；返回路径表示应重定向到该位置。
+String? resolveRouteGuard(SessionState session, String path) {
+  // 启动读盘还没完成：除启动页外一律先回启动页，由它读完再决定落点。
+  // 直接放行会让深链接在「还没读盘」的窗口里看到本不该看到的页面。
+  if (!session.ready) return path == '/splash' ? null : '/splash';
+
+  // 启动页自己负责 `go(initialLocation)`，别在这里抢它的活。
+  if (path == '/splash') return null;
+
+  // 公开页：登录前的欢迎页、登录页，以及法律文本（审核要求未登录也能看）。
+  if (path == '/welcome' || path == '/signin' || path.startsWith('/legal')) {
+    return null;
+  }
+
+  // 通话链路优先级最高：只要登录了就放行。
+  // 否则「还没过权限页的用户被叫」会被守卫拽回权限页，而那通电话还在响。
+  if (session.signedIn && (path == '/call' || path.startsWith('/call/'))) {
+    return null;
+  }
+
+  const List<String> stages = <String>[
+    '/signin',
+    '/age-gate',
+    '/permissions',
+    '/today',
+  ];
+  final String landing = session.initialLocation;
+  final int allowed = stages.indexOf(landing);
+  // 不在四段式里的页面（设置、好友详情、通话摘要等）一律按「全部就绪」要求：
+  // 这正是 P0-1 的关键 —— 未登录不能靠 URL 直达任何二级页。
+  final int target =
+      stages.contains(path) ? stages.indexOf(path) : stages.length - 1;
+
+  return target <= allowed ? null : landing;
+}
+
+GoRouter createRouter({ProviderContainer? container}) {
   final GoRouter router = GoRouter(
     navigatorKey: reachlyNavigatorKey,
     initialLocation: '/splash',
+    // 未登录 / 未过年龄门 / 未过权限页时的兜底拦截（P0-1）。
+    // 没有 container（个别测试自建路由）时不做拦截，避免把测试拖进依赖。
+    redirect: (BuildContext context, GoRouterState state) {
+      final ProviderContainer? c = container;
+      if (c == null) return null;
+      return resolveRouteGuard(c.read(sessionProvider), state.matchedLocation);
+    },
     routes: <RouteBase>[
       GoRoute(
         path: '/splash',

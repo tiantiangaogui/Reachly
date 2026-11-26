@@ -16,11 +16,13 @@ void main() {
       expect(kTestEmailDomain, 'example.com');
     });
 
-    test('开关默认开启（测试期），关闭即整体下线', () {
-      // 上线前会改成 false。这条断言的意义是：改动这个常量时会被正眼看到，
-      // 不会在重构里被顺手删掉。
-      expect(kEnableEmailLogin, isTrue,
-          reason: '上线前需显式改为 false 以隐藏测试入口');
+    test('开关已关闭（1.0 上架后），开启必须显式改动', () {
+      // 1.0 已上架：这个测试入口必须保持关闭 —— 它会在登录页渲染
+      // 「Sign in with email」，弹层文案还带 "For two-device testing only"，
+      // 属于明确的提审风险（preflight_release.py 同款判据）。
+      // 需要临时开回来做双设备测试时，这条断言会立刻变红，提醒你改回去。
+      expect(kEnableEmailLogin, isFalse,
+          reason: '测试登录入口不得随包上线');
     });
   });
 

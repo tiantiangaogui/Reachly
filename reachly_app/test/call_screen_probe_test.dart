@@ -28,8 +28,8 @@ void main() {
   final String providers =
       _read('lib/core/providers/reachly_providers.dart');
 
-  group('[通话页] 只保留静音与挂断', () {
-    test('控制条里恰好两个 _CallControl，且是 Mute 与 End', () {
+  group('[通话页] 控制条：静音 / 外放 / 翻转 / 挂断（原生）', () {
+    test('原生端四个控件；Web 仍只有 Mute 与 End', () {
       final String body = _methodBody(page, 'Widget build(BuildContext context)');
       expect(body, isNotEmpty, reason: '找不到通话页 build');
 
@@ -37,9 +37,10 @@ void main() {
           RegExp(r'_CallControl\(').allMatches(body).length;
       expect(
         controls,
-        2,
-        reason: '通话控制条应恰好有 2 个按钮（静音 + 挂断）。'
-            '数量变多说明有人把摄像头/扬声器开关加回来了',
+        4,
+        reason: '验收平台改为 Android 后补了外放与翻转：'
+            '静音 / 外放·听筒 / 翻转镜头 / 挂断。'
+            '数量再变说明有人加了别的控件（尤其不要加"关闭摄像头"）',
       );
       expect(body.contains("label: 'End'"), isTrue,
           reason: '必须有挂断按钮');
@@ -48,9 +49,21 @@ void main() {
         isTrue,
         reason: '必须有静音按钮',
       );
+      // 外放 / 翻转必须在 `if (!kIsWeb)` 分支里：Web 没有听筒之分，
+      // 当初删掉扬声器按钮的理由（点了没有可观测效果）在 Web 端依然成立。
+      final int nativeOnly = body.indexOf('if (!kIsWeb)');
+      expect(nativeOnly, greaterThan(-1),
+          reason: '外放/翻转必须用 `if (!kIsWeb)` 圈住，不能渲染到 Web');
+      expect(
+        body.indexOf("label: _speakerOn ? 'Speaker' : 'Earpiece'"),
+        greaterThan(nativeOnly),
+        reason: '外放按钮应在原生分支内',
+      );
+      expect(body.indexOf("label: 'Flip'"), greaterThan(nativeOnly),
+          reason: '翻转镜头按钮应在原生分支内');
     });
 
-    test('不得再有摄像头开关', () {
+    test('不得再有"关闭摄像头"开关（翻转镜头不算）', () {
       expect(
         pageCode.contains('_toggleCamera'),
         isFalse,
@@ -59,20 +72,23 @@ void main() {
       expect(
         pageCode.contains('setCameraEnabled'),
         isFalse,
-        reason: '通话页不得再切换摄像头 —— 视频通话全程开启',
+        reason: '通话页不得"关闭"摄像头 —— 视频通话全程推流',
       );
       expect(
         pageCode.contains('_camOff'),
         isFalse,
         reason: '_camOff 状态已删除；留一个恒为 false 的字段会误导后续读者',
       );
+      // 翻转镜头是"换哪颗"，不改变是否推流，与被删的开关不是一回事。
+      expect(pageCode.contains('switchCamera'), isTrue,
+          reason: '原生端要能切前后摄像头（Android 是验收平台）');
     });
 
-    test('不得再有扬声器开关', () {
+    test('外放按钮只出现在原生分支（Web 仍是静音 + 挂断）', () {
       expect(
         pageCode.contains('setSpeakerphone'),
-        isFalse,
-        reason: 'Web 端没有听筒/扬声器之分，这个按钮点了没有可观测效果',
+        isTrue,
+        reason: 'Android 上外放/听筒是真实需求；Web 端不渲染该按钮',
       );
     });
 
@@ -180,11 +196,24 @@ void main() {
           reason: '结算失败不能抛出去 —— 它已经跑在页面之外，'
               '异常只会落进 console，而摘要页会永远转圈');
       expect(
-        RegExp(r'finally\s*\{[\s\S]*?callEndPhaseProvider\.notifier\)\.reset\(\)')
-            .hasMatch(body),
+        RegExp(r'finally\s*\{[\s\S]*?endPhase\.reset\(\)').hasMatch(body),
         isTrue,
         reason: '必须在 finally 里复位收尾状态，否则摘要页永远停在「结算中」',
       );
+    });
+
+    test('★ 结算过程不得再碰 ref（P0-5：dispose 后 ref.read 会抛）', () {
+      // 旧实现把 `ref.read(...)` 留在 `_settleCall` 里，而它是在
+      // `pushReplacement` 之后才跑的 —— 此时页面已 dispose，Riverpod 2.6.1 的
+      // `ref.read` 抛 StateError（release 同样抛，consumer.dart:548-550）：
+      // 结算中断、收尾状态永远停在 settling，摘要页卡在
+      // 「Working out your results…」。
+      // 现在依赖由 `_captureSettleDeps()` 在导航前抓好、作为参数传进来。
+      final String body = _methodBody(page, 'Future<void> _settleCall(');
+      expect(body.contains('ref.read('), isFalse,
+          reason: '结算体内一旦出现 ref.read，就可能在 dispose 之后执行');
+      expect(body.contains('deps.'), isTrue,
+          reason: '结算必须使用导航前抓好的依赖快照');
     });
 
     test('挂断方标记 settling；对端若真通过话也 settling，没接通才 peerEnded', () {

@@ -567,8 +567,6 @@ const LegalDocument kPrivacyPolicy = LegalDocument(
               'profile photo at any time in Settings.',
           'Control who reaches you \u2014 block any account from their profile, '
               'and manage your blocked list in Settings.',
-          'Control notifications \u2014 turn reminders off, or enable Do Not '
-              'Disturb, in Settings.',
           'Control permissions \u2014 you can withdraw camera, microphone, '
               'photo and notification access at any time in your device '
               'settings. Calls need the camera and microphone, so withdrawing '

@@ -51,15 +51,15 @@ MUTATIONS = [
     (
         'M2', '对端挂断时本端不再结算（_finishFromPeer 里去掉 _settleCall）',
         'lib/features/call/active_call_page.dart',
-        "    if (reallyTalked && session != null) {\n      unawaited(_settleCall(session, quality));",
-        "    if (reallyTalked && session != null) {\n      // unawaited(_settleCall(session, quality));",
+        "    if (reallyTalked && session != null) {\n      unawaited(_settleCall(session, quality, deps));",
+        "    if (reallyTalked && session != null) {\n      // unawaited(_settleCall(session, quality, deps));",
         'test/bond_counting_probe_test.dart',
     ),
     (
         'M3', '挂断时把结算改成 await（拖住退出）',
         'lib/features/call/active_call_page.dart',
-        "\n    unawaited(_settleCall(session, quality));",
-        "\n    await _settleCall(session, quality);",
+        "\n    unawaited(_settleCall(session, quality, deps));",
+        "\n    await _settleCall(session, quality, deps);",
         'test/call_screen_probe_test.dart',
     ),
     (

@@ -13,6 +13,10 @@ import 'apple_auth.dart';
 /// 上线前把 [kEnableEmailLogin] 改成 `false` 即可 —— 登录页的入口与弹层
 /// 会**完全不渲染**，不留占位、不留空白，回到纯 Apple 单按钮形态。
 ///
+/// **1.0 上架后已置为 false**：测试入口带 "For two-device testing only"
+/// 文案，属于提审风险；`test/email_login_pool_test.dart` 现在断言它为
+/// false，需要临时开回来做双设备测试时必须显式改动（测试会红，提醒改回去）。
+///
 /// ## ⚠️ 共享用户池带来的坑（实测踩过）
 ///
 /// 本项目复用 `emouse-b2ee7`，它同时承载 FuelTrack / BuckLog / ThingLog /
@@ -29,7 +33,7 @@ import 'apple_auth.dart';
 ///
 /// 因此测试账号请用本 App 专属的域名后缀 [kTestEmailDomain]（见其说明），
 /// 不要用 gmail / qq / 163 这类公共邮箱域名。
-const bool kEnableEmailLogin = true;
+const bool kEnableEmailLogin = false;
 
 /// 测试账号建议使用的邮箱域名后缀。
 ///

@@ -176,6 +176,11 @@ class WebSdkRtcService
   void reportLocalFailure(String message) {
     lastError.value = message;
   }
+
+  /// Web 没有"切镜头"这个概念：多摄像头设备由浏览器/系统自己挑。
+  /// 界面在 Web 端也不渲染这个按钮（见 `active_call_page` 的控制栏）。
+  @override
+  Future<void> switchCamera() async {}
   @override
   ValueListenable<int> get surfaceEpochListenable => surfaceEpoch;
 

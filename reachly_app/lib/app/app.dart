@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/call/call_overlay.dart';
 import 'router.dart';
@@ -34,7 +35,11 @@ class ReachlyApp extends StatelessWidget {
       theme: ReachlyTheme.light(),
       darkTheme: ReachlyTheme.dark(),
       themeMode: ThemeMode.system,
-      routerConfig: createRouter(),
+      routerConfig: createRouter(
+        // 守卫要读会话状态；`ProviderScope.containerOf` 在这里可用
+        // （ReachlyApp 挂在 ProviderScope 之下）。
+        container: ProviderScope.containerOf(context, listen: false),
+      ),
       builder: (BuildContext context, Widget? child) {
         // child 理论上非空（Router 一定提供），null 时退化成空盒子
         // 而不是让整个 App 崩掉。
