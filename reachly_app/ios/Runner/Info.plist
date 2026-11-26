@@ -26,16 +26,17 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<!-- 权限说明：文案会原样出现在系统弹窗里，必须具体说明用途。
-	     App Store 审核会对照这些描述与实际调用是否一致。 -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Reachly uses your camera so you can see the person you are calling. Video calls are only visible to the two people on the call.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Reachly uses your microphone so you can talk on calls. Audio is never recorded or stored.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Reachly lets you choose a photo for your profile picture.</string>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>Reachly does not track you across other apps or websites.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -59,6 +60,12 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>voip</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -76,18 +83,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<!-- 仅允许竖屏通话界面之外的方向；此处保留全部以对齐原型的多方向预览。 -->
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>audio</string>
-		<string>voip</string>
-		<string>remote-notification</string>
-	</array>
-	<!-- Agora 需要允许 WebRTC 的明文/加密混合媒体流。 -->
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
 </dict>
 </plist>

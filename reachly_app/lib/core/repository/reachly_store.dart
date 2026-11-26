@@ -9,6 +9,7 @@ import '../models/active_slots.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
 import '../models/report_entry.dart';
+import '../models/talk_next_note.dart';
 import '../models/user.dart';
 import '../services/account_service.dart';
 import 'firestore_sync.dart';
@@ -85,8 +86,12 @@ class ReachlyStore {
   static const String _kShowCallDiagnostics = 'reachly.show_call_diagnostics';
   static const String _kActiveSlots = 'reachly.active_slots';
   static const String _kReports = 'reachly.reports';
+  static const String _kTalkNextNotes = 'reachly.talk_next_notes';
   static const String _kTermsVersion = 'reachly.terms_version';
   static const String _kTermsAcceptedAt = 'reachly.terms_accepted_at';
+
+  /// 「下次聊聊」最多条数 —— 首页小抄，不是笔记库。
+  static const int talkNextNotesLimit = 8;
 
   static Future<ReachlyStore> open() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -406,6 +411,22 @@ class ReachlyStore {
         jsonEncode(entries.map((ReportEntry e) => e.toJson()).toList()),
       );
 
+  // ── 「下次聊聊」备忘（只本地）──────────────────────────
+  List<TalkNextNote> get talkNextNotes {
+    final String? raw = _prefs.getString(_kTalkNextNotes);
+    if (raw == null || raw.isEmpty) return const <TalkNextNote>[];
+    final List<dynamic> list = jsonDecode(raw) as List<dynamic>;
+    return list
+        .map((e) => TalkNextNote.fromJson(e as Map<String, dynamic>))
+        .whereType<TalkNextNote>()
+        .toList();
+  }
+
+  Future<void> saveTalkNextNotes(List<TalkNextNote> notes) => _prefs.setString(
+        _kTalkNextNotes,
+        jsonEncode(notes.map((TalkNextNote n) => n.toJson()).toList()),
+      );
+
   // ── 通话历史（最近通话列表用）──────────────────────────
   List<CallHistoryEntry> get callHistory {
     final String? raw = _prefs.getString(_kCallHistory);
@@ -506,6 +527,7 @@ class ReachlyStore {
       // 举报与屏蔽名单也一起清：删号后还留着「你举报过谁」既没有账号
       // 可归属，也与「删号即删除我们知道的关于你的一切」矛盾。
       _kReports,
+      _kTalkNextNotes,
       // 同意的记录也一起清掉：删号后再留着「某人曾在某时同意过」，
       // 既没有账号可归属，也与「删号即删除我们知道的关于你的一切」矛盾。
       _kTermsVersion,

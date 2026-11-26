@@ -12,6 +12,7 @@ import '../models/call_record.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
 import '../models/report_entry.dart';
+import '../models/talk_next_note.dart';
 import '../models/user.dart';
 import '../repository/reachly_store.dart';
 import '../services/account_service.dart';
@@ -510,8 +511,13 @@ class SessionNotifier extends Notifier<SessionState> {
     String uid = '',
     String email = '',
   }) async {
+    // Apple 二次登录不再返回姓名。空名字时优先沿用本地/云端已有昵称，
+    // 绝不能无条件写成 'Friend'，否则老用户每次登录名字都会被清空。
     final String trimmed = name.trim();
-    final String finalName = trimmed.isEmpty ? 'Friend' : trimmed;
+    final String existingName = _store.displayName.trim();
+    final String finalName = trimmed.isNotEmpty
+        ? trimmed
+        : (existingName.isNotEmpty ? existingName : 'Friend');
     await _store.setDisplayName(finalName);
     final String finalUid = uid.isEmpty
         ? (_store.userId.isEmpty
@@ -732,6 +738,9 @@ class SessionNotifier extends Notifier<SessionState> {
   Future<void> signOut() async {
     // signOut 只清会话登录态，保留 profile / 统计（彻底删除走 deleteAccount）。
     await _store.setSignedIn(false);
+    // 「下次聊聊」挂在账号语境下，换号前清掉，避免下一账号看到上一账号的小抄。
+    await _store.saveTalkNextNotes(const <TalkNextNote>[]);
+    ref.invalidate(talkNextProvider);
     // 先断开云端再登出：连接对象里存着旧 uid，留着它会让「登出后」
     // 仍有写入落到旧账号名下。
     _store.disconnectCloud();
@@ -744,6 +753,7 @@ class SessionNotifier extends Notifier<SessionState> {
     // 再删 Firebase 用户，最后清本地。任一步失败都不阻断后续 ——
     // 用户要的是「我的数据没了」，本地必须清干净。
     await _store.clearAll();
+    ref.invalidate(talkNextProvider);
     await AppleAuth.deleteAccount();
     state = const SessionState(
       ready: true,
@@ -754,6 +764,79 @@ class SessionNotifier extends Notifier<SessionState> {
       notifyEnabled: true,
       doNotDisturb: true,
     );
+  }
+}
+
+/// 「下次聊聊」备忘（首页小抄，只本地）。
+final NotifierProvider<TalkNextNotifier, List<TalkNextNote>> talkNextProvider =
+    NotifierProvider<TalkNextNotifier, List<TalkNextNote>>(TalkNextNotifier.new);
+
+class TalkNextNotifier extends Notifier<List<TalkNextNote>> {
+  static const int maxTextLength = 120;
+
+  /// 不用 `late final`：`build()` 在 invalidate / 依赖变化时会再跑，
+  /// 给 late final 二次赋值会直接抛 LateInitializationError。
+  ReachlyStore get _store => ref.read(storeProvider);
+
+  @override
+  List<TalkNextNote> build() {
+    return ref.watch(storeProvider).talkNextNotes;
+  }
+
+  Future<bool> add({
+    required String text,
+    String friendId = '',
+    String friendName = '',
+  }) async {
+    final String trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+    if (state.length >= ReachlyStore.talkNextNotesLimit) return false;
+
+    final String clipped = trimmed.length > maxTextLength
+        ? trimmed.substring(0, maxTextLength)
+        : trimmed;
+    final TalkNextNote note = TalkNextNote(
+      id: 'tn-${DateTime.now().microsecondsSinceEpoch}',
+      text: clipped,
+      createdAtMs: DateTime.now().millisecondsSinceEpoch,
+      friendId: friendId.trim(),
+      friendName: friendName.trim(),
+    );
+    // 新的置顶，方便首页扫一眼。
+    final List<TalkNextNote> next = <TalkNextNote>[note, ...state];
+    await _store.saveTalkNextNotes(next);
+    state = next;
+    return true;
+  }
+
+  Future<void> updateNote(
+    String id, {
+    required String text,
+    String? friendId,
+    String? friendName,
+  }) async {
+    final String trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    final String clipped = trimmed.length > maxTextLength
+        ? trimmed.substring(0, maxTextLength)
+        : trimmed;
+    final List<TalkNextNote> next = state.map((TalkNextNote n) {
+      if (n.id != id) return n;
+      return n.copyWith(
+        text: clipped,
+        friendId: friendId,
+        friendName: friendName,
+      );
+    }).toList();
+    await _store.saveTalkNextNotes(next);
+    state = next;
+  }
+
+  Future<void> remove(String id) async {
+    final List<TalkNextNote> next =
+        state.where((TalkNextNote n) => n.id != id).toList();
+    await _store.saveTalkNextNotes(next);
+    state = next;
   }
 }
 

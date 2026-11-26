@@ -17,6 +17,7 @@ class AuthOutcome {
     this.email = '',
     this.cancelled = false,
     this.message = '',
+    this.isNewUser = false,
   });
 
   final bool ok;
@@ -29,6 +30,9 @@ class AuthOutcome {
 
   /// 面向用户的失败原因（已过滤掉原始异常文本）。
   final String message;
+
+  /// Firebase 是否刚为此 Apple 身份创建了新账号（首次注册）。
+  final bool isNewUser;
 
   static const AuthOutcome cancelledByUser = AuthOutcome(
     ok: false,
@@ -44,21 +48,18 @@ class AuthOutcome {
 /// 构造 `OAuthProvider('apple.com')` 凭据 → `signInWithCredential` 换 Firebase
 /// 会话 → 拿 uid 用于 Firestore 归属。
 ///
+/// Firebase 对 Apple 没有单独的「注册」接口：首次 `signInWithCredential`
+/// 会自动建 Auth 用户；本 App 的「注册」落点是随后
+/// `completeSignIn` → `AccountService.ensureProfile` 写云端档案 + 邀请码。
+///
 /// ## 平台差异
 ///
 /// | 平台 | 需要的配置 |
 /// |---|---|
-/// | iOS / macOS | Xcode 里开启 Sign in with Apple capability（entitlement） |
+/// | iOS / macOS | Xcode Sign in with Apple capability（`Runner.entitlements`） |
 /// | Web / Android | Apple **Service ID** + **Return URL**，通过 `--dart-define` 注入 |
 ///
-/// Web/Android 走的是 Apple 的 JS 授权弹窗，`clientId` 必须是 Service ID
-/// （不是 App ID），`redirectUri` 必须与 Apple Developer 里登记的 Return URL
-/// **逐字符一致**，且**不能是 localhost 或 IP**。缺任何一项 Apple 都会拒绝。
-///
-/// 未配置时**直接返回可读的失败**，不做任何降级登录：
-/// 一个「看起来登录成功了、但其实没有 Apple 身份」的路径，
-/// 会让账号体系在后续（换设备、解绑、客服核对）全线失效，
-/// 而用户当时看到的是一切正常。
+/// 未配置时**直接返回可读的失败**，不做任何降级登录。
 class AppleAuth {
   const AppleAuth._();
 
@@ -96,6 +97,18 @@ class AppleAuth {
             'Please use email instead.',
       );
     }
+
+    // 模拟器 / 未开 capability 的设备上提前拦，避免抛出难读的系统错。
+    if (!kIsWeb) {
+      final bool available = await SignInWithApple.isAvailable();
+      if (!available) {
+        return const AuthOutcome(
+          ok: false,
+          message: 'Sign in with Apple is not available on this device.',
+        );
+      }
+    }
+
     try {
       return await _signInWithApple();
     } on SignInWithAppleAuthorizationException catch (e) {
@@ -103,11 +116,14 @@ class AppleAuth {
       if (e.code == AuthorizationErrorCode.canceled) {
         return AuthOutcome.cancelledByUser;
       }
-      debugPrint('[Auth] Apple 授权被拒：${e.code}');
-      return const AuthOutcome(
+      debugPrint('[Auth] Apple 授权被拒：${e.code} ${e.message}');
+      return AuthOutcome(
         ok: false,
-        message: 'Apple could not complete the sign-in. Please try again.',
+        message: _appleAuthMessage(e.code),
       );
+    } on FirebaseAuthException catch (e) {
+      debugPrint('[Auth] Firebase Apple 登录失败：${e.code} ${e.message}');
+      return AuthOutcome(ok: false, message: _firebaseAuthMessage(e));
     } on Object catch (e) {
       debugPrint('[Auth] 登录失败：$e');
       return const AuthOutcome(
@@ -136,14 +152,27 @@ class AppleAuth {
           : null,
     );
 
+    final String? idToken = credential.identityToken;
+    if (idToken == null || idToken.isEmpty) {
+      // 常见于：没开 Sign in with Apple capability、或 Apple 侧拒绝发 token。
+      return const AuthOutcome(
+        ok: false,
+        message: 'Apple did not return an identity token. '
+            'Check that Sign in with Apple is enabled for this app.',
+      );
+    }
+
+    // 只传 idToken + rawNonce。不要把 authorizationCode 塞进 accessToken ——
+    // Apple 的 authorizationCode 不是 OAuth access token，混用会让 Firebase
+    // 校验失败（invalid-credential / invalid-grant）。
     final OAuthCredential oauth = OAuthProvider('apple.com').credential(
-      idToken: credential.identityToken,
-      accessToken: credential.authorizationCode,
+      idToken: idToken,
       rawNonce: rawNonce,
     );
 
-    final UserCredential result =
-        await FirebaseAuth.instance.signInWithCredential(oauth);
+    // 这一步会打 `www.googleapis.com/identitytoolkit/.../verifyAssertion`。
+    // 国内网络偶发超时（Apple 授权成功、Firebase 校验失败），短暂重试一次。
+    final UserCredential result = await _signInWithCredentialRetry(oauth);
     final User? user = result.user;
     if (user == null) {
       return const AuthOutcome(
@@ -153,18 +182,84 @@ class AppleAuth {
     }
 
     // Apple 只在**首次授权**时返回姓名，之后为空。
-    // 拿不到时回退到已有 displayName，否则老用户每次登录名字都会被清空。
-    final String name = <String?>[
+    // 拿到名字时立刻写回 Firebase Auth，避免下次登录 user.displayName 仍为空。
+    final String appleName = <String?>[
       credential.givenName,
       credential.familyName,
     ].where((String? s) => s != null && s.isNotEmpty).join(' ');
 
+    String displayName = appleName;
+    if (displayName.isEmpty) {
+      displayName = user.displayName?.trim() ?? '';
+    } else if (user.displayName?.trim().isEmpty ?? true) {
+      try {
+        await user.updateDisplayName(displayName);
+      } on Object catch (e) {
+        debugPrint('[Auth] 写入 Apple 显示名失败：$e');
+      }
+    }
+
     return AuthOutcome(
       ok: true,
-      displayName: name.isEmpty ? (user.displayName ?? '') : name,
+      displayName: displayName,
       uid: user.uid,
       email: credential.email ?? user.email ?? '',
+      isNewUser: result.additionalUserInfo?.isNewUser ?? false,
     );
+  }
+
+  static String _appleAuthMessage(AuthorizationErrorCode code) {
+    switch (code) {
+      case AuthorizationErrorCode.canceled:
+        return '';
+      case AuthorizationErrorCode.failed:
+        return 'Apple could not complete the sign-in. Please try again.';
+      case AuthorizationErrorCode.invalidResponse:
+        return 'Apple returned an invalid response. Please try again.';
+      case AuthorizationErrorCode.notHandled:
+      case AuthorizationErrorCode.notInteractive:
+        return 'Sign in with Apple could not be presented. Please try again.';
+      case AuthorizationErrorCode.unknown:
+        return 'Apple sign-in is unavailable. Confirm the Sign in with Apple '
+            'capability is enabled, then try again.';
+      case AuthorizationErrorCode.credentialExport:
+      case AuthorizationErrorCode.credentialImport:
+      case AuthorizationErrorCode.matchedExcludedCredential:
+        return 'Apple could not complete the sign-in. Please try again.';
+    }
+  }
+
+  /// Firebase 校验 Apple 凭据；仅对瞬时网络失败重试一次。
+  static Future<UserCredential> _signInWithCredentialRetry(
+    OAuthCredential oauth,
+  ) async {
+    try {
+      return await FirebaseAuth.instance.signInWithCredential(oauth);
+    } on FirebaseAuthException catch (e) {
+      if (e.code != 'network-request-failed') rethrow;
+      debugPrint('[Auth] verifyAssertion 网络失败，1.2s 后重试一次');
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+      return FirebaseAuth.instance.signInWithCredential(oauth);
+    }
+  }
+
+  static String _firebaseAuthMessage(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'invalid-credential':
+      case 'invalid-verification-code':
+        return 'Apple credential was rejected. Please try again.';
+      case 'operation-not-allowed':
+        // Firebase Console → Authentication → Sign-in method → Apple 未开启。
+        return 'Apple sign-in is not enabled for this project yet.';
+      case 'user-disabled':
+        return 'This account has been disabled.';
+      case 'network-request-failed':
+        // Apple 本机授权已成功；失败点在访问 Google Identity Toolkit。
+        return 'Could not reach Firebase (googleapis.com timed out). '
+            'Check that this device can access Google services, then try again.';
+      default:
+        return 'We could not sign you in just now. Please try again.';
+    }
   }
 
   /// 退出登录（只清会话，不删数据）。

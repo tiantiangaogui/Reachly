@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,23 +15,48 @@ import 'core/services/rtc_factory.dart';
 import 'core/services/rtc_service.dart';
 import 'core/services/rtc_token_source.dart';
 
+/// Firebase 初始化。
+///
+/// - iOS：只用 `GoogleService-Info.plist`（与 [Env] 已对齐到同一项目）。
+///   不要再传一份 Dart options，否则 apiKey/appId 不一致会抛
+///   `[core/duplicate-app]`。
+/// - Web / Android：用 [Env]（默认值来自同一份 plist；Web 若另有 appId
+///   可用 `--dart-define=FIREBASE_APP_ID=...` 覆盖）。
+Future<void> _ensureFirebase() async {
+  final FirebaseOptions options = FirebaseOptions(
+    apiKey: Env.firebaseApiKey,
+    authDomain: Env.firebaseAuthDomain,
+    projectId: Env.firebaseProjectId,
+    storageBucket: Env.firebaseStorageBucket,
+    messagingSenderId: Env.firebaseMessagingSenderId,
+    appId: Env.firebaseAppId,
+    iosBundleId: Env.iosBundleId,
+  );
+
+  try {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      await Firebase.initializeApp();
+    } else {
+      await Firebase.initializeApp(options: options);
+    }
+  } on FirebaseException catch (e) {
+    // Hot restart / 原生侧已配好 [DEFAULT] 时的兜底。
+    if (e.code != 'duplicate-app') {
+      rethrow;
+    }
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: FirebaseOptions(
-      apiKey: Env.firebaseApiKey,
-      authDomain: Env.firebaseAuthDomain,
-      projectId: Env.firebaseProjectId,
-      storageBucket: Env.firebaseStorageBucket,
-      messagingSenderId: Env.firebaseMessagingSenderId,
-      appId: Env.firebaseAppId,
-    ),
-  );
+  await _ensureFirebase();
 
   // Web 端启用持久化登录：刷新页面不丢会话，否则每次刷新都要重新登录，
   // 而本地缓存的数据会与云端账号脱钩。
-  FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
+  if (kIsWeb) {
+    await FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
+  }
 
   // 本地是唯一读源；云端连接失败时自动降级为纯本地模式。
   final ReachlyStore store = await ReachlyStore.open();

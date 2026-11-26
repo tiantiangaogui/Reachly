@@ -46,9 +46,9 @@ dependencies:
   timezone: ^0.11.1
   # vendored 内存修复版（6.6.4+memfix1）：修复 web 端 _viewMap 泄漏 + 事件句柄
   # 泄漏导致的通话白屏，改动清单见 _vendor/agora_rtc_engine/PATCH_NOTES.md。
-  # 回退官方版：改回 agora_rtc_engine: ^6.6.4
-  agora_rtc_engine:
-    path: ../_vendor/agora_rtc_engine
+  # 与技术团队 1.0.0 一致：用官方 6.6.4（本地 fork 仅为 Web 渲染补丁，
+  # 1.1.0 起不再做 Web 验收，故回到官方版；fork 目录保留在 _vendor 但不再引用）
+  agora_rtc_engine: ^6.6.4
   # RTC token server 换 token 用（此前只是传递依赖，显式声明避免被上游移除时断掉）。
   http: ^1.6.0
   # 头像上传到 Cloudinary 用（`MediaType`）。同样是传递依赖显式化 ——

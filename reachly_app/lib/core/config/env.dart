@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
+
 /// 环境配置。
 ///
 /// 通过 `--dart-define` 注入，未提供时回退到默认值（便于本地预览）。
@@ -7,40 +9,60 @@
 class Env {
   const Env._();
 
+  // Firebase 默认值与 `ios/Runner/GoogleService-Info.plist` 对齐
+  // （项目 reachly-8c81f / Bundle ID com.mutell.realchlypackapp）。
+  // iOS 原生初始化直接读 plist；Web / Android 走这里的 Env。
+  // 若控制台另注册了 Web App，用 `--dart-define=FIREBASE_APP_ID=...` 覆盖
+  // 下面的 iOS appId 即可，其余字段通常可共用。
   static const String firebaseApiKey = String.fromEnvironment(
     'FIREBASE_API_KEY',
-    defaultValue: 'AIzaSyCEUUGDS8ODz-sV6bQcdN3n36NI2MBzywk',
+    defaultValue: 'AIzaSyDu9tChO7uFn9zzAdePv7K9Klnr6sJhAcE',
   );
   static const String firebaseAuthDomain = String.fromEnvironment(
     'FIREBASE_AUTH_DOMAIN',
-    defaultValue: 'emouse-b2ee7.firebaseapp.com',
+    defaultValue: 'reachly-8c81f.firebaseapp.com',
   );
   static const String firebaseProjectId = String.fromEnvironment(
     'FIREBASE_PROJECT_ID',
-    defaultValue: 'emouse-b2ee7',
+    defaultValue: 'reachly-8c81f',
   );
   static const String firebaseStorageBucket = String.fromEnvironment(
     'FIREBASE_STORAGE_BUCKET',
-    defaultValue: 'emouse-b2ee7.firebasestorage.app',
+    defaultValue: 'reachly-8c81f.firebasestorage.app',
   );
   static const String firebaseMessagingSenderId = String.fromEnvironment(
     'FIREBASE_MESSAGING_SENDER_ID',
-    defaultValue: '50856080505',
+    defaultValue: '104145986912',
   );
   static const String firebaseAppId = String.fromEnvironment(
     'FIREBASE_APP_ID',
-    defaultValue: '1:50856080505:web:7fe0f5c422d3cd8055d0a8',
+    defaultValue: '1:104145986912:ios:fe28614f3878b69f4d6a05',
+  );
+  /// 与 plist `BUNDLE_ID` / Xcode `PRODUCT_BUNDLE_IDENTIFIER` 一致。
+  static const String iosBundleId = String.fromEnvironment(
+    'IOS_BUNDLE_ID',
+    defaultValue: 'com.mutell.realchlypackapp',
   );
 
-  /// Agora App ID。
+  /// Agora App ID（debug / release 各一套）。
   ///
-  /// 注意：这是**有证书模式**的 App ID —— 实测 `token: ''` 会被网关拒绝，
+  /// 默认：`kDebugMode` → debug 项目，否则 → release 项目。
+  /// 仍可用 `--dart-define=AGORA_APP_ID=xxx` 强制覆盖。
+  ///
+  /// 注意：有证书模式的 App ID —— 实测 `token: ''` 会被网关拒绝，
   /// 报 `CAN_NOT_GET_GATEWAY_SERVER: dynamic use static key`。
-  /// 因此入会必须携带由 App Certificate 签发的 AccessToken2。
-  static const String agoraAppId = String.fromEnvironment(
+  /// 因此入会必须携带由 **对应项目** App Certificate 签发的 AccessToken2；
+  /// 换 App ID 时 token server 的证书也要一起换。
+  static const String _agoraAppIdOverride = String.fromEnvironment(
     'AGORA_APP_ID',
-    defaultValue: 'c83e644f0ca8412ca4299f6fed96222e',
   );
+  static const String _agoraAppIdDebug = '60b7e8993ee0494694c845735d7c8ccf';
+  static const String _agoraAppIdRelease = '8145f069f4884b5bb564cc98d7a9e5be';
+
+  static String get agoraAppId {
+    if (_agoraAppIdOverride.isNotEmpty) return _agoraAppIdOverride;
+    return kDebugMode ? _agoraAppIdDebug : _agoraAppIdRelease;
+  }
 
   /// 取 token 的服务端地址（自建 token server）。
   ///

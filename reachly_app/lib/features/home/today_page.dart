@@ -8,7 +8,9 @@ import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/friend.dart';
 import '../../core/models/quest.dart';
+import '../../core/models/talk_next_note.dart';
 import '../../core/providers/reachly_providers.dart';
+import '../../core/repository/reachly_store.dart';
 
 /// 今日首页（p10）。
 ///
@@ -84,8 +86,416 @@ class _TodayBody extends ConsumerWidget {
             const SizedBox(height: 12),
             _FriendsToCall(friends: friends),
             const SizedBox(height: 24),
+            _TalkAboutNext(friends: data.friends),
+            const SizedBox(height: 24),
             _ProgressCard(data: data),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 「下次聊聊」—— 给下一次通话准备的短话题小抄（只本地）。
+class _TalkAboutNext extends ConsumerWidget {
+  const _TalkAboutNext({required this.friends});
+
+  final List<Friend> friends;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<TalkNextNote> notes = ref.watch(talkNextProvider);
+    final bool atLimit = notes.length >= ReachlyStore.talkNextNotesLimit;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Talk about next',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: ReachlyColors.ink,
+                ),
+              ),
+            ),
+            GestureDetector(
+              onTap: atLimit
+                  ? null
+                  : () => _openEditor(context, ref, friends: friends),
+              child: Text(
+                atLimit ? 'Full' : 'Add',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: atLimit
+                      ? ReachlyColors.inkTertiary
+                      : ReachlyColors.primary,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Jot a topic for your next call.',
+          style: TextStyle(
+            fontSize: 13,
+            color: ReachlyColors.inkSecondary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        if (notes.isEmpty)
+          ReachlyCard(
+            padding: const EdgeInsets.all(20),
+            onTap: () => _openEditor(context, ref, friends: friends),
+            child: const Row(
+              children: [
+                Icon(Icons.chat_bubble_outline_rounded,
+                    size: 20, color: ReachlyColors.primary),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Add something you want to remember next time.',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: ReachlyColors.inkSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        else
+          for (final TalkNextNote note in notes)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _TalkNextRow(
+                note: note,
+                onEdit: () => _openEditor(
+                  context,
+                  ref,
+                  friends: friends,
+                  existing: note,
+                ),
+                onDelete: () =>
+                    ref.read(talkNextProvider.notifier).remove(note.id),
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+class _TalkNextRow extends StatelessWidget {
+  const _TalkNextRow({
+    required this.note,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  final TalkNextNote note;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return ReachlyCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+      onTap: onEdit,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(top: 2),
+            child: Icon(Icons.bookmark_border_rounded,
+                size: 18, color: ReachlyColors.primary),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (note.hasFriend) ...[
+                  Text(
+                    note.friendName.isEmpty ? 'A friend' : note.friendName,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: ReachlyColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                ],
+                Text(
+                  note.text,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    height: 1.35,
+                    color: ReachlyColors.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Remove',
+            onPressed: onDelete,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.close_rounded,
+                size: 18, color: ReachlyColors.inkTertiary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Future<void> _openEditor(
+  BuildContext context,
+  WidgetRef ref, {
+  required List<Friend> friends,
+  TalkNextNote? existing,
+}) async {
+  final _TalkNextDraft? draft = await showModalBottomSheet<_TalkNextDraft>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: ReachlyColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (BuildContext ctx) {
+      return _TalkNextEditorSheet(
+        friends: friends,
+        existing: existing,
+      );
+    },
+  );
+
+  if (draft == null || !context.mounted) return;
+
+  final TalkNextNotifier notifier = ref.read(talkNextProvider.notifier);
+  if (existing == null) {
+    final bool ok = await notifier.add(
+      text: draft.text,
+      friendId: draft.friendId,
+      friendName: draft.friendName,
+    );
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('You can keep up to 8 topics on Today.'),
+        ),
+      );
+    }
+  } else {
+    await notifier.updateNote(
+      existing.id,
+      text: draft.text,
+      friendId: draft.friendId,
+      friendName: draft.friendName,
+    );
+  }
+}
+
+class _TalkNextDraft {
+  const _TalkNextDraft({
+    required this.text,
+    required this.friendId,
+    required this.friendName,
+  });
+
+  final String text;
+  final String friendId;
+  final String friendName;
+}
+
+/// 自管 TextEditingController，避免弹层关掉动画未结束就 dispose 触发断言。
+class _TalkNextEditorSheet extends StatefulWidget {
+  const _TalkNextEditorSheet({
+    required this.friends,
+    this.existing,
+  });
+
+  final List<Friend> friends;
+  final TalkNextNote? existing;
+
+  @override
+  State<_TalkNextEditorSheet> createState() => _TalkNextEditorSheetState();
+}
+
+class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
+  late final TextEditingController _controller;
+  late String _friendId;
+  late String _friendName;
+
+  @override
+  void initState() {
+    super.initState();
+    final TalkNextNote? existing = widget.existing;
+    _controller = TextEditingController(text: existing?.text ?? '');
+    _friendId = existing?.friendId ?? '';
+    _friendName = existing?.friendName ?? '';
+    if (_friendId.isNotEmpty &&
+        !widget.friends.any((Friend f) => f.id == _friendId)) {
+      _friendId = '';
+      _friendName = '';
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _selectFriend(String id, String name) {
+    setState(() {
+      _friendId = id;
+      _friendName = name;
+    });
+  }
+
+  void _submit() {
+    final String text = _controller.text.trim();
+    if (text.isEmpty) return;
+    Navigator.of(context).pop(
+      _TalkNextDraft(
+        text: text,
+        friendId: _friendId,
+        friendName: _friendName,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final double keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final double maxHeight = MediaQuery.sizeOf(context).height * 0.85;
+
+    return AnimatedPadding(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.only(bottom: keyboard),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            ReachlySpacing.page,
+            16,
+            ReachlySpacing.page,
+            20,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: ReachlyColors.stroke,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                widget.existing == null ? 'Add a topic' : 'Edit topic',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: ReachlyColors.ink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'What do you want to talk about next time?',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: ReachlyColors.inkSecondary,
+                ),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _controller,
+                autofocus: true,
+                maxLength: TalkNextNotifier.maxTextLength,
+                maxLines: 3,
+                minLines: 2,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _submit(),
+                decoration: InputDecoration(
+                  hintText: 'e.g. Ask how the move went',
+                  filled: true,
+                  fillColor: ReachlyColors.background,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(ReachlyRadius.md),
+                    borderSide: const BorderSide(color: ReachlyColors.stroke),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(ReachlyRadius.md),
+                    borderSide: const BorderSide(color: ReachlyColors.stroke),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(ReachlyRadius.md),
+                    borderSide: const BorderSide(color: ReachlyColors.primary),
+                  ),
+                ),
+              ),
+              if (widget.friends.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                const Text(
+                  'For (optional)',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: ReachlyColors.inkSecondary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Anyone'),
+                      selected: _friendId.isEmpty,
+                      onSelected: (_) => _selectFriend('', ''),
+                    ),
+                    for (final Friend f in widget.friends)
+                      ChoiceChip(
+                        label: Text(f.name),
+                        selected: _friendId == f.id,
+                        onSelected: (_) => _selectFriend(f.id, f.name),
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 16),
+              SizedBox(
+                height: 48,
+                child: FilledButton(
+                  onPressed: _submit,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: ReachlyColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(ReachlyRadius.full),
+                    ),
+                  ),
+                  child: Text(
+                    widget.existing == null ? 'Save' : 'Update',
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
