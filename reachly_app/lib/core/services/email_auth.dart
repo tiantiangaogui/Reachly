@@ -33,7 +33,19 @@ import 'apple_auth.dart';
 ///
 /// 因此测试账号请用本 App 专属的域名后缀 [kTestEmailDomain]（见其说明），
 /// 不要用 gmail / qq / 163 这类公共邮箱域名。
-const bool kEnableEmailLogin = false;
+/// **构建期开关**：生产包默认关闭，内部测试包由构建脚本注入开启。
+///
+/// 为什么不能写死 false：Android 上 Apple 登录需要 `APPLE_SERVICE_ID` /
+/// `APPLE_REDIRECT_URI` 才能走 Web 授权，没有配置时那条路根本点不通；
+/// 1.1.0 把开关写死 false 之后，Android 测试包**完全没有可用的登录入口**，
+/// 真机直接卡在 Welcome 页（2026-11-26 实测复现）。
+///
+/// 所以改成按构建参数决定：
+///   - 生产（App Store / 对外分发）：不传 define → false，登录页只有 Apple；
+///   - 内部测试：`--dart-define=ENABLE_EMAIL_LOGIN=true`（`_tools/build_apk.py`
+///     默认注入）→ 渲染邮箱入口，用于两台真机各配一个稳定账号验证互拨。
+const bool kEnableEmailLogin =
+    bool.fromEnvironment('ENABLE_EMAIL_LOGIN');
 
 /// 测试账号建议使用的邮箱域名后缀。
 ///

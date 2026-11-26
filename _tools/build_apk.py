@@ -148,14 +148,18 @@ def preflight() -> None:
     print(f"   · token 端点 {TOKEN_ENDPOINT}")
 
 
-def build() -> Path:
+def build(*, test_login: bool = True) -> Path:
     print("② 构建 APK（release）")
-    # 必须注入 token 端点：`Env.agoraTokenEndpoint` 的默认值是相对路径，
-    # 原生端解析不出主机名（见文件头 TOKEN_ENDPOINT 的说明）。
-    run([
-        FLUTTER, "build", "apk", "--release",
-        f"--dart-define=AGORA_TOKEN_ENDPOINT={TOKEN_ENDPOINT}",
-    ], cwd=APP)
+    defines = [f"--dart-define=AGORA_TOKEN_ENDPOINT={TOKEN_ENDPOINT}"]
+    # 内部测试包保留邮箱登录：Android 上 Apple 登录没有 Service ID/Redirect URI
+    # 就走不通，写死关闭会让测试包**完全没有入口**（2026-11-26 真机卡在 Welcome）。
+    # 生产包（--production）不注入，登录页只有 Apple。
+    if test_login:
+        defines.append("--dart-define=ENABLE_EMAIL_LOGIN=true")
+        print("   · 测试模式：保留邮箱登录入口（--production 可关闭）")
+    else:
+        print("   · 生产模式：登录页只有 Apple")
+    run([FLUTTER, "build", "apk", "--release", *defines], cwd=APP)
     apk = APP / "build" / "app" / "outputs" / "flutter-apk" / "app-release.apk"
     if not apk.exists():
         sys.exit(f"✗ 构建结束但没找到产物：{apk}")
@@ -213,10 +217,12 @@ def collect(apk: Path, label: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-verify", action="store_true", help="跳过产物校验")
+    parser.add_argument("--production", action="store_true",
+                        help="生产包：不注入测试登录开关、登录页只有 Apple")
     args = parser.parse_args()
 
     preflight()
-    apk = build()
+    apk = build(test_login=not args.production)
     label = "unknown" if args.no_verify else verify(apk)
     out = collect(apk, label)
     print(f"\n✓ 完成：{out}")

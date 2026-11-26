@@ -16,13 +16,14 @@ void main() {
       expect(kTestEmailDomain, 'example.com');
     });
 
-    test('开关已关闭（1.0 上架后），开启必须显式改动', () {
-      // 1.0 已上架：这个测试入口必须保持关闭 —— 它会在登录页渲染
-      // 「Sign in with email」，弹层文案还带 "For two-device testing only"，
-      // 属于明确的提审风险（preflight_release.py 同款判据）。
-      // 需要临时开回来做双设备测试时，这条断言会立刻变红，提醒你改回去。
+    test('默认关闭；只有内部测试包通过构建参数开启', () {
+      // 生产包（App Store）不得出现这个入口：弹层文案带
+      // "For two-device testing only"，是明确的提审风险。
+      // 现在的判定是构建期开关 `bool.fromEnvironment('ENABLE_EMAIL_LOGIN')`：
+      // 不带 define 时必为 false —— 这条断言即为「默认值不能变」的守卫。
+      // 内部测试包由 `_tools/build_apk.py` 注入 true；生产包用 --production。
       expect(kEnableEmailLogin, isFalse,
-          reason: '测试登录入口不得随包上线');
+          reason: '默认必须是关闭（测试里没有注入 define）');
     });
   });
 
