@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 帮助与支持（p65）。
 ///
@@ -22,49 +23,42 @@ class _SupportPageState extends State<SupportPage> {
   /// 展开的话题下标；-1 表示全部收起。
   int _expanded = -1;
 
-  static const List<_Topic> _topics = <_Topic>[
+  List<_Topic> _topicsOf(AppL10n l10n) => <_Topic>[
     _Topic(
       icon: Icons.help_outline_rounded,
-      label: 'How quests work',
-      subtitle: 'Why a call counts, and why it sometimes does not',
-      answer: 'A call counts toward a quest once both people have been in it '
-          'for at least the required time, on the required media type. '
-          'Calls under that length still show in your history — they just '
-          'do not advance the quest. Each friend counts once per day.',
+      label: l10n.supportQuestsTitle,
+      subtitle: l10n.supportQuestsSub,
+      answer: l10n.supportQuestsBody,
       route: '',
     ),
     _Topic(
       icon: Icons.shield_outlined,
-      label: 'Safety & reporting',
-      subtitle: 'Block, report, or leave a call you are uncomfortable in',
-      answer: 'You can leave any call at any time by tapping the red button. '
-          'To block or report someone, long-press them in your friend list '
-          'and choose the option you want. Blocked people cannot call you '
-          'and disappear from your list immediately.',
+      label: l10n.supportSafetyTitle,
+      subtitle: l10n.supportSafetySub,
+      answer: l10n.supportSafetyBody,
       route: '',
     ),
     _Topic(
       icon: Icons.lock_outline_rounded,
-      label: 'Privacy & data',
-      subtitle: 'What Reachly stores on your device and what it never sees',
+      label: l10n.supportPrivacyTitle,
+      subtitle: l10n.supportPrivacySub,
       answer: '',
       // 隐私说明的权威版本在 `/settings/privacy`，这里直接跳过去。
       route: '/settings/privacy',
     ),
     _Topic(
       icon: Icons.emoji_events_outlined,
-      label: 'Badges & Ember',
-      subtitle: 'How to unlock badges and what Ember can be used for',
-      answer: 'Badges unlock automatically as your totals grow — total calls, '
-          'streaks, and how many different friends you have called. '
-          'Ember is the score you earn from those same activities. '
-          'Open the Achievements tab to see what you are closest to.',
+      label: l10n.supportBadgesTitle,
+      subtitle: l10n.supportBadgesSub,
+      answer: l10n.supportBadgesBody,
       route: '',
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final AppL10n l10n = AppL10n.of(context);
+    final List<_Topic> topics = _topicsOf(l10n);
     return Scaffold(
       backgroundColor: ReachlyColors.background,
       body: SafeArea(
@@ -81,9 +75,9 @@ class _SupportPageState extends State<SupportPage> {
                     semanticLabel: 'Back',
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Help & support',
+                  SizedBox(width: 12),
+                  Text(
+                    AppL10n.of(context).settingsHelp,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -92,36 +86,36 @@ class _SupportPageState extends State<SupportPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              const SectionLabel('Common questions'),
-              const SizedBox(height: 12),
+              SizedBox(height: 24),
+              SectionLabel(AppL10n.of(context).supportCommon),
+              SizedBox(height: 12),
               ReachlyCard(
                 padding: EdgeInsets.zero,
                 radius: ReachlyRadius.lg,
                 child: Column(
                   children: <Widget>[
-                    for (int i = 0; i < _topics.length; i++) ...<Widget>[
+                    for (int i = 0; i < topics.length; i++) ...<Widget>[
                       _TopicRow(
-                        topic: _topics[i],
+                        topic: topics[i],
                         expanded: _expanded == i,
                         onTap: () => _onTopicTap(i),
                       ),
-                      if (i < _topics.length - 1)
-                        const Divider(height: 1, color: ReachlyColors.stroke),
+                      if (i < topics.length - 1)
+                        Divider(height: 1, color: ReachlyColors.stroke),
                     ],
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
-              const SectionLabel('Still stuck'),
-              const SizedBox(height: 12),
-              const ReachlyCard(
+              SizedBox(height: 24),
+              SectionLabel(AppL10n.of(context).supportStillStuck),
+              SizedBox(height: 12),
+              ReachlyCard(
                 padding: EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'Email us',
+                      AppL10n.of(context).supportEmailUs,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -139,9 +133,7 @@ class _SupportPageState extends State<SupportPage> {
                     ),
                     SizedBox(height: 10),
                     Text(
-                      'We read every message and usually reply within two '
-                      'business days. Include your device model and app '
-                      'version so we can help faster.',
+                      AppL10n.of(context).supportEmailBody,
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
@@ -151,10 +143,10 @@ class _SupportPageState extends State<SupportPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
-              const Center(
+              SizedBox(height: 20),
+              Center(
                 child: Text(
-                  'Reachly 1.0.0 (MVP)',
+                  AppL10n.of(context).settingsVersion,
                   style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,
@@ -169,7 +161,7 @@ class _SupportPageState extends State<SupportPage> {
   }
   /// 有独立页面的跳过去，其余就地展开。
   void _onTopicTap(int index) {
-    final String route = _topics[index].route;
+    final String route = _topicsOf(AppL10n.of(context))[index].route;
     if (route.isNotEmpty) {
       context.push(route);
       return;
@@ -179,7 +171,7 @@ class _SupportPageState extends State<SupportPage> {
 }
 
 class _Topic {
-  const _Topic({
+  _Topic({
     required this.icon,
     required this.label,
     required this.subtitle,
@@ -224,30 +216,30 @@ class _TopicRow extends StatelessWidget {
                 Container(
                   width: 36,
                   height: 36,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: ReachlyColors.primarySoft,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(topic.icon,
                       size: 17, color: ReachlyColors.primary),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
                         topic.label,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.ink,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      SizedBox(height: 2),
                       Text(
                         topic.subtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           height: 1.4,
                           color: ReachlyColors.inkTertiary,
@@ -268,12 +260,12 @@ class _TopicRow extends StatelessWidget {
               ],
             ),
             if (expanded && topic.answer.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.only(left: 48),
                 child: Text(
                   topic.answer,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.55,
                     color: ReachlyColors.inkSecondary,

@@ -788,4 +788,247 @@ class AppL10nEn extends AppL10n {
   @override
   String get availEmpty =>
       'Nothing selected. Friends will only see when you are online.';
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String get achievementsLoadError => 'Couldn\'t load badges';
+
+  @override
+  String get achievementsHiddenBadge => 'Hidden badge';
+
+  @override
+  String get badgeHowToEarn => 'How to earn it';
+
+  @override
+  String get badgeProgress => 'Progress';
+
+  @override
+  String get badgeReward => 'Reward';
+
+  @override
+  String get badgeLocked => 'Locked';
+
+  @override
+  String get badgeNotFound => 'Badge not found';
+
+  @override
+  String get badgeUnavailable => 'This badge is no longer available.';
+
+  @override
+  String get badgeLuminescent => 'Luminescent';
+
+  @override
+  String get catAll => 'All';
+
+  @override
+  String get catStreak => 'Streak';
+
+  @override
+  String get catDeep => 'Deep';
+
+  @override
+  String get catBond => 'Bond';
+
+  @override
+  String get catSocial => 'Social';
+
+  @override
+  String get badge_first_call_title => 'First Light';
+
+  @override
+  String get badge_first_call_desc => 'Complete your very first video call';
+
+  @override
+  String get badge_streak_3_title => 'Warm-Up';
+
+  @override
+  String get badge_streak_3_desc => 'Complete daily quests 3 days in a row';
+
+  @override
+  String get badge_streak_7_title => '7-Day Flame';
+
+  @override
+  String get badge_streak_7_desc => 'Complete daily quests 7 days in a row';
+
+  @override
+  String get badge_streak_14_title => 'Fortnight Fire';
+
+  @override
+  String get badge_streak_14_desc => 'Complete daily quests 14 days in a row';
+
+  @override
+  String get badge_streak_30_title => 'Monthly Ember';
+
+  @override
+  String get badge_streak_30_desc => 'Complete daily quests 30 days in a row';
+
+  @override
+  String get badge_streak_60_title => 'Two-Month Torch';
+
+  @override
+  String get badge_streak_60_desc => 'Complete daily quests 60 days in a row';
+
+  @override
+  String get badge_streak_100_title => 'Century Bond';
+
+  @override
+  String get badge_streak_100_desc => 'Complete daily quests 100 days in a row';
+
+  @override
+  String get badge_deep_1h_title => 'Getting Real';
+
+  @override
+  String get badge_deep_1h_desc => 'Accumulate 1 hour of real conversations';
+
+  @override
+  String get badge_deep_10h_title => 'Deep Talker';
+
+  @override
+  String get badge_deep_10h_desc => 'Accumulate 10 hours of real conversations';
+
+  @override
+  String get badge_deep_50h_title => 'Marathon Speaker';
+
+  @override
+  String get badge_deep_50h_desc => 'Accumulate 50 hours of real conversations';
+
+  @override
+  String get badge_deep_100h_title => '100-Hour Club';
+
+  @override
+  String get badge_deep_100h_desc =>
+      'Accumulate 100 hours of real conversations';
+
+  @override
+  String get badge_deep_500h_title => 'Lifetime Voice';
+
+  @override
+  String get badge_deep_500h_desc =>
+      'Accumulate 500 hours of real conversations';
+
+  @override
+  String get badge_bond_10_title => 'Getting Closer';
+
+  @override
+  String get badge_bond_10_desc => 'Complete 10 calls with the same friend';
+
+  @override
+  String get badge_bond_50_title => 'Ride or Die';
+
+  @override
+  String get badge_bond_50_desc => 'Complete 50 calls with the same friend';
+
+  @override
+  String get badge_bond_100_title => 'Soul Bond';
+
+  @override
+  String get badge_bond_100_desc => 'Complete 100 calls with the same friend';
+
+  @override
+  String get badge_connector_5_title => 'Social Starter';
+
+  @override
+  String get badge_connector_5_desc => 'Call 5 different friends';
+
+  @override
+  String get badge_connector_10_title => 'People Person';
+
+  @override
+  String get badge_connector_10_desc => 'Call 10 different friends';
+
+  @override
+  String get badge_connector_25_title => 'Social Butterfly';
+
+  @override
+  String get badge_connector_25_desc => 'Call 25 different friends';
+
+  @override
+  String get badge_connector_50_title => 'Connector';
+
+  @override
+  String get badge_connector_50_desc => 'Call 50 different friends';
+
+  @override
+  String get badge_early_bird_title => 'Early Bird';
+
+  @override
+  String get badge_early_bird_desc => 'Have a call that starts before 7am';
+
+  @override
+  String get badge_night_owl_title => 'Night Owl';
+
+  @override
+  String get badge_night_owl_desc => 'Have a call that starts at or after 11pm';
+
+  @override
+  String get badge_lucky_7_title => 'Lucky Saturdays';
+
+  @override
+  String get badge_lucky_7_desc =>
+      'Call the same friend every Saturday for 7 consecutive weeks';
+
+  @override
+  String achievementsUnlocked(int n, int total) {
+    return '$n/$total unlocked';
+  }
+
+  @override
+  String badgeGlowGoal(int goal) {
+    return 'Reach $goal to make this badge glow.';
+  }
+
+  @override
+  String get supportQuestsTitle => 'How quests work';
+
+  @override
+  String get supportQuestsSub =>
+      'Why a call counts, and why it sometimes does not';
+
+  @override
+  String get supportQuestsBody =>
+      'A call counts toward a quest once both people have been in it for at least the required time, on the required media type. Calls under that length still show in your history — they just do not advance the quest. Each friend counts once per day.';
+
+  @override
+  String get supportSafetyTitle => 'Safety & reporting';
+
+  @override
+  String get supportSafetySub =>
+      'Block, report, or leave a call you are uncomfortable in';
+
+  @override
+  String get supportSafetyBody =>
+      'You can leave any call at any time by tapping the red button. To block or report someone, long-press them in your friend list and choose the option you want. Blocked people cannot call you and disappear from your list immediately.';
+
+  @override
+  String get supportPrivacyTitle => 'Privacy & data';
+
+  @override
+  String get supportPrivacySub =>
+      'What Reachly stores on your device and what it never sees';
+
+  @override
+  String get supportBadgesTitle => 'Badges & Ember';
+
+  @override
+  String get supportBadgesSub =>
+      'How to unlock badges and what Ember can be used for';
+
+  @override
+  String get supportBadgesBody =>
+      'Badges unlock automatically as your totals grow — total calls, streaks, and how many different friends you have called. Ember is the score you earn from those same activities. Open the Achievements tab to see what you are closest to.';
+
+  @override
+  String get supportCommon => 'Common questions';
+
+  @override
+  String get supportStillStuck => 'Still stuck';
+
+  @override
+  String get supportEmailUs => 'Email us';
+
+  @override
+  String get supportEmailBody =>
+      'We read every message and usually reply within two business days. Include your device model and app version so we can help faster.';
 }

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
+import '../../l10n/app_localizations.dart';
+import '../../core/models/badge_labels.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/achievement.dart';
@@ -23,7 +25,7 @@ class UnlockPage extends ConsumerWidget {
     final ReachlyData? data = ref.watch(dataProvider).value;
 
     if (data == null) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: ReachlyColors.ink,
         body: Center(
           child: CircularProgressIndicator(color: ReachlyColors.primary),
@@ -49,8 +51,8 @@ class UnlockPage extends ConsumerWidget {
             padding: const EdgeInsets.all(ReachlySpacing.page),
             child: Column(
               children: [
-                const Spacer(),
-                const Text(
+                Spacer(),
+                Text(
                   'No badges yet',
                   style: TextStyle(
                     color: Colors.white,
@@ -58,7 +60,7 @@ class UnlockPage extends ConsumerWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   'Complete your first quest to unlock one.',
                   textAlign: TextAlign.center,
@@ -67,7 +69,7 @@ class UnlockPage extends ConsumerWidget {
                     fontSize: 15,
                   ),
                 ),
-                const Spacer(),
+                Spacer(),
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -81,7 +83,7 @@ class UnlockPage extends ConsumerWidget {
                       ),
                     ),
                     onPressed: () => context.go('/today'),
-                    child: const Text(
+                    child: Text(
                       'Back to Today',
                       style: TextStyle(
                           fontSize: 17, fontWeight: FontWeight.w700),
@@ -100,7 +102,7 @@ class UnlockPage extends ConsumerWidget {
 
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -146,29 +148,29 @@ class UnlockPage extends ConsumerWidget {
                                 letterSpacing: 3,
                               ),
                             ),
-                            const SizedBox(height: 28),
+                            SizedBox(height: 28),
                             ScalePop(
                               child: _BadgeMedallion(
                                 assetPath: achievement.badgeIconAsset,
                                 accent: accent,
                               ),
                             ),
-                            const SizedBox(height: 32),
+                            SizedBox(height: 32),
                             FloatUp(
-                              delay: const Duration(milliseconds: 300),
+                              delay: Duration(milliseconds: 300),
                               child: Text(
-                                achievement.title,
+                                badgeTitleOf(AppL10n.of(context), achievement.code, achievement.title),
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 32,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: 8),
                             FloatUp(
-                              delay: const Duration(milliseconds: 400),
+                              delay: Duration(milliseconds: 400),
                               child: Text(
                                 achievement.description,
                                 textAlign: TextAlign.center,
@@ -179,9 +181,9 @@ class UnlockPage extends ConsumerWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 32),
+                            SizedBox(height: 32),
                             FloatUp(
-                              delay: const Duration(milliseconds: 500),
+                              delay: Duration(milliseconds: 500),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 24, vertical: 14),
@@ -198,9 +200,9 @@ class UnlockPage extends ConsumerWidget {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Text('✨',
+                                    Text('✨',
                                         style: TextStyle(fontSize: 28)),
-                                    const SizedBox(width: 12),
+                                    SizedBox(width: 12),
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -216,7 +218,7 @@ class UnlockPage extends ConsumerWidget {
                                         ),
                                         Text(
                                           '+${achievement.rewardEmber} Ember · +${achievement.rewardXp} XP',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 20,
                                             fontWeight: FontWeight.w700,
                                             color: Color(0xFFFFD36B),
@@ -245,7 +247,7 @@ class UnlockPage extends ConsumerWidget {
                           ),
                         ),
                         onPressed: () => context.go('/today'),
-                        child: const Text(
+                        child: Text(
                           'Nice! 🎊',
                           style: TextStyle(
                               fontSize: 17, fontWeight: FontWeight.w700),
@@ -283,7 +285,7 @@ class _BadgeMedallion extends StatelessWidget {
             Transform.rotate(
               angle: i * 0.7853981, // 45°
               child: Transform.translate(
-                offset: const Offset(0, -72),
+                offset: Offset(0, -72),
                 child: Container(
                   width: 2,
                   height: 24,
@@ -324,7 +326,7 @@ class _BadgeMedallion extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
@@ -335,7 +337,7 @@ class _BadgeMedallion extends StatelessWidget {
               ),
             ),
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,

@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
+import '../../l10n/app_localizations.dart';
+import '../../core/models/badge_labels.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/achievement.dart';
@@ -32,13 +34,13 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
       body: SafeArea(
         bottom: false,
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: "Couldn't load badges",
-            subtitle: 'Check your connection and try again.',
+            title: AppL10n.of(context).achievementsLoadError,
+            subtitle: AppL10n.of(context).friendsConnError,
           ),
           data: (data) {
             final List<Achievement> shown = _filter == 'All'
@@ -59,8 +61,8 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const PageTitle('Achievements'),
-                      const SizedBox(height: 16),
+                      PageTitle(AppL10n.of(context).achievementsTitle),
+                      SizedBox(height: 16),
                       ReachlyCard(
                         child: Column(
                           children: [
@@ -68,8 +70,8 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  '$unlocked/$total unlocked',
-                                  style: const TextStyle(
+                                  AppL10n.of(context).achievementsUnlocked(unlocked, total),
+                                  style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                     color: ReachlyColors.ink,
@@ -79,14 +81,14 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
                                   total == 0
                                       ? '0%'
                                       : '${(unlocked / total * 100).round()}%',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13,
                                     color: ReachlyColors.inkSecondary,
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 10),
+                            SizedBox(height: 10),
                             GradientBar(
                               progress: total == 0 ? 0 : unlocked / total,
                               color: ReachlyColors.primary,
@@ -94,25 +96,25 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      SizedBox(height: 14),
                       SizedBox(
                         height: 34,
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: AchievementCategoryLabel.filterOrder.length,
-                          separatorBuilder: (_, _) => const SizedBox(width: 8),
+                          separatorBuilder: (_, _) => SizedBox(width: 8),
                           itemBuilder: (context, i) {
                             final String label =
                                 AchievementCategoryLabel.filterOrder[i];
                             return _FilterPill(
-                              label: label,
+                              label: achievementCategoryOf(AppL10n.of(context), label),
                               selected: _filter == label,
                               onTap: () => setState(() => _filter = label),
                             );
                           },
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                     ],
                   ),
                 ),
@@ -121,7 +123,7 @@ class _AchievementsPageState extends ConsumerState<AchievementsPage> {
                     padding: const EdgeInsets.fromLTRB(
                         ReachlySpacing.page, 0, ReachlySpacing.page, 24),
                     gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
+                        SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 20,
@@ -167,7 +169,7 @@ class _FilterPill extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
           color: selected ? ReachlyColors.primary : ReachlyColors.surface,
@@ -233,7 +235,7 @@ class _BadgeCell extends StatelessWidget {
                       color: ReachlyColors.stroke,
                       shape: BoxShape.circle,
                     ),
-                    child: const Center(
+                    child: Center(
                       child: Text(Achievement.hiddenGlyph,
                           style: TextStyle(fontSize: 28)),
                     ),
@@ -298,13 +300,15 @@ class _BadgeCell extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
-            achievement.hidden && !unlocked ? '???' : achievement.title,
+            achievement.hidden && !unlocked
+                ? '???'
+                : badgeTitleOf(AppL10n.of(context), achievement.code, achievement.title),
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
               height: 1.25,
@@ -316,7 +320,7 @@ class _BadgeCell extends StatelessWidget {
               padding: const EdgeInsets.only(top: 3),
               child: Text(
                 '$displayProgress/$goal',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
                   color: ReachlyColors.inkTertiary,
                 ),

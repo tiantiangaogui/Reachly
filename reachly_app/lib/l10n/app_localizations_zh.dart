@@ -757,6 +757,242 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get availEmpty => '尚未選擇。好友只會看到你是否在線上。';
+
+  @override
+  String get achievementsTitle => '成就';
+
+  @override
+  String get achievementsLoadError => '無法載入徽章';
+
+  @override
+  String get achievementsHiddenBadge => '隱藏徽章';
+
+  @override
+  String get badgeHowToEarn => '如何獲得';
+
+  @override
+  String get badgeProgress => '進度';
+
+  @override
+  String get badgeReward => '獎勵';
+
+  @override
+  String get badgeLocked => '未解鎖';
+
+  @override
+  String get badgeNotFound => '找不到徽章';
+
+  @override
+  String get badgeUnavailable => '這個徽章已不再提供。';
+
+  @override
+  String get badgeLuminescent => '發光';
+
+  @override
+  String get catAll => '全部';
+
+  @override
+  String get catStreak => '連續';
+
+  @override
+  String get catDeep => '深度';
+
+  @override
+  String get catBond => '關係';
+
+  @override
+  String get catSocial => '社交';
+
+  @override
+  String get badge_first_call_title => '初燃之光';
+
+  @override
+  String get badge_first_call_desc => '完成你的第一通視訊通話';
+
+  @override
+  String get badge_streak_3_title => '暖身';
+
+  @override
+  String get badge_streak_3_desc => '連續 3 天完成每日任務';
+
+  @override
+  String get badge_streak_7_title => '七日火苗';
+
+  @override
+  String get badge_streak_7_desc => '連續 7 天完成每日任務';
+
+  @override
+  String get badge_streak_14_title => '兩週烈焰';
+
+  @override
+  String get badge_streak_14_desc => '連續 14 天完成每日任務';
+
+  @override
+  String get badge_streak_30_title => '一個月餘燼';
+
+  @override
+  String get badge_streak_30_desc => '連續 30 天完成每日任務';
+
+  @override
+  String get badge_streak_60_title => '兩個月火炬';
+
+  @override
+  String get badge_streak_60_desc => '連續 60 天完成每日任務';
+
+  @override
+  String get badge_streak_100_title => '百日之約';
+
+  @override
+  String get badge_streak_100_desc => '連續 100 天完成每日任務';
+
+  @override
+  String get badge_deep_1h_title => '開始深聊';
+
+  @override
+  String get badge_deep_1h_desc => '累積 1 小時的真人對話';
+
+  @override
+  String get badge_deep_10h_title => '深聊者';
+
+  @override
+  String get badge_deep_10h_desc => '累積 10 小時的真人對話';
+
+  @override
+  String get badge_deep_50h_title => '長談馬拉松';
+
+  @override
+  String get badge_deep_50h_desc => '累積 50 小時的真人對話';
+
+  @override
+  String get badge_deep_100h_title => '百小時俱樂部';
+
+  @override
+  String get badge_deep_100h_desc => '累積 100 小時的真人對話';
+
+  @override
+  String get badge_deep_500h_title => '一生的聲音';
+
+  @override
+  String get badge_deep_500h_desc => '累積 500 小時的真人對話';
+
+  @override
+  String get badge_bond_10_title => '越來越近';
+
+  @override
+  String get badge_bond_10_desc => '和同一位好友完成 10 通電話';
+
+  @override
+  String get badge_bond_50_title => '生死之交';
+
+  @override
+  String get badge_bond_50_desc => '和同一位好友完成 50 通電話';
+
+  @override
+  String get badge_bond_100_title => '靈魂相伴';
+
+  @override
+  String get badge_bond_100_desc => '和同一位好友完成 100 通電話';
+
+  @override
+  String get badge_connector_5_title => '社交起步';
+
+  @override
+  String get badge_connector_5_desc => '打給 5 位不同的好友';
+
+  @override
+  String get badge_connector_10_title => '廣結善緣';
+
+  @override
+  String get badge_connector_10_desc => '打給 10 位不同的好友';
+
+  @override
+  String get badge_connector_25_title => '社交蝴蝶';
+
+  @override
+  String get badge_connector_25_desc => '打給 25 位不同的好友';
+
+  @override
+  String get badge_connector_50_title => '連結者';
+
+  @override
+  String get badge_connector_50_desc => '打給 50 位不同的好友';
+
+  @override
+  String get badge_early_bird_title => '早起鳥';
+
+  @override
+  String get badge_early_bird_desc => '在早上 7 點前開始一通電話';
+
+  @override
+  String get badge_night_owl_title => '夜貓子';
+
+  @override
+  String get badge_night_owl_desc => '在晚上 11 點後開始一通電話';
+
+  @override
+  String get badge_lucky_7_title => '幸運星期六';
+
+  @override
+  String get badge_lucky_7_desc => '連續 7 個星期六打給同一位好友';
+
+  @override
+  String achievementsUnlocked(int n, int total) {
+    return '$n/$total 已解鎖';
+  }
+
+  @override
+  String badgeGlowGoal(int goal) {
+    return '達到 $goal 就能讓這個徽章發光。';
+  }
+
+  @override
+  String get supportQuestsTitle => '任務怎麼算';
+
+  @override
+  String get supportQuestsSub => '為什麼這通電話算數，有時又不算';
+
+  @override
+  String get supportQuestsBody =>
+      '雙方都在通話中待滿規定時間、且使用指定的通話類型，這通電話才會計入任務。時間不足的通話仍會留在紀錄裡，只是不會推進任務。每位好友每天只算一次。';
+
+  @override
+  String get supportSafetyTitle => '安全與檢舉';
+
+  @override
+  String get supportSafetySub => '封鎖、檢舉，或直接離開讓你不舒服的通話';
+
+  @override
+  String get supportSafetyBody =>
+      '你隨時可以按紅色按鈕離開通話。要封鎖或檢舉某人，請在好友名單長按對方，選擇你要的動作。被封鎖的人無法打電話給你，也會立刻從你的名單消失。';
+
+  @override
+  String get supportPrivacyTitle => '隱私與資料';
+
+  @override
+  String get supportPrivacySub => 'Reachly 在你的裝置上存了什麼、又看不到什麼';
+
+  @override
+  String get supportBadgesTitle => '徽章與火花';
+
+  @override
+  String get supportBadgesSub => '徽章怎麼解鎖，火花能做什麼';
+
+  @override
+  String get supportBadgesBody =>
+      '徽章會隨著你的累積自動解鎖 —— 通話總數、連續天數，以及你打給幾位不同的好友。火花則是從同樣的活動中獲得的積分。打開「成就」分頁，就能看到你離哪一個最近。';
+
+  @override
+  String get supportCommon => '常見問題';
+
+  @override
+  String get supportStillStuck => '還是卡住了？';
+
+  @override
+  String get supportEmailUs => '寫信給我們';
+
+  @override
+  String get supportEmailBody =>
+      '每一封信我們都會讀，通常兩個工作天內回覆。請附上裝置型號與 App 版本，我們能更快幫上忙。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1512,4 +1748,240 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get availEmpty => '尚未選擇。好友只會看到你是否在線上。';
+
+  @override
+  String get achievementsTitle => '成就';
+
+  @override
+  String get achievementsLoadError => '無法載入徽章';
+
+  @override
+  String get achievementsHiddenBadge => '隱藏徽章';
+
+  @override
+  String get badgeHowToEarn => '如何獲得';
+
+  @override
+  String get badgeProgress => '進度';
+
+  @override
+  String get badgeReward => '獎勵';
+
+  @override
+  String get badgeLocked => '未解鎖';
+
+  @override
+  String get badgeNotFound => '找不到徽章';
+
+  @override
+  String get badgeUnavailable => '這個徽章已不再提供。';
+
+  @override
+  String get badgeLuminescent => '發光';
+
+  @override
+  String get catAll => '全部';
+
+  @override
+  String get catStreak => '連續';
+
+  @override
+  String get catDeep => '深度';
+
+  @override
+  String get catBond => '關係';
+
+  @override
+  String get catSocial => '社交';
+
+  @override
+  String get badge_first_call_title => '初燃之光';
+
+  @override
+  String get badge_first_call_desc => '完成你的第一通視訊通話';
+
+  @override
+  String get badge_streak_3_title => '暖身';
+
+  @override
+  String get badge_streak_3_desc => '連續 3 天完成每日任務';
+
+  @override
+  String get badge_streak_7_title => '七日火苗';
+
+  @override
+  String get badge_streak_7_desc => '連續 7 天完成每日任務';
+
+  @override
+  String get badge_streak_14_title => '兩週烈焰';
+
+  @override
+  String get badge_streak_14_desc => '連續 14 天完成每日任務';
+
+  @override
+  String get badge_streak_30_title => '一個月餘燼';
+
+  @override
+  String get badge_streak_30_desc => '連續 30 天完成每日任務';
+
+  @override
+  String get badge_streak_60_title => '兩個月火炬';
+
+  @override
+  String get badge_streak_60_desc => '連續 60 天完成每日任務';
+
+  @override
+  String get badge_streak_100_title => '百日之約';
+
+  @override
+  String get badge_streak_100_desc => '連續 100 天完成每日任務';
+
+  @override
+  String get badge_deep_1h_title => '開始深聊';
+
+  @override
+  String get badge_deep_1h_desc => '累積 1 小時的真人對話';
+
+  @override
+  String get badge_deep_10h_title => '深聊者';
+
+  @override
+  String get badge_deep_10h_desc => '累積 10 小時的真人對話';
+
+  @override
+  String get badge_deep_50h_title => '長談馬拉松';
+
+  @override
+  String get badge_deep_50h_desc => '累積 50 小時的真人對話';
+
+  @override
+  String get badge_deep_100h_title => '百小時俱樂部';
+
+  @override
+  String get badge_deep_100h_desc => '累積 100 小時的真人對話';
+
+  @override
+  String get badge_deep_500h_title => '一生的聲音';
+
+  @override
+  String get badge_deep_500h_desc => '累積 500 小時的真人對話';
+
+  @override
+  String get badge_bond_10_title => '越來越近';
+
+  @override
+  String get badge_bond_10_desc => '和同一位好友完成 10 通電話';
+
+  @override
+  String get badge_bond_50_title => '生死之交';
+
+  @override
+  String get badge_bond_50_desc => '和同一位好友完成 50 通電話';
+
+  @override
+  String get badge_bond_100_title => '靈魂相伴';
+
+  @override
+  String get badge_bond_100_desc => '和同一位好友完成 100 通電話';
+
+  @override
+  String get badge_connector_5_title => '社交起步';
+
+  @override
+  String get badge_connector_5_desc => '打給 5 位不同的好友';
+
+  @override
+  String get badge_connector_10_title => '廣結善緣';
+
+  @override
+  String get badge_connector_10_desc => '打給 10 位不同的好友';
+
+  @override
+  String get badge_connector_25_title => '社交蝴蝶';
+
+  @override
+  String get badge_connector_25_desc => '打給 25 位不同的好友';
+
+  @override
+  String get badge_connector_50_title => '連結者';
+
+  @override
+  String get badge_connector_50_desc => '打給 50 位不同的好友';
+
+  @override
+  String get badge_early_bird_title => '早起鳥';
+
+  @override
+  String get badge_early_bird_desc => '在早上 7 點前開始一通電話';
+
+  @override
+  String get badge_night_owl_title => '夜貓子';
+
+  @override
+  String get badge_night_owl_desc => '在晚上 11 點後開始一通電話';
+
+  @override
+  String get badge_lucky_7_title => '幸運星期六';
+
+  @override
+  String get badge_lucky_7_desc => '連續 7 個星期六打給同一位好友';
+
+  @override
+  String achievementsUnlocked(int n, int total) {
+    return '$n/$total 已解鎖';
+  }
+
+  @override
+  String badgeGlowGoal(int goal) {
+    return '達到 $goal 就能讓這個徽章發光。';
+  }
+
+  @override
+  String get supportQuestsTitle => '任務怎麼算';
+
+  @override
+  String get supportQuestsSub => '為什麼這通電話算數，有時又不算';
+
+  @override
+  String get supportQuestsBody =>
+      '雙方都在通話中待滿規定時間、且使用指定的通話類型，這通電話才會計入任務。時間不足的通話仍會留在紀錄裡，只是不會推進任務。每位好友每天只算一次。';
+
+  @override
+  String get supportSafetyTitle => '安全與檢舉';
+
+  @override
+  String get supportSafetySub => '封鎖、檢舉，或直接離開讓你不舒服的通話';
+
+  @override
+  String get supportSafetyBody =>
+      '你隨時可以按紅色按鈕離開通話。要封鎖或檢舉某人，請在好友名單長按對方，選擇你要的動作。被封鎖的人無法打電話給你，也會立刻從你的名單消失。';
+
+  @override
+  String get supportPrivacyTitle => '隱私與資料';
+
+  @override
+  String get supportPrivacySub => 'Reachly 在你的裝置上存了什麼、又看不到什麼';
+
+  @override
+  String get supportBadgesTitle => '徽章與火花';
+
+  @override
+  String get supportBadgesSub => '徽章怎麼解鎖，火花能做什麼';
+
+  @override
+  String get supportBadgesBody =>
+      '徽章會隨著你的累積自動解鎖 —— 通話總數、連續天數，以及你打給幾位不同的好友。火花則是從同樣的活動中獲得的積分。打開「成就」分頁，就能看到你離哪一個最近。';
+
+  @override
+  String get supportCommon => '常見問題';
+
+  @override
+  String get supportStillStuck => '還是卡住了？';
+
+  @override
+  String get supportEmailUs => '寫信給我們';
+
+  @override
+  String get supportEmailBody =>
+      '每一封信我們都會讀，通常兩個工作天內回覆。請附上裝置型號與 App 版本，我們能更快幫上忙。';
 }

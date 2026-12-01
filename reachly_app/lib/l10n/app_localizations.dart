@@ -1579,6 +1579,462 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Nothing selected. Friends will only see when you are online.'**
   String get availEmpty;
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load badges'**
+  String get achievementsLoadError;
+
+  /// No description provided for @achievementsHiddenBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden badge'**
+  String get achievementsHiddenBadge;
+
+  /// No description provided for @badgeHowToEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'How to earn it'**
+  String get badgeHowToEarn;
+
+  /// No description provided for @badgeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get badgeProgress;
+
+  /// No description provided for @badgeReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward'**
+  String get badgeReward;
+
+  /// No description provided for @badgeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get badgeLocked;
+
+  /// No description provided for @badgeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge not found'**
+  String get badgeNotFound;
+
+  /// No description provided for @badgeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This badge is no longer available.'**
+  String get badgeUnavailable;
+
+  /// No description provided for @badgeLuminescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Luminescent'**
+  String get badgeLuminescent;
+
+  /// No description provided for @catAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get catAll;
+
+  /// No description provided for @catStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get catStreak;
+
+  /// No description provided for @catDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep'**
+  String get catDeep;
+
+  /// No description provided for @catBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get catBond;
+
+  /// No description provided for @catSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get catSocial;
+
+  /// No description provided for @badge_first_call_title.
+  ///
+  /// In en, this message translates to:
+  /// **'First Light'**
+  String get badge_first_call_title;
+
+  /// No description provided for @badge_first_call_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your very first video call'**
+  String get badge_first_call_desc;
+
+  /// No description provided for @badge_streak_3_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-Up'**
+  String get badge_streak_3_title;
+
+  /// No description provided for @badge_streak_3_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete daily quests 3 days in a row'**
+  String get badge_streak_3_desc;
+
+  /// No description provided for @badge_streak_7_title.
+  ///
+  /// In en, this message translates to:
+  /// **'7-Day Flame'**
+  String get badge_streak_7_title;
+
+  /// No description provided for @badge_streak_7_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete daily quests 7 days in a row'**
+  String get badge_streak_7_desc;
+
+  /// No description provided for @badge_streak_14_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortnight Fire'**
+  String get badge_streak_14_title;
+
+  /// No description provided for @badge_streak_14_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete daily quests 14 days in a row'**
+  String get badge_streak_14_desc;
+
+  /// No description provided for @badge_streak_30_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Ember'**
+  String get badge_streak_30_title;
+
+  /// No description provided for @badge_streak_30_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete daily quests 30 days in a row'**
+  String get badge_streak_30_desc;
+
+  /// No description provided for @badge_streak_60_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-Month Torch'**
+  String get badge_streak_60_title;
+
+  /// No description provided for @badge_streak_60_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete daily quests 60 days in a row'**
+  String get badge_streak_60_desc;
+
+  /// No description provided for @badge_streak_100_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Century Bond'**
+  String get badge_streak_100_title;
+
+  /// No description provided for @badge_streak_100_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete daily quests 100 days in a row'**
+  String get badge_streak_100_desc;
+
+  /// No description provided for @badge_deep_1h_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting Real'**
+  String get badge_deep_1h_title;
+
+  /// No description provided for @badge_deep_1h_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulate 1 hour of real conversations'**
+  String get badge_deep_1h_desc;
+
+  /// No description provided for @badge_deep_10h_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Talker'**
+  String get badge_deep_10h_title;
+
+  /// No description provided for @badge_deep_10h_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulate 10 hours of real conversations'**
+  String get badge_deep_10h_desc;
+
+  /// No description provided for @badge_deep_50h_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon Speaker'**
+  String get badge_deep_50h_title;
+
+  /// No description provided for @badge_deep_50h_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulate 50 hours of real conversations'**
+  String get badge_deep_50h_desc;
+
+  /// No description provided for @badge_deep_100h_title.
+  ///
+  /// In en, this message translates to:
+  /// **'100-Hour Club'**
+  String get badge_deep_100h_title;
+
+  /// No description provided for @badge_deep_100h_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulate 100 hours of real conversations'**
+  String get badge_deep_100h_desc;
+
+  /// No description provided for @badge_deep_500h_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Voice'**
+  String get badge_deep_500h_title;
+
+  /// No description provided for @badge_deep_500h_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulate 500 hours of real conversations'**
+  String get badge_deep_500h_desc;
+
+  /// No description provided for @badge_bond_10_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting Closer'**
+  String get badge_bond_10_title;
+
+  /// No description provided for @badge_bond_10_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 10 calls with the same friend'**
+  String get badge_bond_10_desc;
+
+  /// No description provided for @badge_bond_50_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride or Die'**
+  String get badge_bond_50_title;
+
+  /// No description provided for @badge_bond_50_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 50 calls with the same friend'**
+  String get badge_bond_50_desc;
+
+  /// No description provided for @badge_bond_100_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Soul Bond'**
+  String get badge_bond_100_title;
+
+  /// No description provided for @badge_bond_100_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 100 calls with the same friend'**
+  String get badge_bond_100_desc;
+
+  /// No description provided for @badge_connector_5_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Social Starter'**
+  String get badge_connector_5_title;
+
+  /// No description provided for @badge_connector_5_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 5 different friends'**
+  String get badge_connector_5_desc;
+
+  /// No description provided for @badge_connector_10_title.
+  ///
+  /// In en, this message translates to:
+  /// **'People Person'**
+  String get badge_connector_10_title;
+
+  /// No description provided for @badge_connector_10_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 10 different friends'**
+  String get badge_connector_10_desc;
+
+  /// No description provided for @badge_connector_25_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Social Butterfly'**
+  String get badge_connector_25_title;
+
+  /// No description provided for @badge_connector_25_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 25 different friends'**
+  String get badge_connector_25_desc;
+
+  /// No description provided for @badge_connector_50_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Connector'**
+  String get badge_connector_50_title;
+
+  /// No description provided for @badge_connector_50_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 50 different friends'**
+  String get badge_connector_50_desc;
+
+  /// No description provided for @badge_early_bird_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Bird'**
+  String get badge_early_bird_title;
+
+  /// No description provided for @badge_early_bird_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a call that starts before 7am'**
+  String get badge_early_bird_desc;
+
+  /// No description provided for @badge_night_owl_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Owl'**
+  String get badge_night_owl_title;
+
+  /// No description provided for @badge_night_owl_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a call that starts at or after 11pm'**
+  String get badge_night_owl_desc;
+
+  /// No description provided for @badge_lucky_7_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky Saturdays'**
+  String get badge_lucky_7_title;
+
+  /// No description provided for @badge_lucky_7_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the same friend every Saturday for 7 consecutive weeks'**
+  String get badge_lucky_7_desc;
+
+  /// No description provided for @achievementsUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/{total} unlocked'**
+  String achievementsUnlocked(int n, int total);
+
+  /// No description provided for @badgeGlowGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach {goal} to make this badge glow.'**
+  String badgeGlowGoal(int goal);
+
+  /// No description provided for @supportQuestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How quests work'**
+  String get supportQuestsTitle;
+
+  /// No description provided for @supportQuestsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Why a call counts, and why it sometimes does not'**
+  String get supportQuestsSub;
+
+  /// No description provided for @supportQuestsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A call counts toward a quest once both people have been in it for at least the required time, on the required media type. Calls under that length still show in your history — they just do not advance the quest. Each friend counts once per day.'**
+  String get supportQuestsBody;
+
+  /// No description provided for @supportSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety & reporting'**
+  String get supportSafetyTitle;
+
+  /// No description provided for @supportSafetySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Block, report, or leave a call you are uncomfortable in'**
+  String get supportSafetySub;
+
+  /// No description provided for @supportSafetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave any call at any time by tapping the red button. To block or report someone, long-press them in your friend list and choose the option you want. Blocked people cannot call you and disappear from your list immediately.'**
+  String get supportSafetyBody;
+
+  /// No description provided for @supportPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & data'**
+  String get supportPrivacyTitle;
+
+  /// No description provided for @supportPrivacySub.
+  ///
+  /// In en, this message translates to:
+  /// **'What Reachly stores on your device and what it never sees'**
+  String get supportPrivacySub;
+
+  /// No description provided for @supportBadgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges & Ember'**
+  String get supportBadgesTitle;
+
+  /// No description provided for @supportBadgesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'How to unlock badges and what Ember can be used for'**
+  String get supportBadgesSub;
+
+  /// No description provided for @supportBadgesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges unlock automatically as your totals grow — total calls, streaks, and how many different friends you have called. Ember is the score you earn from those same activities. Open the Achievements tab to see what you are closest to.'**
+  String get supportBadgesBody;
+
+  /// No description provided for @supportCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get supportCommon;
+
+  /// No description provided for @supportStillStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Still stuck'**
+  String get supportStillStuck;
+
+  /// No description provided for @supportEmailUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us'**
+  String get supportEmailUs;
+
+  /// No description provided for @supportEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We read every message and usually reply within two business days. Include your device model and app version so we can help faster.'**
+  String get supportEmailBody;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

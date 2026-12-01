@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
+import '../../l10n/app_localizations.dart';
+import '../../core/models/badge_labels.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../core/models/achievement.dart';
@@ -21,7 +23,7 @@ class BadgeDetailPage extends ConsumerWidget {
     final ReachlyData? data = ref.watch(dataProvider).value;
 
     if (data == null) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: ReachlyColors.background,
         body: Center(
           child: CircularProgressIndicator(color: ReachlyColors.primary),
@@ -50,11 +52,11 @@ class BadgeDetailPage extends ConsumerWidget {
                     onTap: () => context.pop(),
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: EmptyState(
                     icon: Icons.search_off_rounded,
-                    title: 'Badge not found',
-                    subtitle: 'This badge is no longer available.',
+                    title: AppL10n.of(context).badgeNotFound,
+                    subtitle: AppL10n.of(context).badgeUnavailable,
                   ),
                 ),
               ],
@@ -89,7 +91,7 @@ class BadgeDetailPage extends ConsumerWidget {
                 semanticLabel: 'Back',
                 onTap: () => context.pop(),
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               Center(
                 child: Column(
                   children: [
@@ -127,35 +129,37 @@ class BadgeDetailPage extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    SizedBox(height: 18),
                     Text(
-                      a.hidden && !unlocked ? 'Hidden badge' : a.title,
+                      a.hidden && !unlocked
+                          ? AppL10n.of(context).achievementsHiddenBadge
+                          : badgeTitleOf(AppL10n.of(context), a.code, a.title),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
                         color: ReachlyColors.ink,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Builder(
                       builder: (context) {
                         if (luminescent) {
                           return _StatusChip(
-                            label: 'Luminescent',
+                            label: AppL10n.of(context).badgeLuminescent,
                             color: color,
                             filled: true,
                           );
                         }
                         if (unlocked) {
-                          return const _StatusChip(
+                          return _StatusChip(
                             label: 'Unlocked',
                             color: ReachlyColors.secondary,
                             filled: true,
                           );
                         }
-                        return const _StatusChip(
-                          label: 'Locked',
+                        return _StatusChip(
+                          label: AppL10n.of(context).badgeLocked,
                           color: ReachlyColors.inkTertiary,
                           filled: false,
                         );
@@ -164,31 +168,31 @@ class BadgeDetailPage extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 28),
+              SizedBox(height: 28),
               ReachlyCard(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionLabel('How to earn it'),
-                    const SizedBox(height: 10),
+                    SectionLabel(AppL10n.of(context).badgeHowToEarn),
+                    SizedBox(height: 10),
                     Text(
                       a.hidden && !unlocked
                           ? 'This is a hidden badge. Keep calling and you may unlock it without warning.'
-                          : a.description,
-                      style: const TextStyle(
+                          : badgeDescriptionOf(AppL10n.of(context), a.code, a.description),
+                      style: TextStyle(
                         fontSize: 14,
                         height: 1.5,
                         color: ReachlyColors.ink,
                       ),
                     ),
                     if (goal != null) ...[
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Progress',
+                          Text(
+                            AppL10n.of(context).badgeProgress,
                             style: TextStyle(
                               fontSize: 13,
                               color: ReachlyColors.inkSecondary,
@@ -197,7 +201,7 @@ class BadgeDetailPage extends ConsumerWidget {
                           Text(
                             '$progress / $goal'
                             '${a.progressUnit.isEmpty ? '' : ' ${a.progressUnit}'}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: ReachlyColors.ink,
@@ -206,18 +210,18 @@ class BadgeDetailPage extends ConsumerWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                       GradientBar(
                         progress: ratio,
                         color: color,
                       ),
                       if (luminescent || unlocked) ...[
-                        const SizedBox(height: 14),
+                        SizedBox(height: 14),
                         Text(
                           luminescent
                               ? 'You have doubled this badge — it glows now.'
-                              : 'Reach ${a.luminescentGoal} to make this badge glow.',
-                          style: const TextStyle(
+                              : AppL10n.of(context).badgeGlowGoal(a.luminescentGoal ?? 0),
+                          style: TextStyle(
                             fontSize: 12,
                             color: ReachlyColors.inkTertiary,
                           ),
@@ -227,7 +231,7 @@ class BadgeDetailPage extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               ReachlyCard(
                 padding: const EdgeInsets.all(16),
                 child: Row(
@@ -235,7 +239,7 @@ class BadgeDetailPage extends ConsumerWidget {
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
                           colors: [
@@ -244,16 +248,16 @@ class BadgeDetailPage extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      child: const Icon(Icons.local_fire_department_rounded,
+                      child: Icon(Icons.local_fire_department_rounded,
                           size: 22, color: Colors.white),
                     ),
-                    const SizedBox(width: 14),
+                    SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Reward',
+                          Text(
+                            AppL10n.of(context).badgeReward,
                             style: TextStyle(
                               fontSize: 13,
                               color: ReachlyColors.inkSecondary,
@@ -261,7 +265,7 @@ class BadgeDetailPage extends ConsumerWidget {
                           ),
                           Text(
                             '+${a.rewardEmber} Ember · +${a.rewardXp} XP',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
                               color: ReachlyColors.ink,
@@ -271,7 +275,7 @@ class BadgeDetailPage extends ConsumerWidget {
                       ),
                     ),
                     if (unlocked)
-                      const Icon(Icons.check_circle_rounded,
+                      Icon(Icons.check_circle_rounded,
                           color: ReachlyColors.secondary, size: 24),
                   ],
                 ),
