@@ -5,6 +5,7 @@ import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../app/widgets/flame_logo.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 欢迎页（p01）。
 ///
@@ -25,9 +26,9 @@ class WelcomePage extends StatelessWidget {
               const Spacer(flex: 2),
               const BreathingWidget(child: FlameLogo(size: 64)),
               const SizedBox(height: 20),
-              const FloatUp(
+              FloatUp(
                 child: Text(
-                  'Reachly',
+                  AppL10n.of(context).appName,
                   style: TextStyle(
                     fontSize: 34,
                     fontWeight: FontWeight.w800,
@@ -37,10 +38,10 @@ class WelcomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const FloatUp(
-                delay: Duration(milliseconds: 120),
+              FloatUp(
+                delay: const Duration(milliseconds: 120),
                 child: Text(
-                  'Stay close to who matters',
+                  AppL10n.of(context).welcomeHeadline,
                   style: TextStyle(
                     fontSize: 16,
                     color: ReachlyColors.inkSecondary,
@@ -51,7 +52,7 @@ class WelcomePage extends StatelessWidget {
               const _FeatureList(),
               const Spacer(flex: 3),
               PrimaryButton(
-                label: 'Get started',
+                label: AppL10n.of(context).welcomeGetStarted,
                 onPressed: () => context.go('/signin'),
               ),
               const SizedBox(height: 16),
@@ -76,29 +77,32 @@ class WelcomePage extends StatelessWidget {
 class _FeatureList extends StatelessWidget {
   const _FeatureList();
 
-  static const List<(IconData, String, String)> _items = [
-    (
-      Icons.chat_bubble_rounded,
-      'Daily quests',
-      'One small call a day keeps the bond alive'
-    ),
-    (
-      Icons.videocam_rounded,
-      'One-tap calls',
-      'Video or voice, no scheduling back-and-forth'
-    ),
-    (
-      Icons.emoji_events_rounded,
-      'Earn together',
-      'Collect Ember, XP and badges as you talk'
-    ),
-  ];
+  /// 文案要跟随语言，不能是 `static const` —— 改成按当前 l10n 现取。
+  static List<(IconData, String, String)> _itemsOf(AppL10n l10n) => [
+        (
+          Icons.chat_bubble_rounded,
+          l10n.welcomeF1Title,
+          l10n.welcomeF1Body
+        ),
+        (
+          Icons.videocam_rounded,
+          l10n.welcomeF2Title,
+          l10n.welcomeF2Body
+        ),
+        (
+          Icons.emoji_events_rounded,
+          l10n.welcomeF3Title,
+          l10n.welcomeF3Body
+        ),
+      ];
 
   @override
   Widget build(BuildContext context) {
+    final List<(IconData, String, String)> items =
+        _itemsOf(AppL10n.of(context));
     return Column(
       children: [
-        for (int i = 0; i < _items.length; i++)
+        for (int i = 0; i < items.length; i++)
           FloatUp(
             delay: Duration(milliseconds: 180 + i * 100),
             child: Padding(
@@ -114,7 +118,7 @@ class _FeatureList extends StatelessWidget {
                         color: ReachlyColors.primarySoft,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(_items[i].$1,
+                      child: Icon(items[i].$1,
                           size: 22, color: ReachlyColors.primary),
                     ),
                     const SizedBox(width: 14),
@@ -123,7 +127,7 @@ class _FeatureList extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _items[i].$2,
+                            items[i].$2,
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
@@ -132,7 +136,7 @@ class _FeatureList extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            _items[i].$3,
+                            items[i].$3,
                             style: const TextStyle(
                               fontSize: 13,
                               height: 1.35,
