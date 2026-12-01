@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/services/call_permissions.dart';
 import '../../core/services/notification_service.dart';
@@ -143,8 +144,8 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(height: 20),
-                        const Text(
-                          'A few permissions',
+                        Text(
+                          AppL10n.of(context).permTitle,
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w700,
@@ -152,9 +153,8 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
-                          'Reachly only asks for what a call actually needs. '
-                          'Nothing is recorded or uploaded.',
+                        Text(
+                          AppL10n.of(context).permBody,
                           style: TextStyle(
                             fontSize: 15,
                             height: 1.45,
@@ -164,8 +164,8 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                         const SizedBox(height: 28),
                         _PermissionRow(
                           icon: Icons.videocam_rounded,
-                          title: 'Camera',
-                          subtitle: 'Required for video calls',
+                          title: AppL10n.of(context).permCamera,
+                          subtitle: AppL10n.of(context).permCameraSub,
                           required: true,
                           state: _state[_PermissionKind.camera]!,
                           onGrant: () => _request(_PermissionKind.camera),
@@ -173,8 +173,8 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                         const SizedBox(height: 12),
                         _PermissionRow(
                           icon: Icons.mic_rounded,
-                          title: 'Microphone',
-                          subtitle: 'Required for any call',
+                          title: AppL10n.of(context).permMic,
+                          subtitle: AppL10n.of(context).permMicSub,
                           required: true,
                           state: _state[_PermissionKind.microphone]!,
                           onGrant: () => _request(_PermissionKind.microphone),
@@ -182,8 +182,8 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                         const SizedBox(height: 12),
                         _PermissionRow(
                           icon: Icons.notifications_active_rounded,
-                          title: 'Notifications',
-                          subtitle: 'At most 2 reminders a day',
+                          title: AppL10n.of(context).permNotifications,
+                          subtitle: AppL10n.of(context).permNotifSub,
                           required: false,
                           state: _state[_PermissionKind.notifications]!,
                           onGrant: () =>
@@ -194,8 +194,7 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 12),
                             child: Text(
-                              'Camera and microphone are needed before '
-                              'your first call.',
+                              AppL10n.of(context).permNeedBoth,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 13,
@@ -204,15 +203,15 @@ class _PermissionsPageState extends ConsumerState<PermissionsPage> {
                             ),
                           ),
                         PrimaryButton(
-                          label: 'Continue',
+                          label: AppL10n.of(context).permContinue,
                           onPressed: ready ? _finish : null,
                         ),
                         const SizedBox(height: 12),
                         Center(
                           child: TextButton(
                             onPressed: _finish,
-                            child: const Text(
-                              'Not now',
+                            child: Text(
+                              AppL10n.of(context).permNotNow,
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
@@ -304,9 +303,9 @@ class _PermissionRow extends StatelessWidget {
                           borderRadius:
                               BorderRadius.circular(ReachlyRadius.full),
                         ),
-                        child: const Text(
-                          'Required',
-                          style: TextStyle(
+                        child: Text(
+                          AppL10n.of(context).permRequired,
+                          style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                             color: ReachlyColors.inkSecondary,
@@ -318,7 +317,7 @@ class _PermissionRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  denied ? 'Denied — enable it in system settings' : subtitle,
+                  denied ? AppL10n.of(context).permDenied : subtitle,
                   style: TextStyle(
                     fontSize: 13,
                     color: denied
@@ -337,9 +336,9 @@ class _PermissionRow extends StatelessWidget {
                         minimumSize: const Size(0, 28),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text(
-                        'Open system settings',
-                        style: TextStyle(
+                      child: Text(
+                        AppL10n.of(context).permOpenSettings,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.primary,
@@ -365,9 +364,9 @@ class _PermissionRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(ReachlyRadius.full),
                 ),
               ),
-              child: const Text(
-                'Allow',
-                style: TextStyle(
+              child: Text(
+                AppL10n.of(context).permAllow,
+                style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.primary,

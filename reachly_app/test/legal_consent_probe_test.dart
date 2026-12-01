@@ -286,8 +286,14 @@ void main() {
     });
 
     test('未勾选时给的是明确提示，而不是把按钮置灰', () {
-      expect(signIn.contains('Please agree to the Terms of Service'), isTrue,
-          reason: '未勾选必须有明确文案说明要做什么');
+      // 文案已接入多语言（signInAgreeError）—— 判键名，不判英文原文，
+      // 否则一加语言这条就假红。
+      expect(
+        signIn.contains('signInAgreeError') ||
+            signIn.contains('Please agree to the Terms of Service'),
+        isTrue,
+        reason: '未勾选必须有明确文案说明要做什么',
+      );
       expect(signIn.contains('_consentError'), isTrue,
           reason: '勾选框附近要有就地反馈，而不是只弹一个会消失的提示条');
     });
@@ -297,7 +303,8 @@ void main() {
       expect(signIn.contains('checked: checked'), isTrue,
           reason: '要暴露 checked 状态，读屏才知道它有没有勾上');
       expect(
-        signIn.contains("label: 'Agree to the Terms of Service and Privacy Policy'"),
+        signIn.contains('signInAgreeA11y') ||
+            signIn.contains("label: 'Agree to the Terms of Service and Privacy Policy'"),
         isTrue,
         reason: '图标本身没有文字，不显式给 label 的话读屏只会读出一个无名控件',
       );

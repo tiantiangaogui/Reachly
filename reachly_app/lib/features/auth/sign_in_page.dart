@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../app/widgets/flame_logo.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/services/apple_auth.dart';
 import '../../core/services/email_auth.dart';
@@ -113,10 +114,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
     if (_agreed) return true;
     setState(() => _consentError = true);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Please agree to the Terms of Service and Privacy Policy first.',
-        ),
+      SnackBar(
+        content: Text(AppL10n.of(context).signInAgreeError),
       ),
     );
     return false;
@@ -154,9 +153,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         const SizedBox(height: 28),
                         const FlameLogo(size: 40),
                         const SizedBox(height: 12),
-                        const Text(
-                          'Reachly',
-                          style: TextStyle(
+                        Text(
+                          AppL10n.of(context).appName,
+                          style: const TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w700,
                             color: ReachlyColors.ink,
@@ -164,9 +163,9 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Stay close to who matters',
-                          style: TextStyle(
+                        Text(
+                          AppL10n.of(context).welcomeHeadline,
+                          style: const TextStyle(
                             fontSize: 15,
                             color: ReachlyColors.inkSecondary,
                           ),
@@ -174,19 +173,19 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         const SizedBox(height: 28),
                         const _ConnectionIllustration(),
                         const SizedBox(height: 28),
-                        const Text(
-                          'Welcome',
-                          style: TextStyle(
+                        Text(
+                          AppL10n.of(context).signInWelcome,
+                          style: const TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.w700,
                             color: ReachlyColors.ink,
                           ),
                         ),
                         const SizedBox(height: 8),
-                        const Text(
-                          'Turn "we should catch up" into\nan actual call.',
+                        Text(
+                          AppL10n.of(context).signInTagline,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 15,
                             height: 1.4,
                             color: ReachlyColors.inkSecondary,
@@ -196,7 +195,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         _SignInButton(
                           icon: const Icon(Icons.apple,
                               color: Colors.white, size: 20),
-                          label: 'Continue with Apple',
+                          label: AppL10n.of(context).signInApple,
                           backgroundColor: ReachlyColors.ink,
                           foregroundColor: Colors.white,
                           onTap: _busy ? null : _signIn,
@@ -211,10 +210,10 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                               context.push('/settings/privacy-policy'),
                         ),
                         const SizedBox(height: 14),
-                        const Text(
-                          'Reachly is intended for people 13 and older.',
+                        Text(
+                          AppL10n.of(context).signInAgeNote,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             height: 1.5,
                             color: ReachlyColors.inkTertiary,
@@ -258,9 +257,9 @@ class _EmailTestEntry extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         foregroundColor: ReachlyColors.inkTertiary,
       ),
-      child: const Text(
-        'Sign in with email',
-        style: TextStyle(
+      child: Text(
+        AppL10n.of(context).signInEmail,
+        style: const TextStyle(
           fontSize: 12,
           color: ReachlyColors.inkTertiary,
           decoration: TextDecoration.underline,
@@ -422,7 +421,7 @@ class _ConsentRow extends StatelessWidget {
           children: <Widget>[
             Semantics(
               checked: checked,
-              label: 'Agree to the Terms of Service and Privacy Policy',
+              label: AppL10n.of(context).signInAgreeA11y,
               child: GestureDetector(
                 onTap: onToggle == null ? null : _toggle,
                 behavior: HitTestBehavior.opaque,
@@ -456,20 +455,20 @@ class _ConsentRow extends StatelessWidget {
                   GestureDetector(
                     onTap: onToggle == null ? null : _toggle,
                     behavior: HitTestBehavior.opaque,
-                    child: const Text('I agree to the ', style: _body),
+                    child: Text(AppL10n.of(context).consentAgreePrefix, style: _body),
                   ),
                   GestureDetector(
                     onTap: onOpenTerms,
                     behavior: HitTestBehavior.opaque,
-                    child: const Text('Terms of Service', style: _link),
+                    child: Text(AppL10n.of(context).consentTerms, style: _link),
                   ),
-                  const Text(' and ', style: _body),
+                  Text(AppL10n.of(context).consentAnd, style: _body),
                   GestureDetector(
                     onTap: onOpenPrivacy,
                     behavior: HitTestBehavior.opaque,
-                    child: const Text('Privacy Policy', style: _link),
+                    child: Text(AppL10n.of(context).consentPrivacy, style: _link),
                   ),
-                  const Text('.', style: _body),
+                  Text(AppL10n.of(context).consentPeriod, style: _body),
                 ],
               ),
             ),
@@ -477,16 +476,16 @@ class _ConsentRow extends StatelessWidget {
         ),
         if (showError) ...<Widget>[
           const SizedBox(height: 8),
-          const Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Icon(Icons.error_outline_rounded,
+              const Icon(Icons.error_outline_rounded,
                   size: 14, color: ReachlyColors.danger),
-              SizedBox(width: 6),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'Please agree before continuing.',
-                  style: TextStyle(
+                  AppL10n.of(context).signInAgreeInline,
+                  style: const TextStyle(
                     fontSize: 12,
                     height: 1.4,
                     color: ReachlyColors.danger,

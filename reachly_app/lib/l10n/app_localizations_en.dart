@@ -131,4 +131,184 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get languageHindi => 'हिन्दी';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get ageGateTitle => 'How old are you?';
+
+  @override
+  String get ageGateBody =>
+      'Reachly is for people 13 and older. We ask once, and we never show this to anyone else.';
+
+  @override
+  String get ageGateOver13 => 'I am 13 or older';
+
+  @override
+  String get ageGateOver13Sub => 'Continue setting up your account';
+
+  @override
+  String get ageGateUnder13 => 'I am under 13';
+
+  @override
+  String get ageGateUnder13Sub => 'Reachly is not available for you yet';
+
+  @override
+  String get ageGateContinue => 'Continue';
+
+  @override
+  String get ageGateStorageNote =>
+      'We store your age confirmation on this device only.';
+
+  @override
+  String get ageGatePrivacyLink => 'Read our Privacy Policy';
+
+  @override
+  String get ageGateBlockedTitle => 'You\'re not eligible yet';
+
+  @override
+  String get ageGateBlockedBody =>
+      'Reachly is designed for people 13 and older, so we can\'t set up an account for you right now. Come back when you are old enough — we will be here.';
+
+  @override
+  String get ageGateBackToSignIn => 'Back to sign in';
+
+  @override
+  String get permTitle => 'A few permissions';
+
+  @override
+  String get permBody =>
+      'Reachly only asks for what a call actually needs. Nothing is recorded or uploaded.';
+
+  @override
+  String get permCamera => 'Camera';
+
+  @override
+  String get permCameraSub => 'Required for video calls';
+
+  @override
+  String get permMic => 'Microphone';
+
+  @override
+  String get permMicSub => 'Required for any call';
+
+  @override
+  String get permNotifications => 'Notifications';
+
+  @override
+  String get permNotifSub => 'At most 2 reminders a day';
+
+  @override
+  String get permNeedBoth =>
+      'Camera and microphone are needed before your first call.';
+
+  @override
+  String get permContinue => 'Continue';
+
+  @override
+  String get permNotNow => 'Not now';
+
+  @override
+  String get permRequired => 'Required';
+
+  @override
+  String get permDenied => 'Denied — enable it in system settings';
+
+  @override
+  String get permOpenSettings => 'Open system settings';
+
+  @override
+  String get permAllow => 'Allow';
+
+  @override
+  String get signInWelcome => 'Welcome';
+
+  @override
+  String get signInTagline =>
+      'Turn \"we should catch up\" into\nan actual call.';
+
+  @override
+  String get signInApple => 'Continue with Apple';
+
+  @override
+  String get signInEmail => 'Sign in with email';
+
+  @override
+  String get signInAgeNote => 'Reachly is intended for people 13 and older.';
+
+  @override
+  String get signInAgreeError =>
+      'Please agree to the Terms of Service and Privacy Policy first.';
+
+  @override
+  String get signInAgreeInline => 'Please agree before continuing.';
+
+  @override
+  String get signInAgreeA11y =>
+      'Agree to the Terms of Service and Privacy Policy';
+
+  @override
+  String get consentAgreePrefix => 'I agree to the ';
+
+  @override
+  String get consentTerms => 'Terms of Service';
+
+  @override
+  String get consentAnd => ' and ';
+
+  @override
+  String get consentPrivacy => 'Privacy Policy';
+
+  @override
+  String get consentPeriod => '.';
+
+  @override
+  String get emailEnterAddress => 'Enter an email address';
+
+  @override
+  String get emailWeakPassword => 'Password needs at least 6 characters';
+
+  @override
+  String get emailCreateTestAccount => 'Create a test account';
+
+  @override
+  String get emailTwoDeviceNote =>
+      'For two-device testing only. Use a different email on each device.';
+
+  @override
+  String get emailDisplayName => 'Display name';
+
+  @override
+  String get emailNameHint => 'Alex';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get emailPassword => 'Password';
+
+  @override
+  String get emailPasswordHint => 'At least 6 characters';
+
+  @override
+  String get emailShowPassword => 'Show password';
+
+  @override
+  String get emailHidePassword => 'Hide password';
+
+  @override
+  String get emailWaiting => 'Please wait…';
+
+  @override
+  String get emailCreateAccount => 'Create account';
+
+  @override
+  String get emailSignIn => 'Sign in';
+
+  @override
+  String get emailHaveAccount => 'I already have an account';
+
+  @override
+  String get emailSwitchToCreate => 'Create a new account instead';
 }

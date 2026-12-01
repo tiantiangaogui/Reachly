@@ -130,6 +130,178 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get languageHindi => 'हिन्दी';
+
+  @override
+  String get commonBack => '返回';
+
+  @override
+  String get ageGateTitle => '你幾歲？';
+
+  @override
+  String get ageGateBody => 'Reachly 適合 13 歲以上的使用者。我們只問一次，也不會把這項資訊顯示給任何人。';
+
+  @override
+  String get ageGateOver13 => '我 13 歲以上';
+
+  @override
+  String get ageGateOver13Sub => '繼續設定你的帳號';
+
+  @override
+  String get ageGateUnder13 => '我未滿 13 歲';
+
+  @override
+  String get ageGateUnder13Sub => '你暫時還不能使用 Reachly';
+
+  @override
+  String get ageGateContinue => '繼續';
+
+  @override
+  String get ageGateStorageNote => '年齡確認只會儲存在這台裝置上。';
+
+  @override
+  String get ageGatePrivacyLink => '閱讀隱私權政策';
+
+  @override
+  String get ageGateBlockedTitle => '目前尚未符合資格';
+
+  @override
+  String get ageGateBlockedBody =>
+      'Reachly 是為 13 歲以上的人設計的，因此現在還無法為你建立帳號。等你長大一點再回來，我們會在這裡。';
+
+  @override
+  String get ageGateBackToSignIn => '返回登入';
+
+  @override
+  String get permTitle => '幾項權限';
+
+  @override
+  String get permBody => 'Reachly 只會要求通話真正需要的權限。不會錄音，也不會上傳。';
+
+  @override
+  String get permCamera => '相機';
+
+  @override
+  String get permCameraSub => '視訊通話需要';
+
+  @override
+  String get permMic => '麥克風';
+
+  @override
+  String get permMicSub => '任何通話都需要';
+
+  @override
+  String get permNotifications => '通知';
+
+  @override
+  String get permNotifSub => '每天最多 2 次提醒';
+
+  @override
+  String get permNeedBoth => '第一次通話前需要相機與麥克風權限。';
+
+  @override
+  String get permContinue => '繼續';
+
+  @override
+  String get permNotNow => '暫時不要';
+
+  @override
+  String get permRequired => '必要';
+
+  @override
+  String get permDenied => '已拒絕 — 請到系統設定開啟';
+
+  @override
+  String get permOpenSettings => '開啟系統設定';
+
+  @override
+  String get permAllow => '允許';
+
+  @override
+  String get signInWelcome => '歡迎';
+
+  @override
+  String get signInTagline => '把「有空再聊」變成真正的通話。';
+
+  @override
+  String get signInApple => '使用 Apple 繼續';
+
+  @override
+  String get signInEmail => '用電子郵件登入';
+
+  @override
+  String get signInAgeNote => 'Reachly 適合 13 歲以上的使用者。';
+
+  @override
+  String get signInAgreeError => '請先同意服務條款與隱私權政策。';
+
+  @override
+  String get signInAgreeInline => '請先勾選同意再繼續。';
+
+  @override
+  String get signInAgreeA11y => '同意服務條款與隱私權政策';
+
+  @override
+  String get consentAgreePrefix => '我同意';
+
+  @override
+  String get consentTerms => '服務條款';
+
+  @override
+  String get consentAnd => '與';
+
+  @override
+  String get consentPrivacy => '隱私權政策';
+
+  @override
+  String get consentPeriod => '。';
+
+  @override
+  String get emailEnterAddress => '請輸入電子郵件地址';
+
+  @override
+  String get emailWeakPassword => '密碼至少需要 6 個字元';
+
+  @override
+  String get emailCreateTestAccount => '建立測試帳號';
+
+  @override
+  String get emailTwoDeviceNote => '僅供雙裝置測試。請在每台裝置使用不同的電子郵件。';
+
+  @override
+  String get emailDisplayName => '顯示名稱';
+
+  @override
+  String get emailNameHint => '小明';
+
+  @override
+  String get emailLabel => '電子郵件';
+
+  @override
+  String get emailPassword => '密碼';
+
+  @override
+  String get emailPasswordHint => '至少 6 個字元';
+
+  @override
+  String get emailShowPassword => '顯示密碼';
+
+  @override
+  String get emailHidePassword => '隱藏密碼';
+
+  @override
+  String get emailWaiting => '請稍候…';
+
+  @override
+  String get emailCreateAccount => '建立帳號';
+
+  @override
+  String get emailSignIn => '登入';
+
+  @override
+  String get emailHaveAccount => '我已經有帳號';
+
+  @override
+  String get emailSwitchToCreate => '改為建立新帳號';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -258,4 +430,176 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get languageHindi => 'हिन्दी';
+
+  @override
+  String get commonBack => '返回';
+
+  @override
+  String get ageGateTitle => '你幾歲？';
+
+  @override
+  String get ageGateBody => 'Reachly 適合 13 歲以上的使用者。我們只問一次，也不會把這項資訊顯示給任何人。';
+
+  @override
+  String get ageGateOver13 => '我 13 歲以上';
+
+  @override
+  String get ageGateOver13Sub => '繼續設定你的帳號';
+
+  @override
+  String get ageGateUnder13 => '我未滿 13 歲';
+
+  @override
+  String get ageGateUnder13Sub => '你暫時還不能使用 Reachly';
+
+  @override
+  String get ageGateContinue => '繼續';
+
+  @override
+  String get ageGateStorageNote => '年齡確認只會儲存在這台裝置上。';
+
+  @override
+  String get ageGatePrivacyLink => '閱讀隱私權政策';
+
+  @override
+  String get ageGateBlockedTitle => '目前尚未符合資格';
+
+  @override
+  String get ageGateBlockedBody =>
+      'Reachly 是為 13 歲以上的人設計的，因此現在還無法為你建立帳號。等你長大一點再回來，我們會在這裡。';
+
+  @override
+  String get ageGateBackToSignIn => '返回登入';
+
+  @override
+  String get permTitle => '幾項權限';
+
+  @override
+  String get permBody => 'Reachly 只會要求通話真正需要的權限。不會錄音，也不會上傳。';
+
+  @override
+  String get permCamera => '相機';
+
+  @override
+  String get permCameraSub => '視訊通話需要';
+
+  @override
+  String get permMic => '麥克風';
+
+  @override
+  String get permMicSub => '任何通話都需要';
+
+  @override
+  String get permNotifications => '通知';
+
+  @override
+  String get permNotifSub => '每天最多 2 次提醒';
+
+  @override
+  String get permNeedBoth => '第一次通話前需要相機與麥克風權限。';
+
+  @override
+  String get permContinue => '繼續';
+
+  @override
+  String get permNotNow => '暫時不要';
+
+  @override
+  String get permRequired => '必要';
+
+  @override
+  String get permDenied => '已拒絕 — 請到系統設定開啟';
+
+  @override
+  String get permOpenSettings => '開啟系統設定';
+
+  @override
+  String get permAllow => '允許';
+
+  @override
+  String get signInWelcome => '歡迎';
+
+  @override
+  String get signInTagline => '把「有空再聊」變成真正的通話。';
+
+  @override
+  String get signInApple => '使用 Apple 繼續';
+
+  @override
+  String get signInEmail => '用電子郵件登入';
+
+  @override
+  String get signInAgeNote => 'Reachly 適合 13 歲以上的使用者。';
+
+  @override
+  String get signInAgreeError => '請先同意服務條款與隱私權政策。';
+
+  @override
+  String get signInAgreeInline => '請先勾選同意再繼續。';
+
+  @override
+  String get signInAgreeA11y => '同意服務條款與隱私權政策';
+
+  @override
+  String get consentAgreePrefix => '我同意';
+
+  @override
+  String get consentTerms => '服務條款';
+
+  @override
+  String get consentAnd => '與';
+
+  @override
+  String get consentPrivacy => '隱私權政策';
+
+  @override
+  String get consentPeriod => '。';
+
+  @override
+  String get emailEnterAddress => '請輸入電子郵件地址';
+
+  @override
+  String get emailWeakPassword => '密碼至少需要 6 個字元';
+
+  @override
+  String get emailCreateTestAccount => '建立測試帳號';
+
+  @override
+  String get emailTwoDeviceNote => '僅供雙裝置測試。請在每台裝置使用不同的電子郵件。';
+
+  @override
+  String get emailDisplayName => '顯示名稱';
+
+  @override
+  String get emailNameHint => '小明';
+
+  @override
+  String get emailLabel => '電子郵件';
+
+  @override
+  String get emailPassword => '密碼';
+
+  @override
+  String get emailPasswordHint => '至少 6 個字元';
+
+  @override
+  String get emailShowPassword => '顯示密碼';
+
+  @override
+  String get emailHidePassword => '隱藏密碼';
+
+  @override
+  String get emailWaiting => '請稍候…';
+
+  @override
+  String get emailCreateAccount => '建立帳號';
+
+  @override
+  String get emailSignIn => '登入';
+
+  @override
+  String get emailHaveAccount => '我已經有帳號';
+
+  @override
+  String get emailSwitchToCreate => '改為建立新帳號';
 }

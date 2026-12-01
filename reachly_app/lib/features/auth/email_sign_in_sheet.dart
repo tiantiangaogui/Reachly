@@ -4,6 +4,7 @@ import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../core/services/apple_auth.dart';
 import '../../core/services/email_auth.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 邮箱登录 / 注册弹层（**测试专用**，随 [kEnableEmailLogin] 一起下线）。
 ///
@@ -58,11 +59,11 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
     final String email = _email.text.trim();
     final String password = _password.text;
     if (email.isEmpty || !email.contains('@')) {
-      setState(() => _error = 'Enter an email address');
+      setState(() => _error = AppL10n.of(context).emailEnterAddress);
       return;
     }
     if (password.length < 6) {
-      setState(() => _error = 'Password needs at least 6 characters');
+      setState(() => _error = AppL10n.of(context).emailWeakPassword);
       return;
     }
 
@@ -136,7 +137,7 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
           ),
           const SizedBox(height: 20),
           Text(
-            _register ? 'Create a test account' : 'Sign in with email',
+            _register ? AppL10n.of(context).emailCreateTestAccount : AppL10n.of(context).signInEmail,
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -144,9 +145,9 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'For two-device testing only. Use a different email on each device.',
-            style: TextStyle(
+          Text(
+            AppL10n.of(context).emailTwoDeviceNote,
+            style: const TextStyle(
               fontSize: 13,
               height: 1.4,
               color: ReachlyColors.inkTertiary,
@@ -156,15 +157,15 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
           if (_register) ...[
             _Field(
               controller: _name,
-              label: 'Display name',
-              hint: 'Alex',
+              label: AppL10n.of(context).emailDisplayName,
+              hint: AppL10n.of(context).emailNameHint,
               onChanged: _clearError,
             ),
             const SizedBox(height: 12),
           ],
           _Field(
             controller: _email,
-            label: 'Email',
+            label: AppL10n.of(context).emailLabel,
             hint: 'you@$kTestEmailDomain',
             keyboardType: TextInputType.emailAddress,
             onChanged: _clearError,
@@ -185,8 +186,8 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
           const SizedBox(height: 12),
           _Field(
             controller: _password,
-            label: 'Password',
-            hint: 'At least 6 characters',
+            label: AppL10n.of(context).emailPassword,
+            hint: AppL10n.of(context).emailPasswordHint,
             obscure: _obscure,
             onChanged: _clearError,
             trailing: IconButton(
@@ -198,7 +199,7 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
                 color: ReachlyColors.inkTertiary,
               ),
               onPressed: () => setState(() => _obscure = !_obscure),
-              tooltip: _obscure ? 'Show password' : 'Hide password',
+              tooltip: _obscure ? AppL10n.of(context).emailShowPassword : AppL10n.of(context).emailHidePassword,
             ),
           ),
           if (_error.isNotEmpty) ...[
@@ -225,8 +226,8 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
           const SizedBox(height: 20),
           PrimaryButton(
             label: _busy
-                ? 'Please wait…'
-                : (_register ? 'Create account' : 'Sign in'),
+                ? AppL10n.of(context).emailWaiting
+                : (_register ? AppL10n.of(context).emailCreateAccount : AppL10n.of(context).emailSignIn),
             onPressed: _busy ? null : _submit,
           ),
           const SizedBox(height: 6),
@@ -243,8 +244,8 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
               ),
               child: Text(
                 _register
-                    ? 'I already have an account'
-                    : 'Create a new account instead',
+                    ? AppL10n.of(context).emailHaveAccount
+                    : AppL10n.of(context).emailSwitchToCreate,
                 style: const TextStyle(fontSize: 13),
               ),
             ),

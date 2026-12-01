@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/providers/reachly_providers.dart';
 
 /// 年龄门（p04）。
@@ -40,7 +41,7 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
           child: Center(
             child: CircleIconButton(
               icon: Icons.arrow_back,
-              semanticLabel: 'Back',
+              semanticLabel: AppL10n.of(context).commonBack,
               onTap: () => context.go('/signin'),
             ),
           ),
@@ -55,8 +56,8 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 12),
-              const Text(
-                'How old are you?',
+              Text(
+                AppL10n.of(context).ageGateTitle,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -64,9 +65,8 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Reachly is for people 13 and older. We ask once, '
-                'and we never show this to anyone else.',
+              Text(
+                AppL10n.of(context).ageGateBody,
                 style: TextStyle(
                   fontSize: 15,
                   height: 1.45,
@@ -76,8 +76,8 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
               const SizedBox(height: 28),
               _AgeOption(
                 icon: Icons.verified_user_rounded,
-                title: 'I am 13 or older',
-                subtitle: 'Continue setting up your account',
+                title: AppL10n.of(context).ageGateOver13,
+                subtitle: AppL10n.of(context).ageGateOver13Sub,
                 selected: _confirmed,
                 onTap: () => setState(() {
                   _confirmed = true;
@@ -87,8 +87,8 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
               const SizedBox(height: 12),
               _AgeOption(
                 icon: Icons.child_care_rounded,
-                title: 'I am under 13',
-                subtitle: 'Reachly is not available for you yet',
+                title: AppL10n.of(context).ageGateUnder13,
+                subtitle: AppL10n.of(context).ageGateUnder13Sub,
                 selected: _blocked,
                 danger: true,
                 onTap: () => setState(() {
@@ -98,12 +98,12 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
               ),
               const Spacer(),
               PrimaryButton(
-                label: 'Continue',
+                label: AppL10n.of(context).ageGateContinue,
                 onPressed: _confirmed ? _continue : null,
               ),
               const SizedBox(height: 12),
-              const Text(
-                'We store your age confirmation on this device only.',
+              Text(
+                AppL10n.of(context).ageGateStorageNote,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
@@ -118,10 +118,10 @@ class _AgeGatePageState extends ConsumerState<AgeGatePage> {
               GestureDetector(
                 onTap: () => context.push('/settings/privacy-policy'),
                 behavior: HitTestBehavior.opaque,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 4),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Text(
-                    'Read our Privacy Policy',
+                    AppL10n.of(context).ageGatePrivacyLink,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,
@@ -264,8 +264,8 @@ class _AgeBlockedView extends StatelessWidget {
                     size: 40, color: ReachlyColors.primary),
               ),
               const SizedBox(height: 24),
-              const Text(
-                "You're not eligible yet",
+              Text(
+                AppL10n.of(context).ageGateBlockedTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,
@@ -274,10 +274,8 @@ class _AgeBlockedView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text(
-                'Reachly is designed for people 13 and older, so we '
-                "can't set up an account for you right now. "
-                'Come back when you are old enough — we will be here.',
+              Text(
+                AppL10n.of(context).ageGateBlockedBody,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -287,7 +285,7 @@ class _AgeBlockedView extends StatelessWidget {
               ),
               const Spacer(),
               SecondaryButton(
-                label: 'Back to sign in',
+                label: AppL10n.of(context).ageGateBackToSignIn,
                 onPressed: () => context.go('/signin'),
               ),
               const SizedBox(height: 24),

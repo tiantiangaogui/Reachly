@@ -10,6 +10,7 @@ import 'package:reachly_app/core/providers/reachly_providers.dart';
 import 'package:reachly_app/core/repository/reachly_store.dart';
 import 'package:reachly_app/core/services/call_permissions.dart';
 import 'package:reachly_app/features/onboarding/permissions_page.dart';
+import 'package:reachly_app/l10n/app_localizations.dart';
 
 /// 权限页「真的向系统申请」的回归测试。
 ///
@@ -82,7 +83,11 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: <Override>[storeProvider.overrideWithValue(store)],
-        child: const MaterialApp(home: PermissionsPage()),
+        child: MaterialApp(
+          localizationsDelegates: AppL10n.localizationsDelegates,
+          supportedLocales: AppL10n.supportedLocales,
+          home: const PermissionsPage(),
+        ),
       ),
     );
     await tester.pumpAndSettle();

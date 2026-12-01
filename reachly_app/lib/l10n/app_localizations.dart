@@ -343,6 +343,348 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'हिन्दी'**
   String get languageHindi;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
+  /// No description provided for @ageGateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How old are you?'**
+  String get ageGateTitle;
+
+  /// No description provided for @ageGateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly is for people 13 and older. We ask once, and we never show this to anyone else.'**
+  String get ageGateBody;
+
+  /// No description provided for @ageGateOver13.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 13 or older'**
+  String get ageGateOver13;
+
+  /// No description provided for @ageGateOver13Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue setting up your account'**
+  String get ageGateOver13Sub;
+
+  /// No description provided for @ageGateUnder13.
+  ///
+  /// In en, this message translates to:
+  /// **'I am under 13'**
+  String get ageGateUnder13;
+
+  /// No description provided for @ageGateUnder13Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly is not available for you yet'**
+  String get ageGateUnder13Sub;
+
+  /// No description provided for @ageGateContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get ageGateContinue;
+
+  /// No description provided for @ageGateStorageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We store your age confirmation on this device only.'**
+  String get ageGateStorageNote;
+
+  /// No description provided for @ageGatePrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Read our Privacy Policy'**
+  String get ageGatePrivacyLink;
+
+  /// No description provided for @ageGateBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not eligible yet'**
+  String get ageGateBlockedTitle;
+
+  /// No description provided for @ageGateBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly is designed for people 13 and older, so we can\'t set up an account for you right now. Come back when you are old enough — we will be here.'**
+  String get ageGateBlockedBody;
+
+  /// No description provided for @ageGateBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get ageGateBackToSignIn;
+
+  /// No description provided for @permTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few permissions'**
+  String get permTitle;
+
+  /// No description provided for @permBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly only asks for what a call actually needs. Nothing is recorded or uploaded.'**
+  String get permBody;
+
+  /// No description provided for @permCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get permCamera;
+
+  /// No description provided for @permCameraSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for video calls'**
+  String get permCameraSub;
+
+  /// No description provided for @permMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get permMic;
+
+  /// No description provided for @permMicSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for any call'**
+  String get permMicSub;
+
+  /// No description provided for @permNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permNotifications;
+
+  /// No description provided for @permNotifSub.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 2 reminders a day'**
+  String get permNotifSub;
+
+  /// No description provided for @permNeedBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera and microphone are needed before your first call.'**
+  String get permNeedBoth;
+
+  /// No description provided for @permContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permContinue;
+
+  /// No description provided for @permNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get permNotNow;
+
+  /// No description provided for @permRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get permRequired;
+
+  /// No description provided for @permDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied — enable it in system settings'**
+  String get permDenied;
+
+  /// No description provided for @permOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get permOpenSettings;
+
+  /// No description provided for @permAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get permAllow;
+
+  /// No description provided for @signInWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get signInWelcome;
+
+  /// No description provided for @signInTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn \"we should catch up\" into\nan actual call.'**
+  String get signInTagline;
+
+  /// No description provided for @signInApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get signInApple;
+
+  /// No description provided for @signInEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get signInEmail;
+
+  /// No description provided for @signInAgeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly is intended for people 13 and older.'**
+  String get signInAgeNote;
+
+  /// No description provided for @signInAgreeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to the Terms of Service and Privacy Policy first.'**
+  String get signInAgreeError;
+
+  /// No description provided for @signInAgreeInline.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree before continuing.'**
+  String get signInAgreeInline;
+
+  /// No description provided for @signInAgreeA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to the Terms of Service and Privacy Policy'**
+  String get signInAgreeA11y;
+
+  /// No description provided for @consentAgreePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the '**
+  String get consentAgreePrefix;
+
+  /// No description provided for @consentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get consentTerms;
+
+  /// No description provided for @consentAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get consentAnd;
+
+  /// No description provided for @consentPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get consentPrivacy;
+
+  /// No description provided for @consentPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get consentPeriod;
+
+  /// No description provided for @emailEnterAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address'**
+  String get emailEnterAddress;
+
+  /// No description provided for @emailWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password needs at least 6 characters'**
+  String get emailWeakPassword;
+
+  /// No description provided for @emailCreateTestAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a test account'**
+  String get emailCreateTestAccount;
+
+  /// No description provided for @emailTwoDeviceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'For two-device testing only. Use a different email on each device.'**
+  String get emailTwoDeviceNote;
+
+  /// No description provided for @emailDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get emailDisplayName;
+
+  /// No description provided for @emailNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alex'**
+  String get emailNameHint;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @emailPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get emailPassword;
+
+  /// No description provided for @emailPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get emailPasswordHint;
+
+  /// No description provided for @emailShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get emailShowPassword;
+
+  /// No description provided for @emailHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get emailHidePassword;
+
+  /// No description provided for @emailWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait…'**
+  String get emailWaiting;
+
+  /// No description provided for @emailCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get emailCreateAccount;
+
+  /// No description provided for @emailSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get emailSignIn;
+
+  /// No description provided for @emailHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get emailHaveAccount;
+
+  /// No description provided for @emailSwitchToCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new account instead'**
+  String get emailSwitchToCreate;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
