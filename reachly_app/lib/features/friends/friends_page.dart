@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/friend.dart';
 import '../../core/providers/reachly_providers.dart';
 import 'online_people_list.dart';
@@ -55,10 +56,10 @@ class _FriendsPageState extends ConsumerState<FriendsPage> {
           loading: () => const Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: "Couldn't load friends",
-            subtitle: 'Check your connection and try again.',
+            title: AppL10n.of(context).friendsLoadError,
+            subtitle: AppL10n.of(context).friendsConnError,
           ),
           data: (data) {
             final List<Friend> list = _apply(data.friendsByBond);
@@ -71,7 +72,7 @@ class _FriendsPageState extends ConsumerState<FriendsPage> {
                   child: Column(
                     children: [
                       PageTitle(
-                        'Friends',
+                        AppL10n.of(context).friendsTitle,
                         trailing: CircleIconButton(
                           icon: Icons.person_add_alt_1_rounded,
                           iconSize: 18,
@@ -101,13 +102,13 @@ class _FriendsPageState extends ConsumerState<FriendsPage> {
                         ? EmptyState(
                             icon: Icons.people_outline_rounded,
                             title: _filter == _FriendFilter.family
-                                ? 'No family here yet'
-                                : 'No friends here yet',
-                            subtitle: 'Invite someone you miss',
+                                ? AppL10n.of(context).friendsEmptyFamily
+                                : AppL10n.of(context).friendsEmptyAll,
+                            subtitle: AppL10n.of(context).friendsEmptySub,
                             action: SizedBox(
                               width: 200,
                               child: PrimaryButton(
-                                label: 'Invite a friend',
+                                label: AppL10n.of(context).friendsInviteCta,
                                 height: 46,
                                 onPressed: () => context.push('/friends/add'),
                               ),
@@ -141,11 +142,12 @@ class _SegmentedControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const List<(_FriendFilter, String)> items = [
-      (_FriendFilter.all, 'All'),
-      (_FriendFilter.close, 'Close'),
-      (_FriendFilter.family, 'Family'),
-      (_FriendFilter.online, 'Online'),
+    final AppL10n l10n = AppL10n.of(context);
+    final List<(_FriendFilter, String)> items = [
+      (_FriendFilter.all, l10n.friendsTabAll),
+      (_FriendFilter.close, l10n.friendsTabClose),
+      (_FriendFilter.family, l10n.friendsTabFamily),
+      (_FriendFilter.online, l10n.friendsTabOnline),
     ];
 
     return Container(

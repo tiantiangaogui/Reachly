@@ -66,7 +66,10 @@ void main() {
   group('[在线列表] 入口', () {
     test('Friends 页的分段里有 Online', () {
       final String page = read('lib/features/friends/friends_page.dart');
-      expect(page.contains("(_FriendFilter.online, 'Online')"), isTrue,
+      expect(
+        page.contains('friendsTabOnline') ||
+            page.contains("(_FriendFilter.online, 'Online')"),
+        isTrue,
           reason: 'Online 必须与 All / Close / Family 同级');
       expect(page.contains('OnlinePeopleList('), isTrue,
           reason: '选中 Online 时要渲染专门的列表');

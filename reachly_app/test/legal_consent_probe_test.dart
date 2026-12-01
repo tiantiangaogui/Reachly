@@ -402,7 +402,11 @@ void main() {
     });
 
     test('设置页有独立的 Legal 分组', () {
-      expect(settings.contains("SectionLabel('Legal')"), isTrue);
+      expect(
+        settings.contains('settingsLegal') ||
+            settings.contains("SectionLabel('Legal')"),
+        isTrue,
+      );
       expect(settings.contains("context.push('/settings/terms')"), isTrue);
       expect(settings.contains("context.push('/settings/privacy-policy')"), isTrue);
     });

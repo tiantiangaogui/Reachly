@@ -157,7 +157,7 @@ GoRouter createRouter({ProviderContainer? container}) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/today',
-                builder: (context, state) => const TodayPage(),
+                builder: (context, state) => TodayPage(),
               ),
             ],
           ),

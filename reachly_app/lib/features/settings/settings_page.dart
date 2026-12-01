@@ -44,7 +44,7 @@ class SettingsPage extends ConsumerWidget {
                 children: [
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: l10n.commonBack,
                     onTap: () => context.pop(),
                   ),
                   const SizedBox(width: 12),
@@ -76,7 +76,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const SectionLabel('Preferences'),
+              SectionLabel(l10n.settingsPreferences),
               const SizedBox(height: 12),
               ReachlyCard(
                 padding: EdgeInsets.zero,
@@ -110,7 +110,7 @@ class SettingsPage extends ConsumerWidget {
                       // 显示自己的档位摘要 —— 这一行是「我声明了什么」，
                       // 好友列表里显示的是**对方的**声明。
                       hint: session.activeSlots.isEmpty
-                          ? 'Not set'
+                          ? l10n.settingsNotSet
                           : ActiveSlots.summary(session.activeSlots),
                       onTap: () => context.push('/settings/availability'),
                     ),
@@ -126,7 +126,7 @@ class SettingsPage extends ConsumerWidget {
                     _Row(
                       icon: Icons.visibility_off_rounded,
                       label: l10n.settingsPrivacy,
-                      hint: session.discoverable ? 'Visible online' : 'Hidden',
+                      hint: session.discoverable ? l10n.settingsVisibleOnline : l10n.settingsHidden,
                       onTap: () => context.push('/settings/privacy'),
                     ),
                     const Divider(height: 1, color: ReachlyColors.stroke),
@@ -140,7 +140,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const SectionLabel('Calls'),
+              SectionLabel(l10n.settingsCalls),
               const SizedBox(height: 12),
               ReachlyCard(
                 padding: EdgeInsets.zero,
@@ -149,10 +149,10 @@ class SettingsPage extends ConsumerWidget {
                   children: [
                     _SwitchRow(
                       icon: Icons.monitor_heart_outlined,
-                      label: 'Call diagnostics',
+                      label: l10n.settingsCallDiagnostics,
                       // 说明它是什么、以及默认为什么关：这一栏会盖住画面，
                       // 对普通用户是噪音 —— 只有排查通话问题时才需要。
-                      subtitle: 'Overlay on the call screen. Off by default.',
+                      subtitle: l10n.settingsDiagnosticsSub,
                       value: session.showCallDiagnostics,
                       onChanged: (v) => ref
                           .read(sessionProvider.notifier)
@@ -162,7 +162,7 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const SectionLabel('Account'),
+              SectionLabel(l10n.settingsAccount),
               const SizedBox(height: 12),
               ReachlyCard(
                 padding: EdgeInsets.zero,
@@ -171,13 +171,13 @@ class SettingsPage extends ConsumerWidget {
                   children: [
                     _Row(
                       icon: Icons.help_outline_rounded,
-                      label: 'Help & support',
+                      label: l10n.settingsHelp,
                       onTap: () => context.push('/settings/support'),
                     ),
                     const Divider(height: 1, color: ReachlyColors.stroke),
                     _Row(
                       icon: Icons.delete_outline_rounded,
-                      label: 'Delete my account',
+                      label: l10n.settingsDeleteAccount,
                       danger: true,
                       onTap: () => context.push('/settings/delete'),
                     ),
@@ -191,7 +191,7 @@ class SettingsPage extends ConsumerWidget {
               // you agree to our Terms of Service」是**纯文字、点不开** ——
               // 用户被要求同意一份自己看不到的文件。协议和隐私政策同时放进
               // 设置里，加上版本号，才能回答「我同意的是哪一版」。
-              const SectionLabel('Legal'),
+              SectionLabel(l10n.settingsLegal),
               const SizedBox(height: 12),
               ReachlyCard(
                 padding: EdgeInsets.zero,
@@ -200,14 +200,14 @@ class SettingsPage extends ConsumerWidget {
                   children: [
                     _Row(
                       icon: Icons.description_outlined,
-                      label: 'Terms of Service',
+                      label: l10n.settingsTerms,
                       hint: 'v$kLegalVersion',
                       onTap: () => context.push('/settings/terms'),
                     ),
                     const Divider(height: 1, color: ReachlyColors.stroke),
                     _Row(
                       icon: Icons.privacy_tip_outlined,
-                      label: 'Privacy Policy',
+                      label: l10n.settingsPrivacyPolicy,
                       hint: 'v$kLegalVersion',
                       onTap: () => context.push('/settings/privacy-policy'),
                     ),
@@ -239,17 +239,17 @@ class SettingsPage extends ConsumerWidget {
                                 BorderRadius.circular(ReachlyRadius.md),
                           ),
                         ),
-                        child: const Text(
-                          'Sign Out',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.settingsSignOut,
+                          style: const TextStyle(
                               fontSize: 15, fontWeight: FontWeight.w600),
                         ),
                       ),
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      'Reachly 1.0.0 (MVP)',
-                      style: TextStyle(
+                    Text(
+                      l10n.settingsVersion,
+                      style: const TextStyle(
                         fontSize: 12,
                         color: ReachlyColors.inkTertiary,
                       ),

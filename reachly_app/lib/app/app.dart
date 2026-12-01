@@ -109,6 +109,17 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
       locale: _localeOf(localeCode),
       localizationsDelegates: AppL10n.localizationsDelegates,
       supportedLocales: AppL10n.supportedLocales,
+      // 目前**只支持 en 与繁體中文**：
+      //   · 系统是中文（任何地区）→ 繁體
+      //   · 系统是其它语言（含我们还没做的 9 个语种）→ 回落英文
+      // 不用 Flutter 的默认解析（它会拿 supportedLocales 的第一项兜底，
+      // 而 `zh` 是基础语言，会把 zh-Hans 也吸过来显示成繁体）。
+      localeResolutionCallback: (Locale? system, Iterable<Locale> supported) {
+        if (system != null && system.languageCode == 'zh') {
+          return const Locale('zh', 'Hant');
+        }
+        return const Locale('en');
+      },
       routerConfig: createRouter(
         // 守卫要读会话状态；`ProviderScope.containerOf` 在这里可用
         // （ReachlyApp 挂在 ProviderScope 之下）。

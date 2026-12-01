@@ -311,4 +311,211 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get emailSwitchToCreate => 'Create a new account instead';
+
+  @override
+  String get todayLoadErrorTitle => 'Couldn\'t load your day';
+
+  @override
+  String get todayLoadErrorBody => 'Check your connection and try again.';
+
+  @override
+  String get todayGreetingMorning => 'Good morning';
+
+  @override
+  String get todayGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get todayGreetingEvening => 'Good evening';
+
+  @override
+  String get todayCallNow => 'Call now';
+
+  @override
+  String get todayTalkAboutNext => 'Talk about next';
+
+  @override
+  String get todayAdd => 'Add';
+
+  @override
+  String get todayFull => 'Full';
+
+  @override
+  String get todayJotTopic => 'Jot a topic for your next call.';
+
+  @override
+  String get todayAddSomething =>
+      'Add something you want to remember next time.';
+
+  @override
+  String get todayAFriend => 'A friend';
+
+  @override
+  String get todayRemove => 'Remove';
+
+  @override
+  String get todayLimitReached => 'You can keep up to 8 topics on Today.';
+
+  @override
+  String get todayAddTopic => 'Add a topic';
+
+  @override
+  String get todayEditTopic => 'Edit topic';
+
+  @override
+  String get todayTopicPrompt => 'What do you want to talk about next time?';
+
+  @override
+  String get todayForOptional => 'For (optional)';
+
+  @override
+  String get todayAnyone => 'Anyone';
+
+  @override
+  String get todaySave => 'Save';
+
+  @override
+  String get todayUpdate => 'Update';
+
+  @override
+  String get todayFriendsToCall => 'Friends to call';
+
+  @override
+  String get todaySeeAll => 'See all';
+
+  @override
+  String get todayAddFriendEmpty => 'Add a friend to start your first call.';
+
+  @override
+  String get todayAllClear => 'All clear for today';
+
+  @override
+  String get todayQuestsRefresh => 'Quests refresh at midnight';
+
+  @override
+  String get todayWeeklyProgress => 'Weekly Progress';
+
+  @override
+  String get todayMonthlyChallenge => 'Monthly challenge';
+
+  @override
+  String get todayMonthlyPrefix => 'Monthly';
+
+  @override
+  String get friendsTitle => 'Friends';
+
+  @override
+  String get friendsEmptyAll => 'No friends here yet';
+
+  @override
+  String get friendsEmptyFamily => 'No family here yet';
+
+  @override
+  String get friendsEmptySub => 'Invite someone you miss';
+
+  @override
+  String get friendsInviteCta => 'Invite a friend';
+
+  @override
+  String get friendsTabAll => 'All';
+
+  @override
+  String get friendsTabClose => 'Close';
+
+  @override
+  String get friendsTabFamily => 'Family';
+
+  @override
+  String get friendsTabOnline => 'Online';
+
+  @override
+  String get friendsConnError => 'Check your connection and try again.';
+
+  @override
+  String get friendsLoadError => 'Couldn\'t load friends';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsLegal => 'Legal';
+
+  @override
+  String get settingsNotSet => 'Not set';
+
+  @override
+  String get settingsVisibleOnline => 'Visible online';
+
+  @override
+  String get settingsHidden => 'Hidden';
+
+  @override
+  String get settingsDiagnosticsSub =>
+      'Overlay on the call screen. Off by default.';
+
+  @override
+  String get settingsHelp => 'Help & support';
+
+  @override
+  String get settingsDeleteAccount => 'Delete my account';
+
+  @override
+  String get settingsTerms => 'Terms of Service';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get settingsSignOut => 'Sign Out';
+
+  @override
+  String get settingsVersion => 'Reachly 1.0.0 (MVP)';
+
+  @override
+  String get callNow => 'Call now';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileLevel => 'Level';
+
+  @override
+  String get profileBronze => 'Bronze';
+
+  @override
+  String get profileEmberBalance => 'Ember Balance';
+
+  @override
+  String get profileRecentBadges => 'Recent Badges';
+
+  @override
+  String get profileBadgesEmpty =>
+      'Complete a quest to unlock your first badge.';
+
+  @override
+  String get profileTotalCalls => 'Total calls';
+
+  @override
+  String get profileStreak => 'Streak';
+
+  @override
+  String get profileFriends => 'Friends';
+
+  @override
+  String get profileEditProfile => 'Edit profile';
+
+  @override
+  String get profilePhotoName => 'Photo & name';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profileSignOut => 'Sign Out';
+
+  @override
+  String get profileConnError => 'Check your connection and try again.';
+
+  @override
+  String get profileFriend => 'Friend';
 }

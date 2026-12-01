@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/achievement.dart';
 import '../../core/providers/reachly_providers.dart';
 
@@ -25,18 +26,18 @@ class ProfilePage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
             title: "Couldn't load your profile",
-            subtitle: 'Check your connection and try again.',
+            subtitle: AppL10n.of(context).profileConnError,
           ),
           data: (data) => _Body(
             data: data,
             displayName:
-                session.displayName.isEmpty ? 'Friend' : session.displayName,
+                session.displayName.isEmpty ? AppL10n.of(context).profileFriend : session.displayName,
             avatarUrl: session.avatarUrl,
           ),
         ),
@@ -71,8 +72,8 @@ class _Body extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const PageTitle('Profile'),
-          const SizedBox(height: 18),
+          PageTitle(AppL10n.of(context).profileTitle),
+          SizedBox(height: 18),
           // 档案卡
           ReachlyCard(
             radius: ReachlyRadius.lg,
@@ -94,7 +95,7 @@ class _Body extends ConsumerWidget {
                         Container(
                           width: 88,
                           height: 88,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: ReachlyColors.background,
                           ),
@@ -119,7 +120,7 @@ class _Body extends ConsumerWidget {
                               border: Border.all(
                                   color: ReachlyColors.surface, width: 2.5),
                             ),
-                            child: const Icon(Icons.camera_alt_rounded,
+                            child: Icon(Icons.camera_alt_rounded,
                                 size: 13, color: Colors.white),
                           ),
                         ),
@@ -127,47 +128,47 @@ class _Body extends ConsumerWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 18),
+                SizedBox(width: 18),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         displayName,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: ReachlyColors.ink,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       Row(
                         children: [
                           Text(
-                            'Level $level',
-                            style: const TextStyle(
+                            '${AppL10n.of(context).profileLevel} $level',
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: ReachlyColors.inkSecondary,
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          SizedBox(width: 8),
                           BondBadge(
-                            label: LevelSystem.tierLabels[tierKey] ?? 'Bronze',
+                            label: LevelSystem.tierLabels[tierKey] ?? AppL10n.of(context).profileBronze,
                             color: tierColor,
                           ),
                         ],
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
                       GradientBar(
                         progress: data.levelProgress,
                         color: tierColor,
                         height: 6,
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       Text(
                         '${data.xpWithinLevel} / ${data.xpForNextLevel} XP to Level ${level + 1}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           color: ReachlyColors.inkTertiary,
                         ),
@@ -178,7 +179,7 @@ class _Body extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           // Ember 余额
           ReachlyCard(
             radius: ReachlyRadius.lg,
@@ -188,22 +189,22 @@ class _Body extends ConsumerWidget {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
                       colors: [ReachlyColors.flameStart, ReachlyColors.primary],
                     ),
                   ),
-                  child: const Icon(Icons.local_fire_department_rounded,
+                  child: Icon(Icons.local_fire_department_rounded,
                       size: 20, color: Colors.white),
                 ),
-                const SizedBox(width: 14),
+                SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Ember Balance',
+                      Text(
+                        AppL10n.of(context).profileEmberBalance,
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -212,7 +213,7 @@ class _Body extends ConsumerWidget {
                       ),
                       Text(
                         '${data.stats.emberBalance}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: ReachlyColors.ink,
@@ -222,7 +223,7 @@ class _Body extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const Text(
+                Text(
                   'Ember',
                   style: TextStyle(
                     fontSize: 13,
@@ -233,7 +234,7 @@ class _Body extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           // 最近徽章
           ReachlyCard(
             radius: ReachlyRadius.lg,
@@ -244,8 +245,8 @@ class _Body extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Recent Badges',
+                    Text(
+                      AppL10n.of(context).profileRecentBadges,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -256,7 +257,7 @@ class _Body extends ConsumerWidget {
                       onTap: () => context.go('/achievements'),
                       child: Text(
                         '$unlocked/$total',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.primary,
@@ -265,10 +266,10 @@ class _Body extends ConsumerWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 if (data.recentBadges.isEmpty)
-                  const Text(
-                    'Complete a quest to unlock your first badge.',
+                  Text(
+                    AppL10n.of(context).profileBadgesEmpty,
                     style: TextStyle(
                       fontSize: 13,
                       color: ReachlyColors.inkSecondary,
@@ -280,7 +281,7 @@ class _Body extends ConsumerWidget {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: data.recentBadges.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 12),
+                      separatorBuilder: (_, _) => SizedBox(width: 12),
                       itemBuilder: (context, i) {
                         final Achievement a = data.recentBadges[i];
                         final Color c = Color(
@@ -307,33 +308,33 @@ class _Body extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           // 统计三格
           Row(
             children: [
               Expanded(
                 child: _StatCell(
                   value: '${data.stats.totalCalls}',
-                  label: 'Total calls',
+                  label: AppL10n.of(context).profileTotalCalls,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: _StatCell(
                   value: '${data.stats.streakDays} days',
-                  label: 'Streak',
+                  label: AppL10n.of(context).profileStreak,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: _StatCell(
                   value: '${data.friends.length}',
-                  label: 'Friends',
+                  label: AppL10n.of(context).profileFriends,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
           // 设置入口。
           //
           // 这里曾经有 4 行（Notifications / Do Not Disturb / Privacy & Data /
@@ -347,20 +348,20 @@ class _Body extends ConsumerWidget {
               children: [
                 _SettingRow(
                   icon: Icons.person_outline_rounded,
-                  label: 'Edit profile',
-                  hint: 'Photo & name',
+                  label: AppL10n.of(context).profileEditProfile,
+                  hint: AppL10n.of(context).profilePhotoName,
                   onTap: () => context.push('/profile/edit'),
                 ),
-                const Divider(height: 1, color: ReachlyColors.stroke),
+                Divider(height: 1, color: ReachlyColors.stroke),
                 _SettingRow(
                   icon: Icons.settings_rounded,
-                  label: 'Settings',
+                  label: AppL10n.of(context).profileSettings,
                   onTap: () => context.push('/settings'),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             height: 48,
@@ -378,8 +379,8 @@ class _Body extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(ReachlyRadius.md),
                 ),
               ),
-              child: const Text(
-                'Sign Out',
+              child: Text(
+                AppL10n.of(context).profileSignOut,
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
             ),
@@ -404,17 +405,17 @@ class _StatCell extends StatelessWidget {
         children: [
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: ReachlyColors.ink,
               fontFeatures: [FontFeature.tabularFigures()],
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               color: ReachlyColors.inkTertiary,
             ),
@@ -447,11 +448,11 @@ class _SettingRow extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, size: 18, color: ReachlyColors.inkSecondary),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
                   color: ReachlyColors.ink,
@@ -463,13 +464,13 @@ class _SettingRow extends StatelessWidget {
                 padding: const EdgeInsets.only(right: 6),
                 child: Text(
                   hint,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkTertiary,
                   ),
                 ),
               ),
-            const Icon(Icons.chevron_right_rounded,
+            Icon(Icons.chevron_right_rounded,
                 size: 18, color: ReachlyColors.inkTertiary),
           ],
         ),

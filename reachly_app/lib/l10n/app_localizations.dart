@@ -685,6 +685,414 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Create a new account instead'**
   String get emailSwitchToCreate;
+
+  /// No description provided for @todayLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your day'**
+  String get todayLoadErrorTitle;
+
+  /// No description provided for @todayLoadErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get todayLoadErrorBody;
+
+  /// No description provided for @todayGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get todayGreetingMorning;
+
+  /// No description provided for @todayGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get todayGreetingAfternoon;
+
+  /// No description provided for @todayGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get todayGreetingEvening;
+
+  /// No description provided for @todayCallNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get todayCallNow;
+
+  /// No description provided for @todayTalkAboutNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about next'**
+  String get todayTalkAboutNext;
+
+  /// No description provided for @todayAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get todayAdd;
+
+  /// No description provided for @todayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get todayFull;
+
+  /// No description provided for @todayJotTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Jot a topic for your next call.'**
+  String get todayJotTopic;
+
+  /// No description provided for @todayAddSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something you want to remember next time.'**
+  String get todayAddSomething;
+
+  /// No description provided for @todayAFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend'**
+  String get todayAFriend;
+
+  /// No description provided for @todayRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get todayRemove;
+
+  /// No description provided for @todayLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to 8 topics on Today.'**
+  String get todayLimitReached;
+
+  /// No description provided for @todayAddTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a topic'**
+  String get todayAddTopic;
+
+  /// No description provided for @todayEditTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit topic'**
+  String get todayEditTopic;
+
+  /// No description provided for @todayTopicPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to talk about next time?'**
+  String get todayTopicPrompt;
+
+  /// No description provided for @todayForOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'For (optional)'**
+  String get todayForOptional;
+
+  /// No description provided for @todayAnyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get todayAnyone;
+
+  /// No description provided for @todaySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get todaySave;
+
+  /// No description provided for @todayUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get todayUpdate;
+
+  /// No description provided for @todayFriendsToCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends to call'**
+  String get todayFriendsToCall;
+
+  /// No description provided for @todaySeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get todaySeeAll;
+
+  /// No description provided for @todayAddFriendEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend to start your first call.'**
+  String get todayAddFriendEmpty;
+
+  /// No description provided for @todayAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'All clear for today'**
+  String get todayAllClear;
+
+  /// No description provided for @todayQuestsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests refresh at midnight'**
+  String get todayQuestsRefresh;
+
+  /// No description provided for @todayWeeklyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Progress'**
+  String get todayWeeklyProgress;
+
+  /// No description provided for @todayMonthlyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly challenge'**
+  String get todayMonthlyChallenge;
+
+  /// No description provided for @todayMonthlyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get todayMonthlyPrefix;
+
+  /// No description provided for @friendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendsTitle;
+
+  /// No description provided for @friendsEmptyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends here yet'**
+  String get friendsEmptyAll;
+
+  /// No description provided for @friendsEmptyFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'No family here yet'**
+  String get friendsEmptyFamily;
+
+  /// No description provided for @friendsEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone you miss'**
+  String get friendsEmptySub;
+
+  /// No description provided for @friendsInviteCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get friendsInviteCta;
+
+  /// No description provided for @friendsTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get friendsTabAll;
+
+  /// No description provided for @friendsTabClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get friendsTabClose;
+
+  /// No description provided for @friendsTabFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get friendsTabFamily;
+
+  /// No description provided for @friendsTabOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get friendsTabOnline;
+
+  /// No description provided for @friendsConnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get friendsConnError;
+
+  /// No description provided for @friendsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load friends'**
+  String get friendsLoadError;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get settingsLegal;
+
+  /// No description provided for @settingsNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsNotSet;
+
+  /// No description provided for @settingsVisibleOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible online'**
+  String get settingsVisibleOnline;
+
+  /// No description provided for @settingsHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get settingsHidden;
+
+  /// No description provided for @settingsDiagnosticsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay on the call screen. Off by default.'**
+  String get settingsDiagnosticsSub;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly 1.0.0 (MVP)'**
+  String get settingsVersion;
+
+  /// No description provided for @callNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get callNow;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get profileLevel;
+
+  /// No description provided for @profileBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get profileBronze;
+
+  /// No description provided for @profileEmberBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember Balance'**
+  String get profileEmberBalance;
+
+  /// No description provided for @profileRecentBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Badges'**
+  String get profileRecentBadges;
+
+  /// No description provided for @profileBadgesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a quest to unlock your first badge.'**
+  String get profileBadgesEmpty;
+
+  /// No description provided for @profileTotalCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Total calls'**
+  String get profileTotalCalls;
+
+  /// No description provided for @profileStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get profileStreak;
+
+  /// No description provided for @profileFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get profileFriends;
+
+  /// No description provided for @profileEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEditProfile;
+
+  /// No description provided for @profilePhotoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo & name'**
+  String get profilePhotoName;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get profileSignOut;
+
+  /// No description provided for @profileConnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get profileConnError;
+
+  /// No description provided for @profileFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get profileFriend;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

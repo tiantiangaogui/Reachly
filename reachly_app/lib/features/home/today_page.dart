@@ -6,6 +6,7 @@ import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/friend.dart';
 import '../../core/models/quest.dart';
 import '../../core/models/talk_next_note.dart';
@@ -28,13 +29,13 @@ class TodayPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: "Couldn't load your day",
-            subtitle: 'Check your connection and try again.',
+            title: AppL10n.of(context).todayLoadErrorTitle,
+            subtitle: AppL10n.of(context).todayLoadErrorBody,
           ),
           data: (data) => _TodayBody(data: data),
         ),
@@ -69,25 +70,25 @@ class _TodayBody extends ConsumerWidget {
               streak: data.stats.streakDays,
               level: data.level,
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             if (main != null)
               FloatUp(child: _MainQuestCard(quest: main, data: data))
             else
-              const _AllClearCard(),
-            const SizedBox(height: 12),
+              _AllClearCard(),
+            SizedBox(height: 12),
             for (final Quest q in sides)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: FloatUp(
-                  delay: const Duration(milliseconds: 80),
+                  delay: Duration(milliseconds: 80),
                   child: _SideQuestRow(quest: q, data: data),
                 ),
               ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             _FriendsToCall(friends: friends),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
             _TalkAboutNext(friends: data.friends),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
             _ProgressCard(data: data),
           ],
         ),
@@ -112,9 +113,9 @@ class _TalkAboutNext extends ConsumerWidget {
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                'Talk about next',
+                AppL10n.of(context).todayTalkAboutNext,
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
@@ -127,7 +128,7 @@ class _TalkAboutNext extends ConsumerWidget {
                   ? null
                   : () => _openEditor(context, ref, friends: friends),
               child: Text(
-                atLimit ? 'Full' : 'Add',
+                atLimit ? AppL10n.of(context).todayFull : AppL10n.of(context).todayAdd,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -139,27 +140,27 @@ class _TalkAboutNext extends ConsumerWidget {
             ),
           ],
         ),
-        const SizedBox(height: 4),
-        const Text(
-          'Jot a topic for your next call.',
+        SizedBox(height: 4),
+        Text(
+          AppL10n.of(context).todayJotTopic,
           style: TextStyle(
             fontSize: 13,
             color: ReachlyColors.inkSecondary,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         if (notes.isEmpty)
           ReachlyCard(
             padding: const EdgeInsets.all(20),
             onTap: () => _openEditor(context, ref, friends: friends),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.chat_bubble_outline_rounded,
                     size: 20, color: ReachlyColors.primary),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Add something you want to remember next time.',
+                    AppL10n.of(context).todayAddSomething,
                     style: TextStyle(
                       fontSize: 14,
                       color: ReachlyColors.inkSecondary,
@@ -209,30 +210,30 @@ class _TalkNextRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 2),
             child: Icon(Icons.bookmark_border_rounded,
                 size: 18, color: ReachlyColors.primary),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (note.hasFriend) ...[
                   Text(
-                    note.friendName.isEmpty ? 'A friend' : note.friendName,
-                    style: const TextStyle(
+                    note.friendName.isEmpty ? AppL10n.of(context).todayAFriend : note.friendName,
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: ReachlyColors.primary,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                 ],
                 Text(
                   note.text,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     height: 1.35,
                     color: ReachlyColors.ink,
@@ -242,10 +243,10 @@ class _TalkNextRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Remove',
+            tooltip: AppL10n.of(context).todayRemove,
             onPressed: onDelete,
             visualDensity: VisualDensity.compact,
-            icon: const Icon(Icons.close_rounded,
+            icon: Icon(Icons.close_rounded,
                 size: 18, color: ReachlyColors.inkTertiary),
           ),
         ],
@@ -265,7 +266,7 @@ Future<void> _openEditor(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: ReachlyColors.surface,
-    shape: const RoundedRectangleBorder(
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (BuildContext ctx) {
@@ -287,8 +288,8 @@ Future<void> _openEditor(
     );
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('You can keep up to 8 topics on Today.'),
+        SnackBar(
+          content: Text(AppL10n.of(context).todayLimitReached),
         ),
       );
     }
@@ -303,7 +304,7 @@ Future<void> _openEditor(
 }
 
 class _TalkNextDraft {
-  const _TalkNextDraft({
+  _TalkNextDraft({
     required this.text,
     required this.friendId,
     required this.friendName,
@@ -378,7 +379,7 @@ class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
     final double maxHeight = MediaQuery.sizeOf(context).height * 0.85;
 
     return AnimatedPadding(
-      duration: const Duration(milliseconds: 180),
+      duration: Duration(milliseconds: 180),
       curve: Curves.easeOut,
       padding: EdgeInsets.only(bottom: keyboard),
       child: ConstrainedBox(
@@ -404,24 +405,24 @@ class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               Text(
-                widget.existing == null ? 'Add a topic' : 'Edit topic',
-                style: const TextStyle(
+                widget.existing == null ? AppL10n.of(context).todayAddTopic : AppL10n.of(context).todayEditTopic,
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.ink,
                 ),
               ),
-              const SizedBox(height: 4),
-              const Text(
-                'What do you want to talk about next time?',
+              SizedBox(height: 4),
+              Text(
+                AppL10n.of(context).todayTopicPrompt,
                 style: TextStyle(
                   fontSize: 13,
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               TextField(
                 controller: _controller,
                 autofocus: true,
@@ -436,35 +437,35 @@ class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
                   fillColor: ReachlyColors.background,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(ReachlyRadius.md),
-                    borderSide: const BorderSide(color: ReachlyColors.stroke),
+                    borderSide: BorderSide(color: ReachlyColors.stroke),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(ReachlyRadius.md),
-                    borderSide: const BorderSide(color: ReachlyColors.stroke),
+                    borderSide: BorderSide(color: ReachlyColors.stroke),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(ReachlyRadius.md),
-                    borderSide: const BorderSide(color: ReachlyColors.primary),
+                    borderSide: BorderSide(color: ReachlyColors.primary),
                   ),
                 ),
               ),
               if (widget.friends.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                const Text(
-                  'For (optional)',
+                SizedBox(height: 4),
+                Text(
+                  AppL10n.of(context).todayForOptional,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: ReachlyColors.inkSecondary,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
                     ChoiceChip(
-                      label: const Text('Anyone'),
+                      label: Text(AppL10n.of(context).todayAnyone),
                       selected: _friendId.isEmpty,
                       onSelected: (_) => _selectFriend('', ''),
                     ),
@@ -477,7 +478,7 @@ class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
                   ],
                 ),
               ],
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               SizedBox(
                 height: 48,
                 child: FilledButton(
@@ -490,7 +491,7 @@ class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
                     ),
                   ),
                   child: Text(
-                    widget.existing == null ? 'Save' : 'Update',
+                    widget.existing == null ? AppL10n.of(context).todaySave : AppL10n.of(context).todayUpdate,
                   ),
                 ),
               ),
@@ -513,11 +514,11 @@ class _GreetingRow extends StatelessWidget {
   final int streak;
   final int level;
 
-  String get _greeting {
+  String _greetingOf(BuildContext context) {
     final int h = DateTime.now().hour;
-    if (h < 12) return 'Good morning';
-    if (h < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (h < 12) return AppL10n.of(context).todayGreetingMorning;
+    if (h < 18) return AppL10n.of(context).todayGreetingAfternoon;
+    return AppL10n.of(context).todayGreetingEvening;
   }
 
   @override
@@ -529,8 +530,8 @@ class _GreetingRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _greeting,
-              style: const TextStyle(
+              _greetingOf(context),
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: ReachlyColors.inkSecondary,
@@ -538,7 +539,7 @@ class _GreetingRow extends StatelessWidget {
             ),
             Text(
               '$name 👋',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: ReachlyColors.ink,
@@ -553,19 +554,19 @@ class _GreetingRow extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [ReachlyColors.flameStart, ReachlyColors.primary],
                   ),
                   borderRadius: BorderRadius.circular(ReachlyRadius.full),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.local_fire_department,
+                    Icon(Icons.local_fire_department,
                         color: Colors.white, size: 14),
-                    const SizedBox(width: 2),
+                    SizedBox(width: 2),
                     Text(
                       '$streak',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -575,7 +576,7 @@ class _GreetingRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
             ],
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -586,7 +587,7 @@ class _GreetingRow extends StatelessWidget {
               ),
               child: Text(
                 'Lv $level',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: ReachlyColors.inkSecondary,
@@ -631,7 +632,7 @@ class _MainQuestCard extends StatelessWidget {
               size: 24,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -645,31 +646,31 @@ class _MainQuestCard extends StatelessWidget {
                     decoration: done ? TextDecoration.lineThrough : null,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   quest.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkSecondary,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Row(
                   children: [
                     Text(
                       '+${quest.rewardEmber} Ember',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: ReachlyColors.amber,
                       ),
                     ),
-                    const Text('  ·  ',
+                    Text('  ·  ',
                         style: TextStyle(
                             fontSize: 12, color: ReachlyColors.inkTertiary)),
                     Text(
                       '+${quest.rewardXp} XP',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: ReachlyColors.inkSecondary,
@@ -680,7 +681,7 @@ class _MainQuestCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           if (!done)
             _CallNowButton(
               onPressed: () =>
@@ -705,10 +706,10 @@ class _CallNowButton extends StatelessWidget {
       child: InkWell(
         onTap: onPressed,
         borderRadius: BorderRadius.circular(ReachlyRadius.full),
-        child: const Padding(
+        child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Text(
-            'Call now',
+            AppL10n.of(context).callNow,
             style: TextStyle(
               color: Colors.white,
               fontSize: 13,
@@ -754,14 +755,14 @@ class _SideQuestRow extends StatelessWidget {
               size: 20,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   quest.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: ReachlyColors.ink,
@@ -769,7 +770,7 @@ class _SideQuestRow extends StatelessWidget {
                 ),
                 Text(
                   quest.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkSecondary,
                   ),
@@ -781,7 +782,7 @@ class _SideQuestRow extends StatelessWidget {
             progress: done ? 1 : 0,
             color: done ? ReachlyColors.secondary : ReachlyColors.primary,
             label: done ? '1/1' : '0/1',
-            labelStyle: const TextStyle(
+            labelStyle: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w700,
               color: ReachlyColors.ink,
@@ -812,7 +813,7 @@ class _AllClearCard extends StatelessWidget {
       radius: ReachlyRadius.lg,
       padding: const EdgeInsets.all(20),
       onTap: () => context.push('/quests'),
-      child: const Row(
+      child: Row(
         children: [
           SizedBox(
             width: 48,
@@ -832,7 +833,7 @@ class _AllClearCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'All clear for today',
+                  AppL10n.of(context).todayAllClear,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -841,7 +842,7 @@ class _AllClearCard extends StatelessWidget {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  'Quests refresh at midnight',
+                  AppL10n.of(context).todayQuestsRefresh,
                   style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkSecondary,
@@ -871,8 +872,8 @@ class _FriendsToCall extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Friends to call',
+            Text(
+              AppL10n.of(context).todayFriendsToCall,
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -881,8 +882,8 @@ class _FriendsToCall extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () => context.go('/friends'),
-              child: const Text(
-                'See all',
+              child: Text(
+                AppL10n.of(context).todaySeeAll,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -892,12 +893,12 @@ class _FriendsToCall extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         if (friends.isEmpty)
-          const ReachlyCard(
-            padding: EdgeInsets.all(20),
+          ReachlyCard(
+            padding: const EdgeInsets.all(20),
             child: Text(
-              'Add a friend to start your first call.',
+              AppL10n.of(context).todayAddFriendEmpty,
               style: TextStyle(
                 fontSize: 14,
                 color: ReachlyColors.inkSecondary,
@@ -934,7 +935,7 @@ class _FriendCard extends StatelessWidget {
       child: Row(
         children: [
           ReachlyAvatar(url: friend.avatarUrl, size: 48, statusColor: dot),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -943,20 +944,20 @@ class _FriendCard extends StatelessWidget {
                   children: [
                     Text(
                       friend.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: ReachlyColors.ink,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     BondBadge(label: friend.bondLabel, color: bondColor),
                   ],
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   friend.statusLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,
                   ),
@@ -1012,8 +1013,8 @@ class _ProgressCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Weekly Progress',
+              Text(
+                AppL10n.of(context).todayWeeklyProgress,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -1022,7 +1023,7 @@ class _ProgressCard extends StatelessWidget {
               ),
               Text(
                 '$weeklyDone / $weeklyTotal',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: ReachlyColors.inkSecondary,
@@ -1030,26 +1031,28 @@ class _ProgressCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           GradientBar(
             progress: weeklyTotal == 0 ? 0 : weeklyDone / weeklyTotal,
             color: ReachlyColors.primary,
             height: 6,
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                monthly == null ? 'Monthly challenge' : 'Monthly: ${monthly.title}',
-                style: const TextStyle(
+                monthly == null
+                    ? AppL10n.of(context).todayMonthlyChallenge
+                    : '${AppL10n.of(context).todayMonthlyPrefix}: ${monthly.title}',
+                style: TextStyle(
                   fontSize: 12,
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
               Text(
                 monthly == null ? '—' : '${accumulated ~/ 60}/$monthlyTarget min',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: ReachlyColors.inkSecondary,
@@ -1057,7 +1060,7 @@ class _ProgressCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           GradientBar(
             progress: monthlyProgress,
             color: ReachlyColors.amber,

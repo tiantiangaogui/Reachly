@@ -302,6 +302,210 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get emailSwitchToCreate => '改為建立新帳號';
+
+  @override
+  String get todayLoadErrorTitle => '無法載入今天的內容';
+
+  @override
+  String get todayLoadErrorBody => '請檢查網路連線後再試一次。';
+
+  @override
+  String get todayGreetingMorning => '早安';
+
+  @override
+  String get todayGreetingAfternoon => '午安';
+
+  @override
+  String get todayGreetingEvening => '晚安';
+
+  @override
+  String get todayCallNow => '立即通話';
+
+  @override
+  String get todayTalkAboutNext => '下次聊聊';
+
+  @override
+  String get todayAdd => '新增';
+
+  @override
+  String get todayFull => '已滿';
+
+  @override
+  String get todayJotTopic => '記下一個下次通話想聊的主題。';
+
+  @override
+  String get todayAddSomething => '寫下下次想記住的事。';
+
+  @override
+  String get todayAFriend => '一位朋友';
+
+  @override
+  String get todayRemove => '移除';
+
+  @override
+  String get todayLimitReached => '最多只能在「今天」保留 8 個主題。';
+
+  @override
+  String get todayAddTopic => '新增主題';
+
+  @override
+  String get todayEditTopic => '編輯主題';
+
+  @override
+  String get todayTopicPrompt => '下次想聊什麼？';
+
+  @override
+  String get todayForOptional => '對象（選填）';
+
+  @override
+  String get todayAnyone => '任何人';
+
+  @override
+  String get todaySave => '儲存';
+
+  @override
+  String get todayUpdate => '更新';
+
+  @override
+  String get todayFriendsToCall => '可通話的朋友';
+
+  @override
+  String get todaySeeAll => '查看全部';
+
+  @override
+  String get todayAddFriendEmpty => '新增一位朋友，開始你的第一通電話。';
+
+  @override
+  String get todayAllClear => '今天都完成了';
+
+  @override
+  String get todayQuestsRefresh => '任務於午夜更新';
+
+  @override
+  String get todayWeeklyProgress => '本週進度';
+
+  @override
+  String get todayMonthlyChallenge => '每月挑戰';
+
+  @override
+  String get todayMonthlyPrefix => '本月';
+
+  @override
+  String get friendsTitle => '好友';
+
+  @override
+  String get friendsEmptyAll => '這裡還沒有好友';
+
+  @override
+  String get friendsEmptyFamily => '這裡還沒有家人';
+
+  @override
+  String get friendsEmptySub => '邀請一位你想念的人';
+
+  @override
+  String get friendsInviteCta => '邀請朋友';
+
+  @override
+  String get friendsTabAll => '全部';
+
+  @override
+  String get friendsTabClose => '親近';
+
+  @override
+  String get friendsTabFamily => '家人';
+
+  @override
+  String get friendsTabOnline => '線上';
+
+  @override
+  String get friendsConnError => '請檢查網路連線後再試一次。';
+
+  @override
+  String get friendsLoadError => '無法載入好友';
+
+  @override
+  String get settingsAccount => '帳號';
+
+  @override
+  String get settingsLegal => '法律條款';
+
+  @override
+  String get settingsNotSet => '未設定';
+
+  @override
+  String get settingsVisibleOnline => '顯示於線上';
+
+  @override
+  String get settingsHidden => '已隱藏';
+
+  @override
+  String get settingsDiagnosticsSub => '通話畫面上顯示診斷資訊。預設關閉。';
+
+  @override
+  String get settingsHelp => '說明與支援';
+
+  @override
+  String get settingsDeleteAccount => '刪除我的帳號';
+
+  @override
+  String get settingsTerms => '服務條款';
+
+  @override
+  String get settingsPrivacyPolicy => '隱私權政策';
+
+  @override
+  String get settingsSignOut => '登出';
+
+  @override
+  String get settingsVersion => 'Reachly 1.0.0（MVP）';
+
+  @override
+  String get callNow => '立即通話';
+
+  @override
+  String get profileTitle => '個人';
+
+  @override
+  String get profileLevel => '等級';
+
+  @override
+  String get profileBronze => '銅牌';
+
+  @override
+  String get profileEmberBalance => 'Ember 餘額';
+
+  @override
+  String get profileRecentBadges => '近期徽章';
+
+  @override
+  String get profileBadgesEmpty => '完成一個任務，即可解鎖第一枚徽章。';
+
+  @override
+  String get profileTotalCalls => '通話總數';
+
+  @override
+  String get profileStreak => '連續天數';
+
+  @override
+  String get profileFriends => '好友';
+
+  @override
+  String get profileEditProfile => '編輯資料';
+
+  @override
+  String get profilePhotoName => '照片與名稱';
+
+  @override
+  String get profileSettings => '設定';
+
+  @override
+  String get profileSignOut => '登出';
+
+  @override
+  String get profileConnError => '請檢查網路連線後再試一次。';
+
+  @override
+  String get profileFriend => '朋友';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -602,4 +806,208 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get emailSwitchToCreate => '改為建立新帳號';
+
+  @override
+  String get todayLoadErrorTitle => '無法載入今天的內容';
+
+  @override
+  String get todayLoadErrorBody => '請檢查網路連線後再試一次。';
+
+  @override
+  String get todayGreetingMorning => '早安';
+
+  @override
+  String get todayGreetingAfternoon => '午安';
+
+  @override
+  String get todayGreetingEvening => '晚安';
+
+  @override
+  String get todayCallNow => '立即通話';
+
+  @override
+  String get todayTalkAboutNext => '下次聊聊';
+
+  @override
+  String get todayAdd => '新增';
+
+  @override
+  String get todayFull => '已滿';
+
+  @override
+  String get todayJotTopic => '記下一個下次通話想聊的主題。';
+
+  @override
+  String get todayAddSomething => '寫下下次想記住的事。';
+
+  @override
+  String get todayAFriend => '一位朋友';
+
+  @override
+  String get todayRemove => '移除';
+
+  @override
+  String get todayLimitReached => '最多只能在「今天」保留 8 個主題。';
+
+  @override
+  String get todayAddTopic => '新增主題';
+
+  @override
+  String get todayEditTopic => '編輯主題';
+
+  @override
+  String get todayTopicPrompt => '下次想聊什麼？';
+
+  @override
+  String get todayForOptional => '對象（選填）';
+
+  @override
+  String get todayAnyone => '任何人';
+
+  @override
+  String get todaySave => '儲存';
+
+  @override
+  String get todayUpdate => '更新';
+
+  @override
+  String get todayFriendsToCall => '可通話的朋友';
+
+  @override
+  String get todaySeeAll => '查看全部';
+
+  @override
+  String get todayAddFriendEmpty => '新增一位朋友，開始你的第一通電話。';
+
+  @override
+  String get todayAllClear => '今天都完成了';
+
+  @override
+  String get todayQuestsRefresh => '任務於午夜更新';
+
+  @override
+  String get todayWeeklyProgress => '本週進度';
+
+  @override
+  String get todayMonthlyChallenge => '每月挑戰';
+
+  @override
+  String get todayMonthlyPrefix => '本月';
+
+  @override
+  String get friendsTitle => '好友';
+
+  @override
+  String get friendsEmptyAll => '這裡還沒有好友';
+
+  @override
+  String get friendsEmptyFamily => '這裡還沒有家人';
+
+  @override
+  String get friendsEmptySub => '邀請一位你想念的人';
+
+  @override
+  String get friendsInviteCta => '邀請朋友';
+
+  @override
+  String get friendsTabAll => '全部';
+
+  @override
+  String get friendsTabClose => '親近';
+
+  @override
+  String get friendsTabFamily => '家人';
+
+  @override
+  String get friendsTabOnline => '線上';
+
+  @override
+  String get friendsConnError => '請檢查網路連線後再試一次。';
+
+  @override
+  String get friendsLoadError => '無法載入好友';
+
+  @override
+  String get settingsAccount => '帳號';
+
+  @override
+  String get settingsLegal => '法律條款';
+
+  @override
+  String get settingsNotSet => '未設定';
+
+  @override
+  String get settingsVisibleOnline => '顯示於線上';
+
+  @override
+  String get settingsHidden => '已隱藏';
+
+  @override
+  String get settingsDiagnosticsSub => '通話畫面上顯示診斷資訊。預設關閉。';
+
+  @override
+  String get settingsHelp => '說明與支援';
+
+  @override
+  String get settingsDeleteAccount => '刪除我的帳號';
+
+  @override
+  String get settingsTerms => '服務條款';
+
+  @override
+  String get settingsPrivacyPolicy => '隱私權政策';
+
+  @override
+  String get settingsSignOut => '登出';
+
+  @override
+  String get settingsVersion => 'Reachly 1.0.0（MVP）';
+
+  @override
+  String get callNow => '立即通話';
+
+  @override
+  String get profileTitle => '個人';
+
+  @override
+  String get profileLevel => '等級';
+
+  @override
+  String get profileBronze => '銅牌';
+
+  @override
+  String get profileEmberBalance => 'Ember 餘額';
+
+  @override
+  String get profileRecentBadges => '近期徽章';
+
+  @override
+  String get profileBadgesEmpty => '完成一個任務，即可解鎖第一枚徽章。';
+
+  @override
+  String get profileTotalCalls => '通話總數';
+
+  @override
+  String get profileStreak => '連續天數';
+
+  @override
+  String get profileFriends => '好友';
+
+  @override
+  String get profileEditProfile => '編輯資料';
+
+  @override
+  String get profilePhotoName => '照片與名稱';
+
+  @override
+  String get profileSettings => '設定';
+
+  @override
+  String get profileSignOut => '登出';
+
+  @override
+  String get profileConnError => '請檢查網路連線後再試一次。';
+
+  @override
+  String get profileFriend => '朋友';
 }

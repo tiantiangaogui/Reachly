@@ -6,6 +6,7 @@ import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/quest.dart';
 import '../../core/providers/reachly_providers.dart';
 
@@ -221,12 +222,12 @@ class _MainQuestTile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(ReachlyRadius.full),
                   onTap: () => context
                       .push(AppRoutes.callSetup('quest:${quest.questId}')),
-                  child: const Padding(
+                  child: Padding(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                     child: Text(
-                      'Call now',
-                      style: TextStyle(
+                      AppL10n.of(context).callNow,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
