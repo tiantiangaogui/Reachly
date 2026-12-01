@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/friend.dart';
 import '../../core/models/online_user.dart';
 import '../../core/providers/reachly_providers.dart';
@@ -35,20 +36,20 @@ class OnlinePeopleList extends ConsumerWidget {
     final AsyncValue<List<OnlineUser>> async = ref.watch(onlineDirectoryProvider);
 
     return async.when(
-      loading: () => const Center(
+      loading: () => Center(
         child: CircularProgressIndicator(color: ReachlyColors.primary),
       ),
-      error: (_, _) => const EmptyState(
+      error: (_, _) => EmptyState(
         icon: Icons.cloud_off_rounded,
-        title: "Couldn't load who's online",
-        subtitle: 'Check your connection, then pull to refresh.',
+        title: AppL10n.of(context).onlineLoadError,
+        subtitle: AppL10n.of(context).onlineConnHint,
       ),
       data: (users) {
         if (users.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.wifi_tethering_rounded,
-            title: 'Nobody else is on right now',
-            subtitle: 'People show up here while they have Reachly open.',
+            title: AppL10n.of(context).onlineNobody,
+            subtitle: AppL10n.of(context).onlineNobodySub,
           );
         }
         return RefreshIndicator(
@@ -58,7 +59,7 @@ class OnlinePeopleList extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(
                 ReachlySpacing.page, 0, ReachlySpacing.page, 24),
             itemCount: users.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => SizedBox(height: 12),
             itemBuilder: (BuildContext context, int i) {
               final OnlineUser u = users[i];
               final Friend? friend = _findFriend(u.uid);
@@ -68,8 +69,8 @@ class OnlinePeopleList extends ConsumerWidget {
                 onTap: () {
                   if (friend == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Add them as a friend before calling.'),
+                      SnackBar(
+                        content: Text(AppL10n.of(context).onlineAddFriendFirst),
                       ),
                     );
                     return;
@@ -126,7 +127,7 @@ class _OnlineTile extends StatelessWidget {
                   child: user.avatarUrl.isEmpty
                       ? Text(
                           initial,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: ReachlyColors.primary,
@@ -152,7 +153,7 @@ class _OnlineTile extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(width: 14),
+            SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,16 +162,16 @@ class _OnlineTile extends StatelessWidget {
                     user.displayName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: ReachlyColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
-                    _freshness(user.idle),
-                    style: const TextStyle(
+                    _freshness(context, user.idle),
+                    style: TextStyle(
                       fontSize: 13,
                       color: ReachlyColors.inkSecondary,
                     ),
@@ -179,7 +180,7 @@ class _OnlineTile extends StatelessWidget {
               ),
             ),
             if (canCall)
-              const Icon(
+              Icon(
                 Icons.videocam_rounded,
                 size: 22,
                 color: ReachlyColors.primary,
@@ -191,8 +192,8 @@ class _OnlineTile extends StatelessWidget {
   }
 
   /// 「刚刚 / 3 分钟前」——比一个绝对时间更好读。
-  static String _freshness(Duration idle) {
-    if (idle.inMinutes < 1) return 'Online now';
-    return 'Active ${idle.inMinutes} min ago';
+  static String _freshness(BuildContext context, Duration idle) {
+    if (idle.inMinutes < 1) return AppL10n.of(context).onlineNow;
+    return AppL10n.of(context).onlineActiveMinutes(idle.inMinutes);
   }
 }

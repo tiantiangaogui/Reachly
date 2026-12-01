@@ -2,6 +2,10 @@
 ///
 /// 权威来源：`config/tasks.json` + `config/data-models.json`（quests 表）。
 /// 阶段 2 由 Firestore `apps/reachly/quests` 提供，MVP 从 assets 读取同一份 JSON。
+library;
+
+import '../../l10n/app_localizations.dart';
+
 enum QuestPeriod { daily, weekly, monthly }
 
 enum QuestScenario { quick, standard, deep, morning, night, weekend, special }
@@ -130,6 +134,27 @@ class Quest {
     return '$minutes · $targetLabel';
   }
 
+  /// 本地化副标题（"5 分鐘 · 任何好友" / "這個月完成 n 通電話"）。
+  ///
+  /// 模型拿不到 BuildContext，语言只能由调用方传进来。
+  String subtitleOf(AppL10n l10n) {
+    if (accumulate != null) {
+      return accumulate!.isDuration
+          ? l10n.quest_month_duration(accumulate!.displayTarget)
+          : l10n.quest_month_count(accumulate!.target);
+    }
+    final int minutes = (durationSec / 60).ceil();
+    return '$minutes ${l10n.questMinUnit} · ${targetLabelOf(l10n)}';
+  }
+
+  String targetLabelOf(AppL10n l10n) => switch (target) {
+        QuestTarget.any => l10n.questTargetAny,
+        QuestTarget.closeFriend => l10n.questTargetClose,
+        QuestTarget.newFriend => l10n.questTargetNew,
+        QuestTarget.oldFriend => l10n.questTargetOld,
+        QuestTarget.family => l10n.questTargetFamily,
+      };
+
   String get targetLabel => switch (target) {
         QuestTarget.any => 'Any friend',
         QuestTarget.closeFriend => 'close friend',
@@ -242,3 +267,33 @@ class QuestGenerationRules {
     weeklyRerollPerWeek: 1,
   );
 }
+
+
+/// 任务标题 / 说明按 id 映射到本地化文案（缺映射时回落配置里的英文）。
+String questTitleOf(AppL10n l10n, String id, String fallback) => switch (id) {
+      'daily_hello' => l10n.quest_daily_hello_title,
+      'daily_chat' => l10n.quest_daily_chat_title,
+      'morning_sunrise' => l10n.quest_morning_sunrise_title,
+      'night_wind_down' => l10n.quest_night_wind_down_title,
+      'weekly_reconnect' => l10n.quest_weekly_reconnect_title,
+      'weekly_icebreaker' => l10n.quest_weekly_icebreaker_title,
+      'weekly_weekend' => l10n.quest_weekly_weekend_title,
+      'weekly_family' => l10n.quest_weekly_family_title,
+      'monthly_bond' => l10n.quest_monthly_bond_title,
+      'monthly_network' => l10n.quest_monthly_network_title,
+      _ => fallback,
+    };
+
+String questDescOf(AppL10n l10n, String id, String fallback) => switch (id) {
+      'daily_hello' => l10n.quest_daily_hello_desc,
+      'daily_chat' => l10n.quest_daily_chat_desc,
+      'morning_sunrise' => l10n.quest_morning_sunrise_desc,
+      'night_wind_down' => l10n.quest_night_wind_down_desc,
+      'weekly_reconnect' => l10n.quest_weekly_reconnect_desc,
+      'weekly_icebreaker' => l10n.quest_weekly_icebreaker_desc,
+      'weekly_weekend' => l10n.quest_weekly_weekend_desc,
+      'weekly_family' => l10n.quest_weekly_family_desc,
+      'monthly_bond' => l10n.quest_monthly_bond_desc,
+      'monthly_network' => l10n.quest_monthly_network_desc,
+      _ => fallback,
+    };

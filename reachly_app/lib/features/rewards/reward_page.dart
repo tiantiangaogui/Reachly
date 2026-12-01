@@ -6,6 +6,7 @@ import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/achievement.dart';
 import '../../core/models/call_record.dart';
 import '../../core/providers/reachly_providers.dart';
@@ -31,15 +32,15 @@ class RewardPage extends ConsumerWidget {
             padding: const EdgeInsets.all(ReachlySpacing.page),
             child: Column(
               children: [
-                const Spacer(),
-                const EmptyState(
+                Spacer(),
+                EmptyState(
                   icon: Icons.redeem_outlined,
-                  title: 'Nothing to claim',
-                  subtitle: 'Complete a quest to earn Ember and XP.',
+                  title: AppL10n.of(context).rewardNothingToClaim,
+                  subtitle: AppL10n.of(context).rewardClaimHint,
                 ),
-                const Spacer(),
+                Spacer(),
                 SecondaryButton(
-                  label: 'Back to Today',
+                  label: AppL10n.of(context).rewardBackToToday,
                   onPressed: () => context.go('/today'),
                 ),
               ],
@@ -55,7 +56,7 @@ class RewardPage extends ConsumerWidget {
 
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -97,7 +98,7 @@ class RewardPage extends ConsumerWidget {
                                   Container(
                                     width: 100,
                                     height: 100,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       gradient: LinearGradient(
                                         begin: Alignment.topLeft,
@@ -110,7 +111,7 @@ class RewardPage extends ConsumerWidget {
                                       ),
                                       boxShadow: ReachlyShadows.elevated,
                                     ),
-                                    child: const Icon(
+                                    child: Icon(
                                       Icons.local_fire_department_rounded,
                                       size: 48,
                                       color: Colors.white,
@@ -119,43 +120,43 @@ class RewardPage extends ConsumerWidget {
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 22),
+                            SizedBox(height: 22),
                             FloatUp(
-                              delay: const Duration(milliseconds: 100),
+                              delay: Duration(milliseconds: 100),
                               child: Text(
                                 '+${reward.totalEmber} Ember',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 36,
                                   fontWeight: FontWeight.w700,
                                   color: ReachlyColors.ink,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            SizedBox(height: 4),
                             FloatUp(
-                              delay: const Duration(milliseconds: 200),
+                              delay: Duration(milliseconds: 200),
                               child: Text(
                                 '+${reward.totalXp} XP earned',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w600,
                                   color: ReachlyColors.inkSecondary,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 28),
+                            SizedBox(height: 28),
                             if (reward.hasStreakBonus)
                               FloatUp(
-                                delay: const Duration(milliseconds: 300),
+                                delay: Duration(milliseconds: 300),
                                 child: _StreakBonusCard(
                                   streak: stats.streakDays,
                                   multiplier: reward.streakBonusLabel,
                                   bonusEmber: reward.bonusEmber,
                                 ),
                               ),
-                            const SizedBox(height: 14),
+                            SizedBox(height: 14),
                             FloatUp(
-                              delay: const Duration(milliseconds: 400),
+                              delay: Duration(milliseconds: 400),
                               child: Container(
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(14),
@@ -168,8 +169,8 @@ class RewardPage extends ConsumerWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    const Text(
-                                      'Balance',
+                                    Text(
+                                      AppL10n.of(context).rewardBalance,
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w700,
@@ -178,7 +179,7 @@ class RewardPage extends ConsumerWidget {
                                     ),
                                     Text(
                                       '${stats.emberBalance} Ember · ${stats.totalXp} XP',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
                                         color: ReachlyColors.ink,
@@ -192,9 +193,9 @@ class RewardPage extends ConsumerWidget {
                               ),
                             ),
                             if (newBadges.isNotEmpty) ...[
-                              const SizedBox(height: 16),
+                              SizedBox(height: 16),
                               FloatUp(
-                                delay: const Duration(milliseconds: 500),
+                                delay: Duration(milliseconds: 500),
                                 child: GestureDetector(
                                   onTap: () => context.push(
                                     AppRoutes.unlock(newBadges.first.code),
@@ -213,21 +214,21 @@ class RewardPage extends ConsumerWidget {
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        const Text('🏆',
+                                        Text('🏆',
                                             style: TextStyle(fontSize: 20)),
-                                        const SizedBox(width: 8),
+                                        SizedBox(width: 8),
                                         Text(
                                           newBadges.length == 1
-                                              ? 'New badge unlocked! Tap to see'
+                                              ? AppL10n.of(context).rewardNewBadge
                                               : '${newBadges.length} new badges! Tap to see',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w600,
                                             color: ReachlyColors.ink,
                                           ),
                                         ),
-                                        const SizedBox(width: 6),
-                                        const Icon(Icons.chevron_right_rounded,
+                                        SizedBox(width: 6),
+                                        Icon(Icons.chevron_right_rounded,
                                             size: 16,
                                             color: ReachlyColors.inkTertiary),
                                       ],
@@ -241,7 +242,7 @@ class RewardPage extends ConsumerWidget {
                       ),
                     ),
                     PrimaryButton(
-                      label: 'Awesome! 🎉',
+                      label: AppL10n.of(context).rewardAwesome,
                       onPressed: () {
                         ref.read(callResultProvider.notifier).clear();
                         context.go('/today');
@@ -280,7 +281,7 @@ class _StreakBonusCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: ReachlyColors.primary.withValues(alpha: 0.18),
-            offset: const Offset(0, 8),
+            offset: Offset(0, 8),
             blurRadius: 32,
           ),
         ],
@@ -292,30 +293,30 @@ class _StreakBonusCard extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     colors: [ReachlyColors.flameStart, ReachlyColors.primary],
                   ),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text('🔥', style: TextStyle(fontSize: 22)),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       '$streak-day streak!',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: ReachlyColors.ink,
                       ),
                     ),
-                    const Text(
+                    Text(
                       'Bonus applied to today\'s reward',
                       style: TextStyle(
                         fontSize: 13,
@@ -327,7 +328,7 @@ class _StreakBonusCard extends StatelessWidget {
               ),
               Text(
                 multiplier,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.primary,
@@ -335,14 +336,14 @@ class _StreakBonusCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          const Divider(height: 1, color: ReachlyColors.stroke),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
+          Divider(height: 1, color: ReachlyColors.stroke),
+          SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Bonus Ember',
+              Text(
+                AppL10n.of(context).rewardBonusEmber,
                 style: TextStyle(
                   fontSize: 14,
                   color: ReachlyColors.inkSecondary,
@@ -350,7 +351,7 @@ class _StreakBonusCard extends StatelessWidget {
               ),
               Text(
                 '+$bonusEmber Ember',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.amber,

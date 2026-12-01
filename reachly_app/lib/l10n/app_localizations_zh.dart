@@ -506,6 +506,257 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get profileFriend => '朋友';
+
+  @override
+  String get callsLoadError => '無法載入通話';
+
+  @override
+  String get callsTitle => '通話';
+
+  @override
+  String get callsVideo => '視訊通話';
+
+  @override
+  String get callsVoice => '語音通話';
+
+  @override
+  String get callsRecent => '最近';
+
+  @override
+  String get callsHistoryEmpty => '你的通話紀錄會顯示在這裡。';
+
+  @override
+  String get rewardNothingToClaim => '目前沒有可領取的獎勵';
+
+  @override
+  String get rewardClaimHint => '完成任務即可獲得火花與 XP。';
+
+  @override
+  String get rewardBackToToday => '回到今天';
+
+  @override
+  String get rewardBalance => '餘額';
+
+  @override
+  String get rewardNewBadge => '解鎖新徽章！點一下查看';
+
+  @override
+  String get rewardAwesome => '太棒了！🎉';
+
+  @override
+  String get rewardBonusApplied => '加成已套用到今天的獎勵';
+
+  @override
+  String get rewardBonusEmber => '加成火花';
+
+  @override
+  String get onlineLoadError => '無法載入線上名單';
+
+  @override
+  String get onlineConnHint => '請檢查網路連線，然後下拉重新整理。';
+
+  @override
+  String get onlineNobody => '現在沒有其他人在線上';
+
+  @override
+  String get onlineNobodySub => '其他人開啟 Reachly 時，就會出現在這裡。';
+
+  @override
+  String get onlineAddFriendFirst => '先加為好友才能通話。';
+
+  @override
+  String get onlineNow => '現在在線上';
+
+  @override
+  String get editProfileTitle => '編輯資料';
+
+  @override
+  String get editDisplayName => '顯示名稱';
+
+  @override
+  String get editTapPhoto => '點一下照片即可變更';
+
+  @override
+  String get editTakePhoto => '拍照';
+
+  @override
+  String get editChooseLibrary => '從相簿選擇';
+
+  @override
+  String get editRemovePhoto => '移除照片';
+
+  @override
+  String get editSave => '儲存';
+
+  @override
+  String get editSaved => '已儲存。';
+
+  @override
+  String get editNothingToSave => '還沒有可儲存的變更。';
+
+  @override
+  String editPhotoTooLarge(int mb) {
+    return '這張照片超過 $mb MB，請換一張較小的。';
+  }
+
+  @override
+  String get editPhotoOpenFailed => '無法開啟相簿，請再試一次。';
+
+  @override
+  String get editPhotoReadFailed => '無法讀取這張照片，請換一張。';
+
+  @override
+  String get editNothingSaved => '無法儲存，請檢查網路連線。';
+
+  @override
+  String get editNameSaveFailed => '名稱無法儲存，請再試一次。';
+
+  @override
+  String get editPhotoSaveFailed => '照片無法儲存，請再試一次。';
+
+  @override
+  String get blockedTitle => '封鎖名單';
+
+  @override
+  String get blockedEmpty => '沒有封鎖的帳號';
+
+  @override
+  String get blockedUnblock => '解除封鎖';
+
+  @override
+  String get blockedEmptyBody => '被你封鎖的人會顯示在這裡，他們將無法打電話給你。';
+
+  @override
+  String get blockedNote => '被封鎖者的來電會在鈴響前就被擋下，他們也不會知道你封鎖了他們。解除封鎖後，他們就能再次聯絡你。';
+
+  @override
+  String onlineActiveMinutes(int minutes) {
+    return '$minutes 分鐘前活躍';
+  }
+
+  @override
+  String get quest_daily_hello_title => '每日問候';
+
+  @override
+  String get quest_daily_hello_desc => '和任何好友視訊通話 5 分鐘';
+
+  @override
+  String get quest_daily_chat_title => '每日聊聊';
+
+  @override
+  String get quest_daily_chat_desc => '和好友視訊聊聊 10 分鐘';
+
+  @override
+  String get quest_morning_sunrise_title => '晨光通話';
+
+  @override
+  String get quest_morning_sunrise_desc => '在早上 6–9 點用 5 分鐘通話開始一天';
+
+  @override
+  String get quest_night_wind_down_title => '睡前收心';
+
+  @override
+  String get quest_night_wind_down_desc => '晚上 9 點後用 10 分鐘通話說晚安';
+
+  @override
+  String get quest_weekly_reconnect_title => '重新連上';
+
+  @override
+  String get quest_weekly_reconnect_desc => '打給超過 7 天沒聊的好友，聊 10 分鐘';
+
+  @override
+  String get quest_weekly_icebreaker_title => '破冰';
+
+  @override
+  String get quest_weekly_icebreaker_desc => '第一次打給新朋友（5 分鐘）';
+
+  @override
+  String get quest_weekly_weekend_title => '週末冒險';
+
+  @override
+  String get quest_weekly_weekend_desc => '這個週末和親近好友深聊 20 分鐘';
+
+  @override
+  String get quest_weekly_family_title => '家人時光';
+
+  @override
+  String get quest_weekly_family_desc => '和家人通話 15 分鐘';
+
+  @override
+  String get quest_monthly_bond_title => '關係累積';
+
+  @override
+  String get quest_monthly_bond_desc => '這個月和同一位好友累積通話 60 分鐘';
+
+  @override
+  String get quest_monthly_network_title => '廣結善緣';
+
+  @override
+  String get quest_monthly_network_desc => '這個月和好友完成 8 通電話';
+
+  @override
+  String get questMinUnit => '分鐘';
+
+  @override
+  String get questTargetAny => '任何好友';
+
+  @override
+  String get questTargetClose => '親近好友';
+
+  @override
+  String get questTargetNew => '新朋友';
+
+  @override
+  String get questTargetOld => '7 天以上沒聊的好友';
+
+  @override
+  String get questTargetFamily => '家人';
+
+  @override
+  String quest_month_duration(int n) {
+    return '這個月累積通話 $n 分鐘';
+  }
+
+  @override
+  String quest_month_count(int n) {
+    return '這個月完成 $n 通電話';
+  }
+
+  @override
+  String get deleteHeader => '刪除帳號';
+
+  @override
+  String get deleteCannotUndo => '此操作無法復原';
+
+  @override
+  String get deleteBody => '刪除帳號會永久移除 Reachly 所知道關於你的一切。你的好友將不會再於名單中看到你。';
+
+  @override
+  String get deleteWhatGetsDeleted => '會被刪除的內容';
+
+  @override
+  String get deleteUnderstand => '我了解我的帳號、通話紀錄與獎勵將被永久刪除。';
+
+  @override
+  String get deleteBusy => '刪除中…';
+
+  @override
+  String get deleteKeep => '保留我的帳號';
+
+  @override
+  String get deleteItemBadges => '徽章與火花';
+
+  @override
+  String get deleteItemHistory => '通話紀錄';
+
+  @override
+  String get deleteItemFriends => '好友與關係';
+
+  @override
+  String get availBody => '你通常什麼時候方便通話？好友會在你的名字旁看到這個。';
+
+  @override
+  String get availEmpty => '尚未選擇。好友只會看到你是否在線上。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1010,4 +1261,255 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get profileFriend => '朋友';
+
+  @override
+  String get callsLoadError => '無法載入通話';
+
+  @override
+  String get callsTitle => '通話';
+
+  @override
+  String get callsVideo => '視訊通話';
+
+  @override
+  String get callsVoice => '語音通話';
+
+  @override
+  String get callsRecent => '最近';
+
+  @override
+  String get callsHistoryEmpty => '你的通話紀錄會顯示在這裡。';
+
+  @override
+  String get rewardNothingToClaim => '目前沒有可領取的獎勵';
+
+  @override
+  String get rewardClaimHint => '完成任務即可獲得火花與 XP。';
+
+  @override
+  String get rewardBackToToday => '回到今天';
+
+  @override
+  String get rewardBalance => '餘額';
+
+  @override
+  String get rewardNewBadge => '解鎖新徽章！點一下查看';
+
+  @override
+  String get rewardAwesome => '太棒了！🎉';
+
+  @override
+  String get rewardBonusApplied => '加成已套用到今天的獎勵';
+
+  @override
+  String get rewardBonusEmber => '加成火花';
+
+  @override
+  String get onlineLoadError => '無法載入線上名單';
+
+  @override
+  String get onlineConnHint => '請檢查網路連線，然後下拉重新整理。';
+
+  @override
+  String get onlineNobody => '現在沒有其他人在線上';
+
+  @override
+  String get onlineNobodySub => '其他人開啟 Reachly 時，就會出現在這裡。';
+
+  @override
+  String get onlineAddFriendFirst => '先加為好友才能通話。';
+
+  @override
+  String get onlineNow => '現在在線上';
+
+  @override
+  String get editProfileTitle => '編輯資料';
+
+  @override
+  String get editDisplayName => '顯示名稱';
+
+  @override
+  String get editTapPhoto => '點一下照片即可變更';
+
+  @override
+  String get editTakePhoto => '拍照';
+
+  @override
+  String get editChooseLibrary => '從相簿選擇';
+
+  @override
+  String get editRemovePhoto => '移除照片';
+
+  @override
+  String get editSave => '儲存';
+
+  @override
+  String get editSaved => '已儲存。';
+
+  @override
+  String get editNothingToSave => '還沒有可儲存的變更。';
+
+  @override
+  String editPhotoTooLarge(int mb) {
+    return '這張照片超過 $mb MB，請換一張較小的。';
+  }
+
+  @override
+  String get editPhotoOpenFailed => '無法開啟相簿，請再試一次。';
+
+  @override
+  String get editPhotoReadFailed => '無法讀取這張照片，請換一張。';
+
+  @override
+  String get editNothingSaved => '無法儲存，請檢查網路連線。';
+
+  @override
+  String get editNameSaveFailed => '名稱無法儲存，請再試一次。';
+
+  @override
+  String get editPhotoSaveFailed => '照片無法儲存，請再試一次。';
+
+  @override
+  String get blockedTitle => '封鎖名單';
+
+  @override
+  String get blockedEmpty => '沒有封鎖的帳號';
+
+  @override
+  String get blockedUnblock => '解除封鎖';
+
+  @override
+  String get blockedEmptyBody => '被你封鎖的人會顯示在這裡，他們將無法打電話給你。';
+
+  @override
+  String get blockedNote => '被封鎖者的來電會在鈴響前就被擋下，他們也不會知道你封鎖了他們。解除封鎖後，他們就能再次聯絡你。';
+
+  @override
+  String onlineActiveMinutes(int minutes) {
+    return '$minutes 分鐘前活躍';
+  }
+
+  @override
+  String get quest_daily_hello_title => '每日問候';
+
+  @override
+  String get quest_daily_hello_desc => '和任何好友視訊通話 5 分鐘';
+
+  @override
+  String get quest_daily_chat_title => '每日聊聊';
+
+  @override
+  String get quest_daily_chat_desc => '和好友視訊聊聊 10 分鐘';
+
+  @override
+  String get quest_morning_sunrise_title => '晨光通話';
+
+  @override
+  String get quest_morning_sunrise_desc => '在早上 6–9 點用 5 分鐘通話開始一天';
+
+  @override
+  String get quest_night_wind_down_title => '睡前收心';
+
+  @override
+  String get quest_night_wind_down_desc => '晚上 9 點後用 10 分鐘通話說晚安';
+
+  @override
+  String get quest_weekly_reconnect_title => '重新連上';
+
+  @override
+  String get quest_weekly_reconnect_desc => '打給超過 7 天沒聊的好友，聊 10 分鐘';
+
+  @override
+  String get quest_weekly_icebreaker_title => '破冰';
+
+  @override
+  String get quest_weekly_icebreaker_desc => '第一次打給新朋友（5 分鐘）';
+
+  @override
+  String get quest_weekly_weekend_title => '週末冒險';
+
+  @override
+  String get quest_weekly_weekend_desc => '這個週末和親近好友深聊 20 分鐘';
+
+  @override
+  String get quest_weekly_family_title => '家人時光';
+
+  @override
+  String get quest_weekly_family_desc => '和家人通話 15 分鐘';
+
+  @override
+  String get quest_monthly_bond_title => '關係累積';
+
+  @override
+  String get quest_monthly_bond_desc => '這個月和同一位好友累積通話 60 分鐘';
+
+  @override
+  String get quest_monthly_network_title => '廣結善緣';
+
+  @override
+  String get quest_monthly_network_desc => '這個月和好友完成 8 通電話';
+
+  @override
+  String get questMinUnit => '分鐘';
+
+  @override
+  String get questTargetAny => '任何好友';
+
+  @override
+  String get questTargetClose => '親近好友';
+
+  @override
+  String get questTargetNew => '新朋友';
+
+  @override
+  String get questTargetOld => '7 天以上沒聊的好友';
+
+  @override
+  String get questTargetFamily => '家人';
+
+  @override
+  String quest_month_duration(int n) {
+    return '這個月累積通話 $n 分鐘';
+  }
+
+  @override
+  String quest_month_count(int n) {
+    return '這個月完成 $n 通電話';
+  }
+
+  @override
+  String get deleteHeader => '刪除帳號';
+
+  @override
+  String get deleteCannotUndo => '此操作無法復原';
+
+  @override
+  String get deleteBody => '刪除帳號會永久移除 Reachly 所知道關於你的一切。你的好友將不會再於名單中看到你。';
+
+  @override
+  String get deleteWhatGetsDeleted => '會被刪除的內容';
+
+  @override
+  String get deleteUnderstand => '我了解我的帳號、通話紀錄與獎勵將被永久刪除。';
+
+  @override
+  String get deleteBusy => '刪除中…';
+
+  @override
+  String get deleteKeep => '保留我的帳號';
+
+  @override
+  String get deleteItemBadges => '徽章與火花';
+
+  @override
+  String get deleteItemHistory => '通話紀錄';
+
+  @override
+  String get deleteItemFriends => '好友與關係';
+
+  @override
+  String get availBody => '你通常什麼時候方便通話？好友會在你的名字旁看到這個。';
+
+  @override
+  String get availEmpty => '尚未選擇。好友只會看到你是否在線上。';
 }

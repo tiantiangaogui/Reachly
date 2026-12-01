@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/call_record.dart';
 import '../../core/models/friend.dart';
 import '../../core/models/quest.dart';
@@ -323,7 +324,7 @@ class _Body extends StatelessWidget {
                           size: 14, color: ReachlyColors.primary),
                       const SizedBox(width: 6),
                       Text(
-                        '${quest.title} · ${quest.requiredMinutes} min · +${quest.rewardEmber} Ember',
+                        '${questTitleOf(AppL10n.of(context), quest.questId, quest.title)} · ${quest.requiredMinutes} ${AppL10n.of(context).questMinUnit} · +${quest.rewardEmber} Ember',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,

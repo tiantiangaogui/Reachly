@@ -356,9 +356,9 @@ class AvailabilitySettingsPage extends ConsumerWidget {
           icon: const Icon(Icons.arrow_back, color: ReachlyColors.ink),
           onPressed: () => context.pop(),
         ),
-        title: const Text(
-          'Availability',
-          style: TextStyle(
+        title: Text(
+          AppL10n.of(context).settingsAvailability,
+          style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
             color: ReachlyColors.ink,
@@ -369,10 +369,9 @@ class AvailabilitySettingsPage extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(
             ReachlySpacing.page, 8, ReachlySpacing.page, 32),
         children: [
-          const Text(
-            'When are you usually free to talk? Your friends see this next to '
-            'your name, so they know when a call is likely to land.',
-            style: TextStyle(
+          Text(
+            AppL10n.of(context).availBody,
+            style: const TextStyle(
               fontSize: 14,
               height: 1.5,
               color: ReachlyColors.inkSecondary,

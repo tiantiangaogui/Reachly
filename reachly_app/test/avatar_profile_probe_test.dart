@@ -303,7 +303,7 @@ void main() {
   group('[编辑资料] 必须有明确的保存动作', () {
     test('页面里有 Save 按钮，且是真的提交入口', () {
       expect(
-        editProfile.contains("'Save'"),
+        editProfile.contains('editSave') || editProfile.contains("'Save'"),
         isTrue,
         reason: '编辑资料页没有 Save 按钮 —— 用户改完不知道存没存（这是本轮报障之一）',
       );

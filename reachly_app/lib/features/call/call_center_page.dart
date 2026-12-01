@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/call_record.dart';
 import '../../core/models/quest.dart';
 import '../../core/providers/reachly_providers.dart';
@@ -26,13 +27,13 @@ class CallCenterPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: "Couldn't load calls",
-            subtitle: 'Check your connection and try again.',
+            title: AppL10n.of(context).callsLoadError,
+            subtitle: AppL10n.of(context).friendsConnError,
           ),
           data: (data) => _Body(data: data),
         ),
@@ -70,14 +71,14 @@ class _Body extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const PageTitle('Calls'),
-          const SizedBox(height: 20),
+          PageTitle(AppL10n.of(context).callsTitle),
+          SizedBox(height: 20),
           Row(
             children: [
               Expanded(
                 child: _BigAction(
                   icon: Icons.videocam_rounded,
-                  label: 'Video call',
+                  label: AppL10n.of(context).callsVideo,
                   color: ReachlyColors.primary,
                   onTap: () => context.push(
                     // 有主任务时必须带上它的 id —— 从通话中心发起的这一通
@@ -94,11 +95,11 @@ class _Body extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: 16),
               Expanded(
                 child: _BigAction(
                   icon: Icons.call_rounded,
-                  label: 'Voice call',
+                  label: AppL10n.of(context).callsVoice,
                   color: ReachlyColors.secondary,
                   onTap: () => context.push(
                     AppRoutes.callSetup(_defaultExtra(CallMediaType.voice)),
@@ -107,12 +108,12 @@ class _Body extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 28),
+          SizedBox(height: 28),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Recent',
+              Text(
+                AppL10n.of(context).callsRecent,
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
@@ -122,19 +123,19 @@ class _Body extends StatelessWidget {
               if (recent.isNotEmpty)
                 Text(
                   '${data.stats.totalCalls} total',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkTertiary,
                   ),
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           if (recent.isEmpty)
-            const ReachlyCard(
+            ReachlyCard(
               padding: EdgeInsets.all(20),
               child: Text(
-                'Your call history will show up here.',
+                AppL10n.of(context).callsHistoryEmpty,
                 style: TextStyle(
                   fontSize: 14,
                   color: ReachlyColors.inkSecondary,
@@ -150,7 +151,7 @@ class _Body extends StatelessWidget {
                   for (int i = 0; i < recent.length; i++) ...[
                     _RecentRow(entry: recent[i]),
                     if (i < recent.length - 1)
-                      const Divider(height: 1, color: ReachlyColors.stroke),
+                      Divider(height: 1, color: ReachlyColors.stroke),
                   ],
                 ],
               ),
@@ -195,10 +196,10 @@ class _BigAction extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 24, color: Colors.white),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
@@ -230,20 +231,20 @@ class _RecentRow extends ConsumerWidget {
       child: Row(
         children: [
           ReachlyAvatar(url: avatar, size: 44),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   entry.friendName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: ReachlyColors.ink,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   // 没通过判定的通话要**标出来**，不能和正常通话长得一样。
                   // 原来两者都渲染成「0:00 · 2h ago」，用户看到一条 0:00 的
@@ -269,9 +270,9 @@ class _RecentRow extends ConsumerWidget {
               color: callable
                   ? ReachlyColors.primarySoft
                   : ReachlyColors.stroke,
-              shape: const CircleBorder(),
+              shape: CircleBorder(),
               child: InkWell(
-                customBorder: const CircleBorder(),
+                customBorder: CircleBorder(),
                 onTap: callable
                     ? () => context
                         .push(AppRoutes.callSetup('friend:${entry.friendId}'))

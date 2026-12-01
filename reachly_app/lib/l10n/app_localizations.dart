@@ -1093,6 +1093,492 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Friend'**
   String get profileFriend;
+
+  /// No description provided for @callsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load calls'**
+  String get callsLoadError;
+
+  /// No description provided for @callsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get callsTitle;
+
+  /// No description provided for @callsVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get callsVideo;
+
+  /// No description provided for @callsVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice call'**
+  String get callsVoice;
+
+  /// No description provided for @callsRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get callsRecent;
+
+  /// No description provided for @callsHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your call history will show up here.'**
+  String get callsHistoryEmpty;
+
+  /// No description provided for @rewardNothingToClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to claim'**
+  String get rewardNothingToClaim;
+
+  /// No description provided for @rewardClaimHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a quest to earn Ember and XP.'**
+  String get rewardClaimHint;
+
+  /// No description provided for @rewardBackToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Today'**
+  String get rewardBackToToday;
+
+  /// No description provided for @rewardBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get rewardBalance;
+
+  /// No description provided for @rewardNewBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge unlocked! Tap to see'**
+  String get rewardNewBadge;
+
+  /// No description provided for @rewardAwesome.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome! 🎉'**
+  String get rewardAwesome;
+
+  /// No description provided for @rewardBonusApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus applied to today\'s reward'**
+  String get rewardBonusApplied;
+
+  /// No description provided for @rewardBonusEmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus Ember'**
+  String get rewardBonusEmber;
+
+  /// No description provided for @onlineLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load who\'s online'**
+  String get onlineLoadError;
+
+  /// No description provided for @onlineConnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection, then pull to refresh.'**
+  String get onlineConnHint;
+
+  /// No description provided for @onlineNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else is on right now'**
+  String get onlineNobody;
+
+  /// No description provided for @onlineNobodySub.
+  ///
+  /// In en, this message translates to:
+  /// **'People show up here while they have Reachly open.'**
+  String get onlineNobodySub;
+
+  /// No description provided for @onlineAddFriendFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add them as a friend before calling.'**
+  String get onlineAddFriendFirst;
+
+  /// No description provided for @onlineNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Online now'**
+  String get onlineNow;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileTitle;
+
+  /// No description provided for @editDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get editDisplayName;
+
+  /// No description provided for @editTapPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the photo to change it'**
+  String get editTapPhoto;
+
+  /// No description provided for @editTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get editTakePhoto;
+
+  /// No description provided for @editChooseLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get editChooseLibrary;
+
+  /// No description provided for @editRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get editRemovePhoto;
+
+  /// No description provided for @editSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get editSave;
+
+  /// No description provided for @editSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get editSaved;
+
+  /// No description provided for @editNothingToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to save yet.'**
+  String get editNothingToSave;
+
+  /// No description provided for @editPhotoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is larger than {mb} MB. Try a smaller one.'**
+  String editPhotoTooLarge(int mb);
+
+  /// No description provided for @editPhotoOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open your photos. Try again.'**
+  String get editPhotoOpenFailed;
+
+  /// No description provided for @editPhotoReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read that photo. Try another one.'**
+  String get editPhotoReadFailed;
+
+  /// No description provided for @editNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing could be saved. Check your connection.'**
+  String get editNothingSaved;
+
+  /// No description provided for @editNameSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name couldn\'t be saved. Try again.'**
+  String get editNameSaveFailed;
+
+  /// No description provided for @editPhotoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo couldn\'t be saved. Try again.'**
+  String get editPhotoSaveFailed;
+
+  /// No description provided for @blockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked accounts'**
+  String get blockedTitle;
+
+  /// No description provided for @blockedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked accounts'**
+  String get blockedEmpty;
+
+  /// No description provided for @blockedUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get blockedUnblock;
+
+  /// No description provided for @blockedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone you block will show up here. They will not be able to call you.'**
+  String get blockedEmptyBody;
+
+  /// No description provided for @blockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls from blocked people are turned away before your phone rings, and they are not told that you blocked them. Unblocking lets them reach you again.'**
+  String get blockedNote;
+
+  /// No description provided for @onlineActiveMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Active {minutes} min ago'**
+  String onlineActiveMinutes(int minutes);
+
+  /// No description provided for @quest_daily_hello_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Hello'**
+  String get quest_daily_hello_title;
+
+  /// No description provided for @quest_daily_hello_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a 5-minute video call with any friend'**
+  String get quest_daily_hello_desc;
+
+  /// No description provided for @quest_daily_chat_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Chat'**
+  String get quest_daily_chat_title;
+
+  /// No description provided for @quest_daily_chat_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch up with a friend for 10 minutes on video'**
+  String get quest_daily_chat_desc;
+
+  /// No description provided for @quest_morning_sunrise_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Sunrise'**
+  String get quest_morning_sunrise_title;
+
+  /// No description provided for @quest_morning_sunrise_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the day with a 5-minute call between 6-9am'**
+  String get quest_morning_sunrise_desc;
+
+  /// No description provided for @quest_night_wind_down_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind Down'**
+  String get quest_night_wind_down_title;
+
+  /// No description provided for @quest_night_wind_down_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Say goodnight with a 10-minute call after 9pm'**
+  String get quest_night_wind_down_desc;
+
+  /// No description provided for @quest_weekly_reconnect_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get quest_weekly_reconnect_title;
+
+  /// No description provided for @quest_weekly_reconnect_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call a friend you haven not talked to in 7+ days for 10 minutes'**
+  String get quest_weekly_reconnect_desc;
+
+  /// No description provided for @quest_weekly_icebreaker_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Icebreaker'**
+  String get quest_weekly_icebreaker_title;
+
+  /// No description provided for @quest_weekly_icebreaker_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your very first call to a new friend (5 minutes)'**
+  String get quest_weekly_icebreaker_desc;
+
+  /// No description provided for @quest_weekly_weekend_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend Adventure'**
+  String get quest_weekly_weekend_title;
+
+  /// No description provided for @quest_weekly_weekend_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a deep 20-minute video call with a close friend this weekend'**
+  String get quest_weekly_weekend_desc;
+
+  /// No description provided for @quest_weekly_family_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Time'**
+  String get quest_weekly_family_title;
+
+  /// No description provided for @quest_weekly_family_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend 15 minutes on a call with a family member'**
+  String get quest_weekly_family_desc;
+
+  /// No description provided for @quest_monthly_bond_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond Builder'**
+  String get quest_monthly_bond_title;
+
+  /// No description provided for @quest_monthly_bond_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulate 60 minutes of calls with the same friend this month'**
+  String get quest_monthly_bond_desc;
+
+  /// No description provided for @quest_monthly_network_title.
+  ///
+  /// In en, this message translates to:
+  /// **'People Person'**
+  String get quest_monthly_network_title;
+
+  /// No description provided for @quest_monthly_network_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 8 calls with any friends this month'**
+  String get quest_monthly_network_desc;
+
+  /// No description provided for @questMinUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get questMinUnit;
+
+  /// No description provided for @questTargetAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any friend'**
+  String get questTargetAny;
+
+  /// No description provided for @questTargetClose.
+  ///
+  /// In en, this message translates to:
+  /// **'close friend'**
+  String get questTargetClose;
+
+  /// No description provided for @questTargetNew.
+  ///
+  /// In en, this message translates to:
+  /// **'new friend'**
+  String get questTargetNew;
+
+  /// No description provided for @questTargetOld.
+  ///
+  /// In en, this message translates to:
+  /// **'friend 7+ days'**
+  String get questTargetOld;
+
+  /// No description provided for @questTargetFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'family'**
+  String get questTargetFamily;
+
+  /// No description provided for @quest_month_duration.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min of calls this month'**
+  String quest_month_duration(int n);
+
+  /// No description provided for @quest_month_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} calls this month'**
+  String quest_month_count(int n);
+
+  /// No description provided for @deleteHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteHeader;
+
+  /// No description provided for @deleteCannotUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone'**
+  String get deleteCannotUndo;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account permanently removes everything Reachly knows about you. Your friends will no longer see you in their list.'**
+  String get deleteBody;
+
+  /// No description provided for @deleteWhatGetsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'What gets deleted'**
+  String get deleteWhatGetsDeleted;
+
+  /// No description provided for @deleteUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand my account, history and rewards will be permanently deleted.'**
+  String get deleteUnderstand;
+
+  /// No description provided for @deleteBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get deleteBusy;
+
+  /// No description provided for @deleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get deleteKeep;
+
+  /// No description provided for @deleteItemBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges & Ember'**
+  String get deleteItemBadges;
+
+  /// No description provided for @deleteItemHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Call history'**
+  String get deleteItemHistory;
+
+  /// No description provided for @deleteItemFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends & bonds'**
+  String get deleteItemFriends;
+
+  /// No description provided for @availBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When are you usually free to talk? Your friends see this next to your name.'**
+  String get availBody;
+
+  /// No description provided for @availEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected. Friends will only see when you are online.'**
+  String get availEmpty;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

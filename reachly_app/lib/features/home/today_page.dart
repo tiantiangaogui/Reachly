@@ -638,7 +638,7 @@ class _MainQuestCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  quest.title,
+                  questTitleOf(AppL10n.of(context), quest.questId, quest.title),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -648,7 +648,7 @@ class _MainQuestCard extends StatelessWidget {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  quest.subtitle,
+                  quest.subtitleOf(AppL10n.of(context)),
                   style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkSecondary,
@@ -761,7 +761,7 @@ class _SideQuestRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  quest.title,
+                  questTitleOf(AppL10n.of(context), quest.questId, quest.title),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -769,7 +769,7 @@ class _SideQuestRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  quest.subtitle,
+                  quest.subtitleOf(AppL10n.of(context)),
                   style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkSecondary,
@@ -1044,14 +1044,16 @@ class _ProgressCard extends StatelessWidget {
               Text(
                 monthly == null
                     ? AppL10n.of(context).todayMonthlyChallenge
-                    : '${AppL10n.of(context).todayMonthlyPrefix}: ${monthly.title}',
+                    : '${AppL10n.of(context).todayMonthlyPrefix}: ${questTitleOf(AppL10n.of(context), monthly.questId, monthly.title)}',
                 style: TextStyle(
                   fontSize: 12,
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
               Text(
-                monthly == null ? '—' : '${accumulated ~/ 60}/$monthlyTarget min',
+                monthly == null
+                    ? '—'
+                    : '${accumulated ~/ 60}/$monthlyTarget ${AppL10n.of(context).questMinUnit}',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,

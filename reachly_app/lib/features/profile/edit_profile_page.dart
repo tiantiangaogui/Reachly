@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/services/cloudinary_service.dart';
 
@@ -82,7 +83,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       // 也一起吞掉了 —— 表现是点「Choose from library」毫无反应，
       // 排查时看不到任何线索。这个吞异常的写法是那次排查最大的障碍。
       debugPrint('选择图片失败：$e');
-      if (mounted) _toast("Couldn't open your photos. Try again.");
+      if (mounted) _toast(AppL10n.of(context).editPhotoOpenFailed);
       return;
     }
     if (picked == null) return;
@@ -94,7 +95,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       bytes = await picked.readAsBytes();
     } on Object catch (e) {
       debugPrint('读取所选图片失败：$e');
-      if (mounted) _toast("Couldn't read that photo. Try another one.");
+      if (mounted) _toast(AppL10n.of(context).editPhotoReadFailed);
       return;
     }
     if (!mounted) return;
@@ -128,7 +129,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     final bool avatarChanged = _pendingRemove || pendingBytes != null;
 
     if (!nameChanged && !avatarChanged) {
-      _toast('Nothing to save yet.');
+      _toast(AppL10n.of(context).editNothingToSave);
       return;
     }
     if (nameChanged && trimmed.isEmpty) {
@@ -140,7 +141,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     if (pendingBytes != null &&
         pendingBytes.length > CloudinaryService.maxBytes) {
       final int mb = CloudinaryService.maxBytes ~/ (1024 * 1024);
-      _toast('That photo is larger than $mb MB. Try a smaller one.');
+      _toast(AppL10n.of(context).editPhotoTooLarge(mb));
       return;
     }
 
@@ -179,13 +180,13 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
 
     switch (failed) {
       case null:
-        _toast('Saved.');
+        _toast(AppL10n.of(context).editSaved);
       case 'name':
-        _toast("Your name couldn't be saved. Try again.");
+        _toast(AppL10n.of(context).editNameSaveFailed);
       case 'photo':
-        _toast("Your photo couldn't be saved. Try again.");
+        _toast(AppL10n.of(context).editPhotoSaveFailed);
       default:
-        _toast("Nothing could be saved. Check your connection.");
+        _toast(AppL10n.of(context).editNothingSaved);
     }
   }
 
@@ -224,9 +225,9 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                           semanticLabel: 'Back',
                           onTap: () => context.pop(),
                         ),
-                        const SizedBox(width: 12),
-                        const Text(
-                          'Edit profile',
+                        SizedBox(width: 12),
+                        Text(
+                          AppL10n.of(context).editProfileTitle,
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
@@ -235,24 +236,24 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 28),
+                    SizedBox(height: 28),
                     Center(child: _avatarPicker(session)),
-                    const SizedBox(height: 12),
-                    const Center(
+                    SizedBox(height: 12),
+                    Center(
                       child: Text(
-                        'Tap the photo to change it',
+                        AppL10n.of(context).editTapPhoto,
                         style: TextStyle(
                           fontSize: 12,
                           color: ReachlyColors.inkTertiary,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 28),
-                    const SectionLabel('Display name'),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 28),
+                    SectionLabel(AppL10n.of(context).editDisplayName),
+                    SizedBox(height: 10),
                     _nameField(),
-                    const SizedBox(height: 8),
-                    const Text(
+                    SizedBox(height: 8),
+                    Text(
                       'This is the name your friends see in their list.',
                       style: TextStyle(
                         fontSize: 12,
@@ -286,7 +287,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                     ),
                   ),
                   child: _saving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
@@ -294,8 +295,8 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text(
-                          'Save',
+                      : Text(
+                          AppL10n.of(context).editSave,
                           style: TextStyle(
                               fontSize: 17, fontWeight: FontWeight.w700),
                         ),
@@ -358,7 +359,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                   border:
                       Border.all(color: ReachlyColors.background, width: 3),
                 ),
-                child: const Icon(Icons.camera_alt_rounded,
+                child: Icon(Icons.camera_alt_rounded,
                     size: 16, color: Colors.white),
               ),
             ),
@@ -381,7 +382,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: ReachlyColors.surface,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(ReachlyRadius.lg),
         ),
@@ -391,7 +392,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Container(
                 width: 36,
                 height: 4,
@@ -400,20 +401,20 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               ListTile(
-                leading: const Icon(Icons.photo_library_outlined,
+                leading: Icon(Icons.photo_library_outlined,
                     color: ReachlyColors.inkSecondary),
-                title: const Text('Choose from library'),
+                title: Text(AppL10n.of(context).editChooseLibrary),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   _pickAvatar(ImageSource.gallery);
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.camera_alt_outlined,
+                leading: Icon(Icons.camera_alt_outlined,
                     color: ReachlyColors.inkSecondary),
-                title: const Text('Take a photo'),
+                title: Text(AppL10n.of(context).editTakePhoto),
                 onTap: () {
                   Navigator.of(sheetContext).pop();
                   _pickAvatar(ImageSource.camera);
@@ -421,10 +422,10 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
               ),
               if (hasRemote || hasPending)
                 ListTile(
-                  leading: const Icon(Icons.delete_outline_rounded,
+                  leading: Icon(Icons.delete_outline_rounded,
                       color: ReachlyColors.danger),
-                  title: const Text(
-                    'Remove photo',
+                  title: Text(
+                    AppL10n.of(context).editRemovePhoto,
                     style: TextStyle(color: ReachlyColors.danger),
                   ),
                   onTap: () {
@@ -432,7 +433,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                     _removeAvatar();
                   },
                 ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
             ],
           ),
         );
@@ -448,12 +449,12 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
         enabled: !_saving,
         textInputAction: TextInputAction.done,
         maxLength: 24,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: ReachlyColors.ink,
         ),
-        decoration: const InputDecoration(
+        decoration: InputDecoration(
           border: InputBorder.none,
           counterText: '',
           hintText: 'Your name',

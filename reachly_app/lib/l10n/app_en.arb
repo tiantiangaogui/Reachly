@@ -165,5 +165,114 @@
   "profileSettings": "Settings",
   "profileSignOut": "Sign Out",
   "profileConnError": "Check your connection and try again.",
-  "profileFriend": "Friend"
+  "profileFriend": "Friend",
+  "callsLoadError": "Couldn't load calls",
+  "callsTitle": "Calls",
+  "callsVideo": "Video call",
+  "callsVoice": "Voice call",
+  "callsRecent": "Recent",
+  "callsHistoryEmpty": "Your call history will show up here.",
+  "rewardNothingToClaim": "Nothing to claim",
+  "rewardClaimHint": "Complete a quest to earn Ember and XP.",
+  "rewardBackToToday": "Back to Today",
+  "rewardBalance": "Balance",
+  "rewardNewBadge": "New badge unlocked! Tap to see",
+  "rewardAwesome": "Awesome! 🎉",
+  "rewardBonusApplied": "Bonus applied to today's reward",
+  "rewardBonusEmber": "Bonus Ember",
+  "onlineLoadError": "Couldn't load who's online",
+  "onlineConnHint": "Check your connection, then pull to refresh.",
+  "onlineNobody": "Nobody else is on right now",
+  "onlineNobodySub": "People show up here while they have Reachly open.",
+  "onlineAddFriendFirst": "Add them as a friend before calling.",
+  "onlineNow": "Online now",
+  "editProfileTitle": "Edit profile",
+  "editDisplayName": "Display name",
+  "editTapPhoto": "Tap the photo to change it",
+  "editTakePhoto": "Take a photo",
+  "editChooseLibrary": "Choose from library",
+  "editRemovePhoto": "Remove photo",
+  "editSave": "Save",
+  "editSaved": "Saved.",
+  "editNothingToSave": "Nothing to save yet.",
+  "editPhotoTooLarge": "That photo is larger than {mb} MB. Try a smaller one.",
+  "editPhotoOpenFailed": "Couldn't open your photos. Try again.",
+  "editPhotoReadFailed": "Couldn't read that photo. Try another one.",
+  "editNothingSaved": "Nothing could be saved. Check your connection.",
+  "editNameSaveFailed": "Your name couldn't be saved. Try again.",
+  "editPhotoSaveFailed": "Your photo couldn't be saved. Try again.",
+  "blockedTitle": "Blocked accounts",
+  "blockedEmpty": "No blocked accounts",
+  "blockedUnblock": "Unblock",
+  "blockedEmptyBody": "Anyone you block will show up here. They will not be able to call you.",
+  "blockedNote": "Calls from blocked people are turned away before your phone rings, and they are not told that you blocked them. Unblocking lets them reach you again.",
+  "onlineActiveMinutes": "Active {minutes} min ago",
+  "@onlineActiveMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@editPhotoTooLarge": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "quest_daily_hello_title": "Daily Hello",
+  "quest_daily_hello_desc": "Have a 5-minute video call with any friend",
+  "quest_daily_chat_title": "Daily Chat",
+  "quest_daily_chat_desc": "Catch up with a friend for 10 minutes on video",
+  "quest_morning_sunrise_title": "Morning Sunrise",
+  "quest_morning_sunrise_desc": "Start the day with a 5-minute call between 6-9am",
+  "quest_night_wind_down_title": "Wind Down",
+  "quest_night_wind_down_desc": "Say goodnight with a 10-minute call after 9pm",
+  "quest_weekly_reconnect_title": "Reconnect",
+  "quest_weekly_reconnect_desc": "Call a friend you haven not talked to in 7+ days for 10 minutes",
+  "quest_weekly_icebreaker_title": "Icebreaker",
+  "quest_weekly_icebreaker_desc": "Make your very first call to a new friend (5 minutes)",
+  "quest_weekly_weekend_title": "Weekend Adventure",
+  "quest_weekly_weekend_desc": "Have a deep 20-minute video call with a close friend this weekend",
+  "quest_weekly_family_title": "Family Time",
+  "quest_weekly_family_desc": "Spend 15 minutes on a call with a family member",
+  "quest_monthly_bond_title": "Bond Builder",
+  "quest_monthly_bond_desc": "Accumulate 60 minutes of calls with the same friend this month",
+  "quest_monthly_network_title": "People Person",
+  "quest_monthly_network_desc": "Complete 8 calls with any friends this month",
+  "questMinUnit": "min",
+  "questTargetAny": "Any friend",
+  "questTargetClose": "close friend",
+  "questTargetNew": "new friend",
+  "questTargetOld": "friend 7+ days",
+  "questTargetFamily": "family",
+  "@quest_month_duration": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quest_month_duration": "{n} min of calls this month",
+  "quest_month_count": "{n} calls this month",
+  "@quest_month_count": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteHeader": "Delete account",
+  "deleteCannotUndo": "This cannot be undone",
+  "deleteBody": "Deleting your account permanently removes everything Reachly knows about you. Your friends will no longer see you in their list.",
+  "deleteWhatGetsDeleted": "What gets deleted",
+  "deleteUnderstand": "I understand my account, history and rewards will be permanently deleted.",
+  "deleteBusy": "Deleting…",
+  "deleteKeep": "Keep my account",
+  "deleteItemBadges": "Badges & Ember",
+  "deleteItemHistory": "Call history",
+  "deleteItemFriends": "Friends & bonds",
+  "availBody": "When are you usually free to talk? Your friends see this next to your name.",
+  "availEmpty": "Nothing selected. Friends will only see when you are online."
 }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/legal/legal_documents.dart';
 import '../../core/providers/reachly_providers.dart';
 import 'legal_document_page.dart';
@@ -33,8 +34,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                     semanticLabel: 'Back',
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
+                  SizedBox(width: 12),
+                  Text(
                     'Privacy & Data',
                     style: TextStyle(
                       fontSize: 22,
@@ -44,10 +45,10 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              const _DiscoverableCard(),
-              const SizedBox(height: 14),
-              const _SectionCard(
+              SizedBox(height: 24),
+              _DiscoverableCard(),
+              SizedBox(height: 14),
+              _SectionCard(
                 title: 'What we collect',
                 items: [
                   (
@@ -77,8 +78,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
-              const _SectionCard(
+              SizedBox(height: 14),
+              _SectionCard(
                 title: 'What we never do',
                 items: [
                   (
@@ -104,8 +105,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
-              const _SectionCard(
+              SizedBox(height: 14),
+              _SectionCard(
                 title: 'Who helps us run Reachly',
                 items: [
                   (
@@ -128,8 +129,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
-              const _SectionCard(
+              SizedBox(height: 14),
+              _SectionCard(
                 title: 'Your controls',
                 items: [
                   (
@@ -144,7 +145,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               // 指向**完整**的隐私政策。
               //
               // 上面那几段是摘要，摘要的天职是好读，代价是必然不完备 ——
@@ -155,7 +156,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'The full documents',
                       style: TextStyle(
                         fontSize: 15,
@@ -163,21 +164,21 @@ class PrivacySettingsPage extends ConsumerWidget {
                         color: ReachlyColors.ink,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6),
                     Text(
                       _consentLine(ref.watch(sessionProvider)),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
                         color: ReachlyColors.inkSecondary,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     LegalTextLink(
                       label: 'Read the Privacy Policy',
                       onTap: () => context.push('/settings/privacy-policy'),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     LegalTextLink(
                       label: 'Read the Terms of Service',
                       onTap: () => context.push('/settings/terms'),
@@ -185,13 +186,13 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               ReachlyCard(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Age requirement',
                       style: TextStyle(
                         fontSize: 15,
@@ -199,8 +200,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                         color: ReachlyColors.ink,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    const Text(
+                    SizedBox(height: 6),
+                    Text(
                       'Reachly is intended for people 13 and older. '
                       'We do not knowingly collect data from children under 13.',
                       style: TextStyle(
@@ -212,7 +213,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               // 账号删除入口在这里保留一个**链接式**的，而不是又一个大按钮。
               //
               // 原因：这个入口是 App Store 合规硬要求（5.1.1(v)），
@@ -225,7 +226,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Deleting your account',
                       style: TextStyle(
                         fontSize: 15,
@@ -233,8 +234,8 @@ class PrivacySettingsPage extends ConsumerWidget {
                         color: ReachlyColors.ink,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    const Text(
+                    SizedBox(height: 6),
+                    Text(
                       'You can delete your account and everything Reachly '
                       'knows about you at any time. This cannot be undone.',
                       style: TextStyle(
@@ -243,10 +244,10 @@ class PrivacySettingsPage extends ConsumerWidget {
                         color: ReachlyColors.inkSecondary,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     GestureDetector(
                       onTap: () => context.push('/settings/delete'),
-                      child: const Text(
+                      child: Text(
                         'Delete my account →',
                         style: TextStyle(
                           fontSize: 14,
@@ -328,7 +329,7 @@ class _DiscoverableCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Show me to others',
                   style: TextStyle(
                     fontSize: 15,
@@ -336,14 +337,14 @@ class _DiscoverableCard extends ConsumerWidget {
                     color: ReachlyColors.ink,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   on
                       ? 'Your name and photo appear in the online list, so other '
                           'Reachly users can see you are around.'
                       : 'You are hidden from the online list. Nobody can see '
                           'you there.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.4,
                     color: ReachlyColors.inkSecondary,
@@ -378,18 +379,18 @@ class _SectionCard extends StatelessWidget {  const _SectionCard({required this.
         children: [
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: ReachlyColors.ink,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           for (int i = 0; i < items.length; i++) ...[
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 5),
                   child: SizedBox(
                     width: 6,
@@ -402,11 +403,11 @@ class _SectionCard extends StatelessWidget {  const _SectionCard({required this.
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                SizedBox(width: 10),
                 Expanded(
                   child: RichText(
                     text: TextSpan(
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
                         color: ReachlyColors.inkSecondary,
@@ -414,7 +415,7 @@ class _SectionCard extends StatelessWidget {  const _SectionCard({required this.
                       children: [
                         TextSpan(
                           text: '${items[i].$1} — ',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
                             color: ReachlyColors.ink,
                           ),
@@ -426,7 +427,7 @@ class _SectionCard extends StatelessWidget {  const _SectionCard({required this.
                 ),
               ],
             ),
-            if (i < items.length - 1) const SizedBox(height: 10),
+            if (i < items.length - 1) SizedBox(height: 10),
           ],
         ],
       ),
@@ -475,9 +476,9 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                     semanticLabel: 'Back',
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Delete account',
+                  SizedBox(width: 12),
+                  Text(
+                    AppL10n.of(context).deleteHeader,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -486,7 +487,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 28),
+              SizedBox(height: 28),
               Container(
                 width: 64,
                 height: 64,
@@ -494,58 +495,56 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   color: ReachlyColors.danger.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.warning_amber_rounded,
+                child: Icon(Icons.warning_amber_rounded,
                     size: 30, color: ReachlyColors.danger),
               ),
-              const SizedBox(height: 20),
-              const Text(
-                'This cannot be undone',
+              SizedBox(height: 20),
+              Text(
+                AppL10n.of(context).deleteCannotUndo,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.ink,
                 ),
               ),
-              const SizedBox(height: 10),
-              const Text(
-                'Deleting your account permanently removes everything Reachly '
-                'knows about you. Your friends will no longer see you in their '
-                'list.',
+              SizedBox(height: 10),
+              Text(
+                AppL10n.of(context).deleteBody,
                 style: TextStyle(
                   fontSize: 15,
                   height: 1.5,
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               ReachlyCard(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionLabel('What gets deleted'),
-                    const SizedBox(height: 12),
+                    SectionLabel(AppL10n.of(context).deleteWhatGetsDeleted),
+                    SizedBox(height: 12),
                     _DeleteItem(
                       label: 'Your profile',
                       value: data == null ? '—' : 'local account',
                     ),
                     _DeleteItem(
-                      label: 'Call history',
+                      label: AppL10n.of(context).deleteItemHistory,
                       value: '${data?.stats.totalCalls ?? 0} calls',
                     ),
                     _DeleteItem(
-                      label: 'Friends & bonds',
+                      label: AppL10n.of(context).deleteItemFriends,
                       value: '${data?.friends.length ?? 0} friends',
                     ),
                     _DeleteItem(
-                      label: 'Badges & Ember',
+                      label: AppL10n.of(context).deleteItemBadges,
                       value:
                           '${data?.unlocked.length ?? 0} badges · ${data?.stats.emberBalance ?? 0} Ember',
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               GestureDetector(
                 onTap: () => setState(() => _acknowledged = !_acknowledged),
                 child: Row(
@@ -560,11 +559,10 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                           ? ReachlyColors.danger
                           : ReachlyColors.inkTertiary,
                     ),
-                    const SizedBox(width: 10),
-                    const Expanded(
+                    SizedBox(width: 10),
+                    Expanded(
                       child: Text(
-                        'I understand my account, history and rewards '
-                        'will be permanently deleted.',
+                        AppL10n.of(context).deleteUnderstand,
                         style: TextStyle(
                           fontSize: 14,
                           height: 1.45,
@@ -575,7 +573,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 28),
+              SizedBox(height: 28),
               SizedBox(
                 width: double.infinity,
                 height: 52,
@@ -593,15 +591,15 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   ),
                   onPressed: _acknowledged && !_busy ? _delete : null,
                   child: Text(
-                    _busy ? 'Deleting…' : 'Delete my account',
-                    style: const TextStyle(
+                    _busy ? AppL10n.of(context).deleteBusy : AppL10n.of(context).settingsDeleteAccount,
+                    style: TextStyle(
                         fontSize: 17, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               SecondaryButton(
-                label: 'Keep my account',
+                label: AppL10n.of(context).deleteKeep,
                 onPressed: () => context.pop(),
               ),
             ],
@@ -627,14 +625,14 @@ class _DeleteItem extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               color: ReachlyColors.inkSecondary,
             ),
           ),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: ReachlyColors.ink,

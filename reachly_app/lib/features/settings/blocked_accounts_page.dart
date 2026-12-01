@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/report_entry.dart';
 import '../../core/providers/reachly_providers.dart';
 
@@ -42,9 +43,9 @@ class BlockedAccountsPage extends ConsumerWidget {
                     semanticLabel: 'Back',
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Blocked accounts',
+                  SizedBox(width: 12),
+                  Text(
+                    AppL10n.of(context).blockedTitle,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -53,13 +54,12 @@ class BlockedAccountsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               if (blocked.isEmpty)
-                const EmptyState(
+                EmptyState(
                   icon: Icons.shield_outlined,
-                  title: 'No blocked accounts',
-                  subtitle: 'Anyone you block will show up here. '
-                      'They will not be able to call you.',
+                  title: AppL10n.of(context).blockedEmpty,
+                  subtitle: AppL10n.of(context).blockedEmptyBody,
                 )
               else ...<Widget>[
                 ReachlyCard(
@@ -73,14 +73,14 @@ class BlockedAccountsPage extends ConsumerWidget {
                           onUnblock: () => _unblock(context, ref, blocked[i]),
                         ),
                         if (i < blocked.length - 1)
-                          const Divider(
+                          Divider(
                               height: 1, color: ReachlyColors.stroke),
                       ],
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                const ReachlyCard(
+                SizedBox(height: 16),
+                ReachlyCard(
                   padding: EdgeInsets.all(16),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,9 +90,7 @@ class BlockedAccountsPage extends ConsumerWidget {
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Calls from blocked people are turned away before '
-                          'your phone rings, and they are not told that you '
-                          'blocked them. Unblocking lets them reach you again.',
+                          AppL10n.of(context).blockedNote,
                           style: TextStyle(
                             fontSize: 13,
                             height: 1.5,
@@ -143,30 +141,30 @@ class _BlockedRow extends StatelessWidget {
           Container(
             width: 40,
             height: 40,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: ReachlyColors.stroke,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.person_off_outlined,
+            child: Icon(Icons.person_off_outlined,
                 size: 18, color: ReachlyColors.inkTertiary),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
                   entry.targetName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: ReachlyColors.ink,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   entry.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,
                   ),
@@ -180,8 +178,8 @@ class _BlockedRow extends StatelessWidget {
               foregroundColor: ReachlyColors.primary,
               padding: const EdgeInsets.symmetric(horizontal: 12),
             ),
-            child: const Text(
-              'Unblock',
+            child: Text(
+              AppL10n.of(context).blockedUnblock,
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ),

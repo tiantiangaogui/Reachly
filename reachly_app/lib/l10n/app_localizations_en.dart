@@ -518,4 +518,274 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get profileFriend => 'Friend';
+
+  @override
+  String get callsLoadError => 'Couldn\'t load calls';
+
+  @override
+  String get callsTitle => 'Calls';
+
+  @override
+  String get callsVideo => 'Video call';
+
+  @override
+  String get callsVoice => 'Voice call';
+
+  @override
+  String get callsRecent => 'Recent';
+
+  @override
+  String get callsHistoryEmpty => 'Your call history will show up here.';
+
+  @override
+  String get rewardNothingToClaim => 'Nothing to claim';
+
+  @override
+  String get rewardClaimHint => 'Complete a quest to earn Ember and XP.';
+
+  @override
+  String get rewardBackToToday => 'Back to Today';
+
+  @override
+  String get rewardBalance => 'Balance';
+
+  @override
+  String get rewardNewBadge => 'New badge unlocked! Tap to see';
+
+  @override
+  String get rewardAwesome => 'Awesome! 🎉';
+
+  @override
+  String get rewardBonusApplied => 'Bonus applied to today\'s reward';
+
+  @override
+  String get rewardBonusEmber => 'Bonus Ember';
+
+  @override
+  String get onlineLoadError => 'Couldn\'t load who\'s online';
+
+  @override
+  String get onlineConnHint => 'Check your connection, then pull to refresh.';
+
+  @override
+  String get onlineNobody => 'Nobody else is on right now';
+
+  @override
+  String get onlineNobodySub =>
+      'People show up here while they have Reachly open.';
+
+  @override
+  String get onlineAddFriendFirst => 'Add them as a friend before calling.';
+
+  @override
+  String get onlineNow => 'Online now';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get editDisplayName => 'Display name';
+
+  @override
+  String get editTapPhoto => 'Tap the photo to change it';
+
+  @override
+  String get editTakePhoto => 'Take a photo';
+
+  @override
+  String get editChooseLibrary => 'Choose from library';
+
+  @override
+  String get editRemovePhoto => 'Remove photo';
+
+  @override
+  String get editSave => 'Save';
+
+  @override
+  String get editSaved => 'Saved.';
+
+  @override
+  String get editNothingToSave => 'Nothing to save yet.';
+
+  @override
+  String editPhotoTooLarge(int mb) {
+    return 'That photo is larger than $mb MB. Try a smaller one.';
+  }
+
+  @override
+  String get editPhotoOpenFailed => 'Couldn\'t open your photos. Try again.';
+
+  @override
+  String get editPhotoReadFailed =>
+      'Couldn\'t read that photo. Try another one.';
+
+  @override
+  String get editNothingSaved =>
+      'Nothing could be saved. Check your connection.';
+
+  @override
+  String get editNameSaveFailed => 'Your name couldn\'t be saved. Try again.';
+
+  @override
+  String get editPhotoSaveFailed => 'Your photo couldn\'t be saved. Try again.';
+
+  @override
+  String get blockedTitle => 'Blocked accounts';
+
+  @override
+  String get blockedEmpty => 'No blocked accounts';
+
+  @override
+  String get blockedUnblock => 'Unblock';
+
+  @override
+  String get blockedEmptyBody =>
+      'Anyone you block will show up here. They will not be able to call you.';
+
+  @override
+  String get blockedNote =>
+      'Calls from blocked people are turned away before your phone rings, and they are not told that you blocked them. Unblocking lets them reach you again.';
+
+  @override
+  String onlineActiveMinutes(int minutes) {
+    return 'Active $minutes min ago';
+  }
+
+  @override
+  String get quest_daily_hello_title => 'Daily Hello';
+
+  @override
+  String get quest_daily_hello_desc =>
+      'Have a 5-minute video call with any friend';
+
+  @override
+  String get quest_daily_chat_title => 'Daily Chat';
+
+  @override
+  String get quest_daily_chat_desc =>
+      'Catch up with a friend for 10 minutes on video';
+
+  @override
+  String get quest_morning_sunrise_title => 'Morning Sunrise';
+
+  @override
+  String get quest_morning_sunrise_desc =>
+      'Start the day with a 5-minute call between 6-9am';
+
+  @override
+  String get quest_night_wind_down_title => 'Wind Down';
+
+  @override
+  String get quest_night_wind_down_desc =>
+      'Say goodnight with a 10-minute call after 9pm';
+
+  @override
+  String get quest_weekly_reconnect_title => 'Reconnect';
+
+  @override
+  String get quest_weekly_reconnect_desc =>
+      'Call a friend you haven not talked to in 7+ days for 10 minutes';
+
+  @override
+  String get quest_weekly_icebreaker_title => 'Icebreaker';
+
+  @override
+  String get quest_weekly_icebreaker_desc =>
+      'Make your very first call to a new friend (5 minutes)';
+
+  @override
+  String get quest_weekly_weekend_title => 'Weekend Adventure';
+
+  @override
+  String get quest_weekly_weekend_desc =>
+      'Have a deep 20-minute video call with a close friend this weekend';
+
+  @override
+  String get quest_weekly_family_title => 'Family Time';
+
+  @override
+  String get quest_weekly_family_desc =>
+      'Spend 15 minutes on a call with a family member';
+
+  @override
+  String get quest_monthly_bond_title => 'Bond Builder';
+
+  @override
+  String get quest_monthly_bond_desc =>
+      'Accumulate 60 minutes of calls with the same friend this month';
+
+  @override
+  String get quest_monthly_network_title => 'People Person';
+
+  @override
+  String get quest_monthly_network_desc =>
+      'Complete 8 calls with any friends this month';
+
+  @override
+  String get questMinUnit => 'min';
+
+  @override
+  String get questTargetAny => 'Any friend';
+
+  @override
+  String get questTargetClose => 'close friend';
+
+  @override
+  String get questTargetNew => 'new friend';
+
+  @override
+  String get questTargetOld => 'friend 7+ days';
+
+  @override
+  String get questTargetFamily => 'family';
+
+  @override
+  String quest_month_duration(int n) {
+    return '$n min of calls this month';
+  }
+
+  @override
+  String quest_month_count(int n) {
+    return '$n calls this month';
+  }
+
+  @override
+  String get deleteHeader => 'Delete account';
+
+  @override
+  String get deleteCannotUndo => 'This cannot be undone';
+
+  @override
+  String get deleteBody =>
+      'Deleting your account permanently removes everything Reachly knows about you. Your friends will no longer see you in their list.';
+
+  @override
+  String get deleteWhatGetsDeleted => 'What gets deleted';
+
+  @override
+  String get deleteUnderstand =>
+      'I understand my account, history and rewards will be permanently deleted.';
+
+  @override
+  String get deleteBusy => 'Deleting…';
+
+  @override
+  String get deleteKeep => 'Keep my account';
+
+  @override
+  String get deleteItemBadges => 'Badges & Ember';
+
+  @override
+  String get deleteItemHistory => 'Call history';
+
+  @override
+  String get deleteItemFriends => 'Friends & bonds';
+
+  @override
+  String get availBody =>
+      'When are you usually free to talk? Your friends see this next to your name.';
+
+  @override
+  String get availEmpty =>
+      'Nothing selected. Friends will only see when you are online.';
 }
