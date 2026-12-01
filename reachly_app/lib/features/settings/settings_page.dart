@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/legal/legal_documents.dart';
 import '../../core/models/active_slots.dart';
 import '../../core/providers/reachly_providers.dart';
@@ -29,6 +30,7 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final SessionState session = ref.watch(sessionProvider);
+    final AppL10n l10n = AppL10n.of(context);
     return Scaffold(
       backgroundColor: ReachlyColors.background,
       body: SafeArea(
@@ -46,8 +48,8 @@ class SettingsPage extends ConsumerWidget {
                     onTap: () => context.pop(),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
-                    'Settings',
+                  Text(
+                    AppL10n.of(context).settingsTitle,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -57,7 +59,7 @@ class SettingsPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 24),
-              const SectionLabel('Profile'),
+              SectionLabel(l10n.settingsProfileSection),
               const SizedBox(height: 12),
               ReachlyCard(
                 padding: EdgeInsets.zero,
@@ -66,7 +68,7 @@ class SettingsPage extends ConsumerWidget {
                   children: [
                     _Row(
                       icon: Icons.person_outline_rounded,
-                      label: 'Edit profile',
+                      label: l10n.settingsEditProfile,
                       hint: _nameHint(ref),
                       onTap: () => context.push('/profile/edit'),
                     ),
@@ -104,7 +106,7 @@ class SettingsPage extends ConsumerWidget {
                     //     满足 App Store 对「应用内可删除账号」的要求。
                     _Row(
                       icon: Icons.schedule_rounded,
-                      label: 'Availability',
+                      label: l10n.settingsAvailability,
                       // 显示自己的档位摘要 —— 这一行是「我声明了什么」，
                       // 好友列表里显示的是**对方的**声明。
                       hint: session.activeSlots.isEmpty
@@ -115,7 +117,7 @@ class SettingsPage extends ConsumerWidget {
                     const Divider(height: 1, color: ReachlyColors.stroke),
                     _Row(
                       icon: Icons.block_rounded,
-                      label: 'Blocked accounts',
+                      label: l10n.settingsBlocked,
                       onTap: () => context.push('/settings/blocked'),
                     ),
                     const Divider(height: 1, color: ReachlyColors.stroke),
@@ -123,9 +125,16 @@ class SettingsPage extends ConsumerWidget {
                     // 藏在法务页/支持页里等于没有（2026-11-26 有意恢复该入口）。
                     _Row(
                       icon: Icons.visibility_off_rounded,
-                      label: 'Privacy & Data',
+                      label: l10n.settingsPrivacy,
                       hint: session.discoverable ? 'Visible online' : 'Hidden',
                       onTap: () => context.push('/settings/privacy'),
+                    ),
+                    const Divider(height: 1, color: ReachlyColors.stroke),
+                    _Row(
+                      icon: Icons.translate_rounded,
+                      label: l10n.settingsLanguage,
+                      hint: languageLabel(session.localeCode),
+                      onTap: () => showLanguageSheet(context, ref, session.localeCode),
                     ),
                   ],
                 ),
@@ -506,4 +515,59 @@ class _SwitchRow extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// 语言代码 → 展示名。空串表示跟随系统。
+String languageLabel(String code) {
+  switch (code) {
+    case 'en':
+      return 'English';
+    case 'zh_Hant':
+    case 'zh':
+      return '繁體中文';
+    default:
+      return 'Follow system';
+  }
+}
+
+/// 语言选择器。语言名一律用该语言自己的写法（不随界面语言变化），
+/// 这样用户在任何语言下都能认出自己的母语。
+Future<void> showLanguageSheet(
+  BuildContext context,
+  WidgetRef ref,
+  String current,
+) {
+  const List<(String, String)> options = <(String, String)>[
+    ('', 'Follow system'),
+    ('en', 'English'),
+    ('zh_Hant', '繁體中文'),
+  ];
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: ReachlyColors.surface,
+    builder: (BuildContext sheetContext) {
+      return SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const SizedBox(height: 8),
+            for (final (String code, String name) in options)
+              ListTile(
+                title: Text(name, style: const TextStyle(fontSize: 15)),
+                trailing: current == code
+                    ? const Icon(Icons.check_rounded,
+                        size: 20, color: ReachlyColors.primary)
+                    : null,
+                onTap: () {
+                  ref.read(sessionProvider.notifier).setLocaleCode(code);
+                  Navigator.of(sheetContext).pop();
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      );
+    },
+  );
 }

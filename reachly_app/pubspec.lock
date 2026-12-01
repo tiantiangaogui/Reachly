@@ -12,11 +12,10 @@ packages:
   agora_rtc_engine:
     dependency: "direct main"
     description:
-      name: agora_rtc_engine
-      sha256: "153310a2cf92f2d126523795f61548131f3bb29eb05c310db5b01c7f4bc4cbfd"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "6.6.4"
+      path: "../_vendor/agora_rtc_engine"
+      relative: true
+    source: path
+    version: "6.6.4+memfix1"
   args:
     dependency: transitive
     description:
@@ -278,6 +277,11 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "3.1.1"
+  flutter_localizations:
+    dependency: "direct main"
+    description: flutter
+    source: sdk
+    version: "0.0.0"
   flutter_plugin_android_lifecycle:
     dependency: transitive
     description:
@@ -392,6 +396,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.2.2"
+  intl:
+    dependency: "direct main"
+    description:
+      name: intl
+      sha256: "3df61194eb431efc39c4ceba583b95633a403f46c9fd341e550ce0bfa50e9aa5"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.20.2"
   iris_method_channel:
     dependency: transitive
     description:

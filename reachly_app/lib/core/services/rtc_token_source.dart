@@ -86,7 +86,14 @@ class HttpRtcTokenSource implements RtcTokenSource {
         debugPrint('[RTC] token 端点缺少主机名：$endpoint');
         return null;
       }
-      return raw.replace(queryParameters: params);
+      return raw.replace(queryParameters: <String, String>{
+        // 端点自带的查询参数必须保留：托管平台常要求 `?sharecode=…` 之类的
+        // 访问凭证，而 `replace(queryParameters:)` 是**整段替换** ——
+        // 直接换成 params 会把凭证冲掉，服务端只会回一个 403，
+        // 在客户端看起来和"网络抖动"一模一样。
+        ...raw.queryParameters,
+        ...params,
+      });
     }
     if (raw.hasScheme) {
       debugPrint('[RTC] token 端点协议不支持（只支持 http/https）：$endpoint');
@@ -118,7 +125,12 @@ class HttpRtcTokenSource implements RtcTokenSource {
         raw.pathSegments.isEmpty ? const <String>['api', 'agora', 'token'] : raw.pathSegments;
     return base.replace(
       path: '/${segments.join('/')}',
-      queryParameters: params,
+      // 页面自带的查询参数要带过去：Web 站点若挂在带 `sharecode` 的平台域名下，
+      // 取 token 的同域请求同样需要它，否则一律 403。
+      queryParameters: <String, String>{
+        ...base.queryParameters,
+        ...params,
+      },
       // 必须清掉 fragment：`Uri.base` 含当前页面的 hash 路由（本项目是
       // GoRouter 的 `#/today`）。浏览器不会把 hash 发给服务端，功能上无害，
       // 但它会出现在日志、埋点、以及任何检查 URL 的地方 ——

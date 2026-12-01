@@ -228,14 +228,24 @@ void main() {
       }
 
       // 反向：Privacy & Data 必须在，且指向真正带开关的那一页。
-      expect(pageOnly.contains("label: 'Privacy & Data'"), isTrue,
-          reason: '「可被发现」的 opt-out 必须从设置页可达');
+      // 文案已接入多语言（`l10n.settingsPrivacy`）—— 这里断言**键名**，
+      // 不判英文原文，否则一切换语言这条就假红。
+      expect(
+        pageOnly.contains('l10n.settingsPrivacy') ||
+            pageOnly.contains("label: 'Privacy & Data'"),
+        isTrue,
+        reason: '「可被发现」的 opt-out 必须从设置页可达',
+      );
       expect(pageOnly.contains("context.push('/settings/privacy')"), isTrue,
           reason: 'Privacy & Data 必须链到带开关的隐私设置页');
 
       // 作用域自检：取成空串的话上面全是假通过。
-      expect(pageOnly.contains("label: 'Availability'"), isTrue,
-          reason: '作用域取错了：设置首页本该还留着 Availability');
+      expect(
+        pageOnly.contains('l10n.settingsAvailability') ||
+            pageOnly.contains("label: 'Availability'"),
+        isTrue,
+        reason: '作用域取错了：设置首页本该还留着 Availability',
+      );
     });
 
     test('通知设置整页已移除：免打扰开关在任何地方都不再存在', () {

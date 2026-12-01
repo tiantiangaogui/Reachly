@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.1.0+5
+version: 1.1.0+6
 
 environment:
   sdk: ^3.11.4
@@ -46,9 +46,11 @@ dependencies:
   timezone: ^0.11.1
   # vendored 内存修复版（6.6.4+memfix1）：修复 web 端 _viewMap 泄漏 + 事件句柄
   # 泄漏导致的通话白屏，改动清单见 _vendor/agora_rtc_engine/PATCH_NOTES.md。
-  # 与技术团队 1.0.0 一致：用官方 6.6.4（本地 fork 仅为 Web 渲染补丁，
-  # 1.1.0 起不再做 Web 验收，故回到官方版；fork 目录保留在 _vendor 但不再引用）
-  agora_rtc_engine: ^6.6.4
+  # 用本地 fork（6.6.4 + memfix1）：与官方差异**仅在 web 的两个文件**
+  # （`_viewMap` 不释放 → 通话白屏/内存耗尽）。2026-12 恢复 Web 端互通测试，
+  # 因此切回 fork；Android/iOS 代码路径与官方逐字节一致，不影响 1.0.0 的验证。
+  agora_rtc_engine:
+    path: ../_vendor/agora_rtc_engine
   # RTC token server 换 token 用（此前只是传递依赖，显式声明避免被上游移除时断掉）。
   http: ^1.6.0
   # 头像上传到 Cloudinary 用（`MediaType`）。同样是传递依赖显式化 ——
@@ -58,6 +60,9 @@ dependencies:
   image_picker: ^1.2.0
   # Web DOM 类型（Web 视频面 div 注册表用）。此前只是传递依赖，显式声明。
   web: ^1.0.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:
@@ -75,6 +80,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # 多语言：按 l10n.yaml 从 lib/l10n/*.arb 生成 AppL10n
+  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

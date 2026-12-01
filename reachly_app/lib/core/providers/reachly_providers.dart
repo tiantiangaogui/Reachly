@@ -41,6 +41,7 @@ class SessionState {
     this.notifyEnabled = true,
     this.doNotDisturb = true,
     this.discoverable = true,
+    this.localeCode = '',
     this.showCallDiagnostics = false,
     this.activeSlots = const <String>[],
     this.termsVersion = '',
@@ -74,6 +75,9 @@ class SessionState {
 
   /// 是否允许自己出现在 Friends ▸ Online 列表里（默认开，可在设置里关）。
   final bool discoverable;
+
+  /// 界面语言标签（空串 = 跟随系统），如 `zh_Hant` / `es_419`。
+  final String localeCode;
 
   /// 通话页左下角那块文字诊断面板是否显示。**默认关**。
   ///
@@ -142,6 +146,7 @@ class SessionState {
     bool? notifyEnabled,
     bool? doNotDisturb,
     bool? discoverable,
+    String? localeCode,
     bool? showCallDiagnostics,
     List<String>? activeSlots,
     String? termsVersion,
@@ -160,6 +165,7 @@ class SessionState {
       notifyEnabled: notifyEnabled ?? this.notifyEnabled,
       doNotDisturb: doNotDisturb ?? this.doNotDisturb,
       discoverable: discoverable ?? this.discoverable,
+      localeCode: localeCode ?? this.localeCode,
       showCallDiagnostics: showCallDiagnostics ?? this.showCallDiagnostics,
       activeSlots: activeSlots ?? this.activeSlots,
       termsVersion: termsVersion ?? this.termsVersion,
@@ -357,6 +363,7 @@ class SessionNotifier extends Notifier<SessionState> {
       notifyEnabled: _store.notifyEnabled,
       doNotDisturb: _store.doNotDisturb,
       discoverable: _store.discoverable,
+      localeCode: _store.localeCode,
       showCallDiagnostics: _store.showCallDiagnostics,
       activeSlots: ActiveSlots.parse(_store.activeSlots),
       termsVersion: _store.termsVersion,
@@ -490,6 +497,12 @@ class SessionNotifier extends Notifier<SessionState> {
   ///
   /// 只改本地设置是不够的 —— 目录文档里仍写着 `discoverable: true`，
   /// 在下一次心跳之前（最长 2 分钟）别人照样能看到。所以这里同时改写文档。
+  /// 切换界面语言。空串 = 跟随系统。
+  Future<void> setLocaleCode(String value) async {
+    await _store.setLocaleCode(value);
+    state = state.copyWith(localeCode: value);
+  }
+
   Future<void> setDiscoverable(bool value) async {
     await _store.setDiscoverable(value);
     state = state.copyWith(discoverable: value);

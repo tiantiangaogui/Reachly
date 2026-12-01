@@ -84,6 +84,7 @@ class ReachlyStore {
   static const String _kNotifyEnabled = 'reachly.notify_enabled';
   static const String _kDoNotDisturb = 'reachly.do_not_disturb';
   static const String _kDiscoverable = 'reachly.discoverable';
+  static const String _kLocaleCode = 'reachly.locale';
   static const String _kShowCallDiagnostics = 'reachly.show_call_diagnostics';
   static const String _kActiveSlots = 'reachly.active_slots';
   static const String _kReports = 'reachly.reports';
@@ -155,6 +156,10 @@ class ReachlyStore {
   bool get discoverable => _prefs.getBool(_kDiscoverable) ?? true;
   Future<void> setDiscoverable(bool value) =>
       _prefs.setBool(_kDiscoverable, value);
+
+  /// 界面语言：空串表示跟随系统，其余存 `zh_Hant` / `es_419` 这类标签。
+  String get localeCode => _prefs.getString(_kLocaleCode) ?? '';
+  Future<void> setLocaleCode(String value) => _prefs.setString(_kLocaleCode, value);
 
   /// 通话页左下角那块文字诊断面板是否显示。
   ///
@@ -534,6 +539,7 @@ class ReachlyStore {
       _kNotifyEnabled,
       _kDoNotDisturb,
       _kDiscoverable,
+      _kLocaleCode,
       _kShowCallDiagnostics,
       _kActiveSlots,
       // 举报与屏蔽名单也一起清：删号后还留着「你举报过谁」既没有账号

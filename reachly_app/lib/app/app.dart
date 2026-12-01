@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/models/online_user.dart';
 import '../core/providers/reachly_providers.dart';
 import '../features/call/call_overlay.dart';
+import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme/theme.dart';
 
@@ -75,6 +76,16 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
     ));
   }
 
+  /// 把存储的语言标签（`zh_Hant` / `es_419` / `en`）解析成 [Locale]。
+  ///
+  /// 空串返回 null —— MaterialApp 会走系统语言，这是默认行为。
+  Locale? _localeOf(String code) {
+    if (code.isEmpty) return null;
+    final List<String> parts = code.split('_');
+    if (parts.length == 1) return Locale(parts.first);
+    return Locale(parts[0], parts[1]);
+  }
+
   @override
   Widget build(BuildContext context) {
     // 登录成功的那一刻就上线，不必等下一次定时器。
@@ -83,12 +94,21 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
       if (next.signedIn && !(prev?.signedIn ?? false)) _touchPresence();
     });
 
+    // 只关心语言标签：其它会话状态变化（通话、结算…）不该重建整个 App。
+    final String localeCode = ref.watch(
+      sessionProvider.select((SessionState s) => s.localeCode),
+    );
+
     return MaterialApp.router(
       title: 'Reachly',
       debugShowCheckedModeBanner: false,
       theme: ReachlyTheme.light(),
       darkTheme: ReachlyTheme.dark(),
       themeMode: ThemeMode.system,
+      // 空串 = 跟随系统；否则按 `zh_Hant` / `es_419` 拆成 script / country。
+      locale: _localeOf(localeCode),
+      localizationsDelegates: AppL10n.localizationsDelegates,
+      supportedLocales: AppL10n.supportedLocales,
       routerConfig: createRouter(
         // 守卫要读会话状态；`ProviderScope.containerOf` 在这里可用
         // （ReachlyApp 挂在 ProviderScope 之下）。
