@@ -1465,4 +1465,17 @@ class AppL10nEn extends AppL10n {
   @override
   String get authGeneric =>
       'We could not sign you in just now. Please try again.';
+
+  @override
+  String profileXpToLevel(int xp, int need, int level) {
+    return '$xp / $need XP to Level $level';
+  }
+
+  @override
+  String profileStreakDays(int n) {
+    return '$n days';
+  }
+
+  @override
+  String get profileEmberUnit => 'Ember';
 }

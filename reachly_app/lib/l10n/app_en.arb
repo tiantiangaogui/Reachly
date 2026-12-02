@@ -529,5 +529,28 @@
   "authTooMany": "Too many attempts. Wait a moment and try again.",
   "authNetwork": "No connection. Check your network and try again.",
   "authNotEnabled": "Email sign-in is not enabled for this project.",
-  "authGeneric": "We could not sign you in just now. Please try again."
+  "authGeneric": "We could not sign you in just now. Please try again.",
+  "@profileXpToLevel": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@profileStreakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileXpToLevel": "{xp} / {need} XP to Level {level}",
+  "profileStreakDays": "{n} days",
+  "profileEmberUnit": "Ember"
 }

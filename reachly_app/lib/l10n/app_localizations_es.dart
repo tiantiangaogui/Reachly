@@ -1476,4 +1476,17 @@ class AppL10nEs extends AppL10n {
   @override
   String get authGeneric =>
       'No pudimos iniciar sesión ahora. Inténtalo de nuevo.';
+
+  @override
+  String profileXpToLevel(int xp, int need, int level) {
+    return '$xp / $need XP para el nivel $level';
+  }
+
+  @override
+  String profileStreakDays(int n) {
+    return '$n días';
+  }
+
+  @override
+  String get profileEmberUnit => 'Ember';
 }

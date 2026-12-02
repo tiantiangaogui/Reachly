@@ -167,7 +167,10 @@ class _Body extends ConsumerWidget {
                       ),
                       SizedBox(height: 6),
                       Text(
-                        '${data.xpWithinLevel} / ${data.xpForNextLevel} XP to Level ${level + 1}',
+                        AppL10n.of(context).profileXpToLevel(
+                            data.xpWithinLevel,
+                            data.xpForNextLevel,
+                            level + 1),
                         style: TextStyle(
                           fontSize: 11,
                           color: ReachlyColors.inkTertiary,
@@ -321,7 +324,7 @@ class _Body extends ConsumerWidget {
               SizedBox(width: 12),
               Expanded(
                 child: _StatCell(
-                  value: '${data.stats.streakDays} days',
+                  value: AppL10n.of(context).profileStreakDays(data.stats.streakDays),
                   label: AppL10n.of(context).profileStreak,
                 ),
               ),

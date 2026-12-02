@@ -1404,6 +1404,19 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get authGeneric => '目前無法登入，請再試一次。';
+
+  @override
+  String profileXpToLevel(int xp, int need, int level) {
+    return '$xp / $need XP 到等級 $level';
+  }
+
+  @override
+  String profileStreakDays(int n) {
+    return '$n 天';
+  }
+
+  @override
+  String get profileEmberUnit => 'Ember';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2806,4 +2819,17 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get authGeneric => '目前無法登入，請再試一次。';
+
+  @override
+  String profileXpToLevel(int xp, int need, int level) {
+    return '$xp / $need XP 到等級 $level';
+  }
+
+  @override
+  String profileStreakDays(int n) {
+    return '$n 天';
+  }
+
+  @override
+  String get profileEmberUnit => 'Ember';
 }

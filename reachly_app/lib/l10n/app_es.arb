@@ -457,5 +457,8 @@
   "authTooMany": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
   "authNetwork": "Sin conexión. Revisa tu red e inténtalo de nuevo.",
   "authNotEnabled": "El inicio de sesión con correo no está activado en este proyecto.",
-  "authGeneric": "No pudimos iniciar sesión ahora. Inténtalo de nuevo."
+  "authGeneric": "No pudimos iniciar sesión ahora. Inténtalo de nuevo.",
+  "profileXpToLevel": "{xp} / {need} XP para el nivel {level}",
+  "profileStreakDays": "{n} días",
+  "profileEmberUnit": "Ember"
 }

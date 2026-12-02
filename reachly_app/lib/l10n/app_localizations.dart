@@ -7,6 +7,8 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
@@ -96,6 +98,8 @@ abstract class AppL10n {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('es'),
+    Locale('fr'),
+    Locale('pt'),
     Locale('zh'),
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
@@ -2847,6 +2851,24 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'We could not sign you in just now. Please try again.'**
   String get authGeneric;
+
+  /// No description provided for @profileXpToLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} / {need} XP to Level {level}'**
+  String profileXpToLevel(int xp, int need, int level);
+
+  /// No description provided for @profileStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String profileStreakDays(int n);
+
+  /// No description provided for @profileEmberUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember'**
+  String get profileEmberUnit;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
@@ -2859,7 +2881,7 @@ class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'zh'].contains(locale.languageCode);
+      <String>['en', 'es', 'fr', 'pt', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppL10nDelegate old) => false;
@@ -2884,6 +2906,10 @@ AppL10n lookupAppL10n(Locale locale) {
       return AppL10nEn();
     case 'es':
       return AppL10nEs();
+    case 'fr':
+      return AppL10nFr();
+    case 'pt':
+      return AppL10nPt();
     case 'zh':
       return AppL10nZh();
   }

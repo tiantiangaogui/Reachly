@@ -457,5 +457,8 @@
   "authTooMany": "嘗試次數太多，請稍候再試。",
   "authNetwork": "沒有連線，請檢查網路後再試。",
   "authNotEnabled": "此專案未啟用電子郵件登入。",
-  "authGeneric": "目前無法登入，請再試一次。"
+  "authGeneric": "目前無法登入，請再試一次。",
+  "profileXpToLevel": "{xp} / {need} XP 到等級 {level}",
+  "profileStreakDays": "{n} 天",
+  "profileEmberUnit": "Ember"
 }

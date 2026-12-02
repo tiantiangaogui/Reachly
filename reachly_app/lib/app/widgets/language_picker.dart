@@ -28,6 +28,8 @@ const List<LanguageOption> kLanguageOptions = <LanguageOption>[
   LanguageOption('en', 'English'),
   LanguageOption('zh_Hant', '繁體中文'),
   LanguageOption('es', 'Español (LatAm)'),
+  LanguageOption('pt', 'Português (Brasil)'),
+  LanguageOption('fr', 'Français'),
 ];
 
 /// 语言代码 → 展示名。空串表示跟随系统（这一项要本地化，其余用各自母语写法）。
@@ -55,8 +57,12 @@ Future<void> showLanguageSheet(
             const SizedBox(height: 8),
             for (final LanguageOption option in kLanguageOptions)
               ListTile(
-                title: Text(option.label,
-                    style: const TextStyle(fontSize: 15)),
+                title: Text(
+                  option.code.isEmpty
+                      ? AppL10n.of(sheetContext).settingsLanguageSystem
+                      : option.label,
+                  style: const TextStyle(fontSize: 15),
+                ),
                 trailing: current == option.code
                     ? const Icon(Icons.check_rounded,
                         size: 20, color: ReachlyColors.primary)
