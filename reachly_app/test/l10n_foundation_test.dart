@@ -42,7 +42,7 @@ void main() {
     // 11 个目标语种：en, zh_Hant, es_419, pt_BR, fr, de, it, ja, ko, vi, tr, hi
     final List<String> codes =
         AppL10n.supportedLocales.map((Locale l) => l.languageCode).toList();
-    for (final String required in <String>['en', 'zh']) {
+    for (final String required in <String>['en', 'zh', 'es']) {
       expect(codes, contains(required));
     }
   });

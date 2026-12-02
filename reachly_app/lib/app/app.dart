@@ -109,14 +109,21 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
       locale: _localeOf(localeCode),
       localizationsDelegates: AppL10n.localizationsDelegates,
       supportedLocales: AppL10n.supportedLocales,
-      // 目前**只支持 en 与繁體中文**：
-      //   · 系统是中文（任何地区）→ 繁體
-      //   · 系统是其它语言（含我们还没做的 9 个语种）→ 回落英文
-      // 不用 Flutter 的默认解析（它会拿 supportedLocales 的第一项兜底，
-      // 而 `zh` 是基础语言，会把 zh-Hans 也吸过来显示成繁体）。
-      localeResolutionCallback: (Locale? system, Iterable<Locale> supported) {
-        if (system != null && system.languageCode == 'zh') {
+      // 目前支持 en / 繁體中文 / Español 等：系统语言不在列表里就回落英文。
+      //
+      // ⚠️ 这个回调**在显式设置 locale 之后也会被调用**（第一个参数是我们
+      // 传进去的 locale，不是系统语言）。早先的写法无脑 `return en`，结果
+      // 「设置里选西语、界面还是英文」—— 手动选择必须优先于回落规则。
+      localeResolutionCallback: (Locale? requested, Iterable<Locale> supported) {
+        if (requested == null) return const Locale('en');
+        // 中文一律走繁体（本项目不提供简体）
+        if (requested.languageCode == 'zh') {
           return const Locale('zh', 'Hant');
+        }
+        for (final Locale candidate in supported) {
+          if (candidate.languageCode == requested.languageCode) {
+            return candidate;
+          }
         }
         return const Locale('en');
       },

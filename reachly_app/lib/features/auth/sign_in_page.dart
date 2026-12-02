@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../app/widgets/flame_logo.dart';
+import '../../app/widgets/language_picker.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/services/apple_auth.dart';
@@ -224,7 +225,24 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                           _EmailTestEntry(
                               onTap: _busy ? null : _signInWithEmail),
                         ],
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 6),
+                        // 登录前就得能切语言：进不去设置的人，也不能被卡在这里。
+                        TextButton.icon(
+                          onPressed: () => showLanguageSheet(
+                              context,
+                              ref,
+                              ref.read(sessionProvider).localeCode),
+                          icon: const Icon(Icons.translate_rounded, size: 16),
+                          label: Text(
+                            languageLabel(AppL10n.of(context),
+                                ref.watch(sessionProvider).localeCode),
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                          style: TextButton.styleFrom(
+                            foregroundColor: ReachlyColors.inkTertiary,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                       ],
                     ),
                   ),
