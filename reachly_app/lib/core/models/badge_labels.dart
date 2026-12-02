@@ -62,5 +62,6 @@ String achievementCategoryOf(AppL10n l10n, String raw) => switch (raw) {
       'Deep' => l10n.catDeep,
       'Bond' => l10n.catBond,
       'Social' => l10n.catSocial,
+      'Moments' => l10n.catMoments,
       _ => raw,
     };

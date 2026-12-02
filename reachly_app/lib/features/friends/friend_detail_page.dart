@@ -6,6 +6,7 @@ import '../../app/route_params.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/friend.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/repository/reachly_store.dart';
@@ -27,21 +28,21 @@ class FriendDetailPage extends ConsumerWidget {
       backgroundColor: ReachlyColors.background,
       body: SafeArea(
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: "Couldn't load this friend",
+            title: AppL10n.of(context).friendLoadError,
             subtitle: 'Try again in a moment.',
           ),
           data: (data) {
             final Friend? friend = data.friendById(friendId);
             if (friend == null) {
-              return const EmptyState(
+              return EmptyState(
                 icon: Icons.person_off_outlined,
                 title: 'This friend is no longer here',
-                subtitle: 'They may have removed you.',
+                subtitle: AppL10n.of(context).friendMaybeRemoved,
               );
             }
             return _Body(data: data, friend: friend);
@@ -84,10 +85,10 @@ class _Body extends ConsumerWidget {
         children: [
           CircleIconButton(
             icon: Icons.arrow_back,
-            semanticLabel: 'Back',
+            semanticLabel: AppL10n.of(context).commonBack,
             onTap: () => context.pop(),
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
           Center(
             child: Column(
               children: [
@@ -97,21 +98,21 @@ class _Body extends ConsumerWidget {
                   borderColor: bondColor,
                   borderWidth: 3,
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Text(
                   friend.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     color: ReachlyColors.ink,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 BondBadge(label: friend.bondLabel, color: bondColor),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 Text(
                   friend.statusLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkTertiary,
                   ),
@@ -119,7 +120,7 @@ class _Body extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24),
           ReachlyCard(
             radius: ReachlyRadius.lg,
             padding: const EdgeInsets.all(ReachlySpacing.xl),
@@ -129,8 +130,8 @@ class _Body extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Bond progress',
+                    Text(
+                      AppL10n.of(context).friendBondProgress,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -141,9 +142,9 @@ class _Body extends ConsumerWidget {
                       // 用 `remaining` 判满级，而不是「下一档门槛是否为 0」——
                       // 后者是个间接判据，改门槛时会悄悄失效。
                       remaining == 0
-                          ? 'Max level'
+                          ? AppL10n.of(context).friendMaxLevel
                           : '$callsWith / $nextTierCalls calls',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: ReachlyColors.inkSecondary,
@@ -151,16 +152,16 @@ class _Body extends ConsumerWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 GradientBar(progress: bondProgress, gradient: LinearGradient(
                   colors: [bondColor.withValues(alpha: 0.6), bondColor],
                 ), height: 6),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Text(
                   remaining == 0
                       ? 'You have built the strongest kind of bond.'
                       : '$remaining more calls to reach the next bond level.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkSecondary,
                   ),
@@ -168,36 +169,36 @@ class _Body extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: _StatTile(
                   value: '$callsWith',
-                  label: 'Calls together',
+                  label: AppL10n.of(context).friendCallsTogether,
                   icon: Icons.videocam_rounded,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: _StatTile(
                   value: friend.lastCallAt == null
                       ? '—'
                       : _daysLabel(friend.daysSinceLastCall(DateTime.now())),
-                  label: 'Last call',
+                  label: AppL10n.of(context).friendLastCall,
                   icon: Icons.schedule_rounded,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          const SectionLabel('Recent calls'),
-          const SizedBox(height: 12),
+          SizedBox(height: 24),
+          SectionLabel(AppL10n.of(context).friendRecentCalls),
+          SizedBox(height: 12),
           if (history.isEmpty)
-            const ReachlyCard(
+            ReachlyCard(
               padding: EdgeInsets.all(20),
               child: Text(
-                'No calls yet. Be the first to reach out.',
+                AppL10n.of(context).friendNoCalls,
                 style: TextStyle(
                   fontSize: 14,
                   color: ReachlyColors.inkSecondary,
@@ -213,15 +214,15 @@ class _Body extends ConsumerWidget {
                   for (int i = 0; i < history.length; i++) ...[
                     _HistoryRow(entry: history[i]),
                     if (i < history.length - 1)
-                      const Divider(height: 1, color: ReachlyColors.stroke),
+                      Divider(height: 1, color: ReachlyColors.stroke),
                   ],
                 ],
               ),
             ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24),
           PrimaryButton(
             label: friend.isCallable
-                ? 'Start a call'
+                ? AppL10n.of(context).friendStartCall
                 : '${friend.name} is offline',
             icon: Icons.videocam_rounded,
             onPressed: friend.isCallable
@@ -229,20 +230,20 @@ class _Body extends ConsumerWidget {
                     .push(AppRoutes.callSetup('friend:${friend.id}'))
                 : null,
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: SecondaryButton(
-                  label: 'Invite to Reachly',
+                  label: AppL10n.of(context).friendInvite,
                   onPressed: () =>
                       context.push('/friends/add', extra: 'invite:${friend.id}'),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: SecondaryButton(
-                  label: 'Report',
+                  label: AppL10n.of(context).friendReport,
                   // 名字给页面拼标题用，id 给屏蔽名单用 —— 拦截按 uid 比对，
                   // 少传 id 的话「已拉黑」就只是个写着玩的开关。
                   onPressed: () => context.push(
@@ -284,20 +285,20 @@ class _StatTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, size: 18, color: ReachlyColors.primary),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: ReachlyColors.ink,
               fontFeatures: [FontFeature.tabularFigures()],
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               color: ReachlyColors.inkTertiary,
             ),
@@ -322,7 +323,7 @@ class _HistoryRow extends StatelessWidget {
           Container(
             width: 34,
             height: 34,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: ReachlyColors.primarySoft,
               shape: BoxShape.circle,
             ),
@@ -334,11 +335,11 @@ class _HistoryRow extends StatelessWidget {
               color: ReachlyColors.primary,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Text(
               entry.timeLabel,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 color: ReachlyColors.ink,
               ),
@@ -346,7 +347,7 @@ class _HistoryRow extends StatelessWidget {
           ),
           Text(
             entry.durationLabel,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: ReachlyColors.inkSecondary,

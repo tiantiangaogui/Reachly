@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import '../models/call_record.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
@@ -298,3 +299,19 @@ class QuestJudge {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 }
+
+
+/// 判定步骤的展示名：模型里存英文原文（判据用），展示时再翻。
+/// 不做字符串匹配之外的耦合 —— 改判据文案时记得同步这里。
+String judgeLabelOf(AppL10n l10n, String raw) => switch (raw) {
+      'Both stayed' => l10n.judgeBothStayed,
+      'Call connected' => l10n.judgeCallConnected,
+      'Camera on' => l10n.judgeCameraOn,
+      'Connection quality' => l10n.judgeConnectionQuality,
+      'Daily limit' => l10n.judgeDailyLimit,
+      'Right person' => l10n.judgeRightPerson,
+      'Time accumulated' => l10n.judgeTimeAccumulated,
+      'Long enough' => l10n.judgeLongEnough,
+      'Connection too unstable to count' => l10n.judgeUnstable,
+      _ => raw,
+    };

@@ -199,7 +199,7 @@ GoRouter createRouter({ProviderContainer? container}) {
       // 好友
       GoRoute(
         path: '/friends/add',
-        builder: (context, state) => const AddFriendPage(),
+        builder: (context, state) => AddFriendPage(),
       ),
       GoRoute(
         path: '/friends/detail',
@@ -214,7 +214,7 @@ GoRouter createRouter({ProviderContainer? container}) {
       // 任务
       GoRoute(
         path: '/quests',
-        builder: (context, state) => const QuestBoardPage(),
+        builder: (context, state) => QuestBoardPage(),
       ),
 
       // 通话
@@ -246,7 +246,7 @@ GoRouter createRouter({ProviderContainer? container}) {
       ),
       GoRoute(
         path: '/call/summary',
-        builder: (context, state) => const CallSummaryPage(),
+        builder: (context, state) => CallSummaryPage(),
       ),
 
       // 奖励

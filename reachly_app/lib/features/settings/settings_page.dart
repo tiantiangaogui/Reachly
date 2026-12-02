@@ -395,7 +395,7 @@ class AvailabilitySettingsPage extends ConsumerWidget {
                       'lateNights' => Icons.bedtime_rounded,
                       _ => Icons.weekend_rounded,
                     },
-                    label: _slotTitle(ActiveSlots.all[i]),
+                    label: _slotTitle(AppL10n.of(context), ActiveSlots.all[i]),
                     subtitle: ActiveSlots.hints[ActiveSlots.all[i]] ?? '',
                     value: mine.contains(ActiveSlots.all[i]),
                     onChanged: (bool on) => _toggle(ref, mine, ActiveSlots.all[i], on),
@@ -438,8 +438,8 @@ class AvailabilitySettingsPage extends ConsumerWidget {
     );
   }
 
-  static String _slotTitle(String slot) {
-    final String label = ActiveSlots.labels[slot] ?? slot;
+  static String _slotTitle(AppL10n l10n, String slot) {
+    final String label = slotLabelOf(l10n, slot, ActiveSlots.labels[slot] ?? slot);
     return label[0].toUpperCase() + label.substring(1);
   }
 

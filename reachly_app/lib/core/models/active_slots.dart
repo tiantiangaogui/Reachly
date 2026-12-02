@@ -19,6 +19,10 @@
 /// ```
 ///
 /// `users/{uid}` 是仅本人可读的，好友拿不到，所以只能走共享的关系文档。
+library;
+
+import '../../l10n/app_localizations.dart';
+
 class ActiveSlots {
   const ActiveSlots._();
 
@@ -117,3 +121,13 @@ class ActiveSlots {
     return '${names.sublist(0, names.length - 1).join(', ')} & ${names.last}';
   }
 }
+
+
+/// 时段展示名。数据里存的是 id 与英文区间，展示时按语言取。
+String slotLabelOf(AppL10n l10n, String id, String fallback) => switch (id) {
+      'mornings' => l10n.slotMornings,
+      'afternoons' => l10n.slotAfternoons,
+      'evenings' => l10n.slotEvenings,
+      'weekends' => l10n.slotWeekends,
+      _ => fallback,
+    };

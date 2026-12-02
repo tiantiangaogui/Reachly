@@ -25,13 +25,13 @@ class QuestBoardPage extends ConsumerWidget {
       backgroundColor: ReachlyColors.background,
       body: SafeArea(
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
             title: "Couldn't load quests",
-            subtitle: 'Check your connection and try again.',
+            subtitle: AppL10n.of(context).friendsConnError,
           ),
           data: (data) => _Body(data: data),
         ),
@@ -62,12 +62,12 @@ class _Body extends StatelessWidget {
             children: [
               CircleIconButton(
                 icon: Icons.arrow_back,
-                semanticLabel: 'Back',
+                semanticLabel: AppL10n.of(context).commonBack,
                 onTap: () => context.pop(),
               ),
-              const SizedBox(width: 12),
-              const Text(
-                'Quests',
+              SizedBox(width: 12),
+              Text(
+                AppL10n.of(context).questsTitle,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -76,23 +76,23 @@ class _Body extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 22),
-          const SectionLabel('Today'),
-          const SizedBox(height: 12),
+          SizedBox(height: 22),
+          SectionLabel(AppL10n.of(context).questsToday),
+          SizedBox(height: 12),
           if (main != null) _MainQuestTile(quest: main, data: data),
           for (final Quest q in sides)
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: _SideQuestTile(quest: q, data: data),
             ),
-          const SizedBox(height: 26),
+          SizedBox(height: 26),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const SectionLabel('This week'),
+              SectionLabel(AppL10n.of(context).questsThisWeek),
               Text(
                 '${data.weeklyCompleted} / ${weekly.length} done',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: ReachlyColors.inkTertiary,
@@ -100,7 +100,7 @@ class _Body extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           for (int i = 0; i < weekly.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -110,16 +110,16 @@ class _Body extends StatelessWidget {
                 showReroll: i == 0,
               ),
             ),
-          const SizedBox(height: 14),
-          const SectionLabel('Monthly challenge'),
-          const SizedBox(height: 12),
+          SizedBox(height: 14),
+          SectionLabel(AppL10n.of(context).questsMonthlyChallenge),
+          SizedBox(height: 12),
           if (monthly != null)
             _MonthlyTile(quest: monthly, data: data)
           else
-            const ReachlyCard(
+            ReachlyCard(
               padding: EdgeInsets.all(20),
               child: Text(
-                'No monthly challenge yet.',
+                AppL10n.of(context).questsNoMonthly,
                 style: TextStyle(
                   fontSize: 14,
                   color: ReachlyColors.inkSecondary,
@@ -162,7 +162,7 @@ class _MainQuestTile extends StatelessWidget {
               color: done ? ReachlyColors.secondary : ReachlyColors.primary,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,31 +176,31 @@ class _MainQuestTile extends StatelessWidget {
                     decoration: done ? TextDecoration.lineThrough : null,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   quest.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkSecondary,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Row(
                   children: [
                     Text(
                       '+${quest.rewardEmber} Ember',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: ReachlyColors.amber,
                       ),
                     ),
-                    const Text(' · ',
+                    Text(' · ',
                         style: TextStyle(
                             fontSize: 12, color: ReachlyColors.inkTertiary)),
                     Text(
                       '+${quest.rewardXp} XP',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: ReachlyColors.inkSecondary,
@@ -211,7 +211,7 @@ class _MainQuestTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           if (!done)
             SizedBox(
               height: 36,
@@ -227,7 +227,7 @@ class _MainQuestTile extends StatelessWidget {
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                     child: Text(
                       AppL10n.of(context).callNow,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -238,7 +238,7 @@ class _MainQuestTile extends StatelessWidget {
               ),
             )
           else
-            const Icon(Icons.check_circle_rounded,
+            Icon(Icons.check_circle_rounded,
                 color: ReachlyColors.secondary, size: 26),
         ],
       ),
@@ -274,14 +274,14 @@ class _SideQuestTile extends StatelessWidget {
               color: done ? ReachlyColors.secondary : ReachlyColors.primary,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   quest.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: ReachlyColors.ink,
@@ -289,7 +289,7 @@ class _SideQuestTile extends StatelessWidget {
                 ),
                 Text(
                   quest.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkSecondary,
                   ),
@@ -301,7 +301,7 @@ class _SideQuestTile extends StatelessWidget {
             progress: done ? 1 : 0,
             color: done ? ReachlyColors.secondary : ReachlyColors.primary,
             label: done ? '1/1' : '0/1',
-            labelStyle: const TextStyle(
+            labelStyle: TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w700,
               color: ReachlyColors.ink,
@@ -347,7 +347,7 @@ class _WeeklyQuestTile extends StatelessWidget {
               color: done ? ReachlyColors.secondary : ReachlyColors.inkTertiary,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -378,12 +378,12 @@ class _WeeklyQuestTile extends StatelessWidget {
                 ),
                 Text(
                   quest.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 GradientBar(
                   progress: done ? 1 : 0,
                   color: done ? ReachlyColors.secondary : ReachlyColors.primary,
@@ -392,19 +392,19 @@ class _WeeklyQuestTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
                 '+${quest.rewardEmber}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.amber,
                 ),
               ),
-              const Text(
+              Text(
                 'Ember',
                 style: TextStyle(
                   fontSize: 10,
@@ -449,22 +449,22 @@ class _MonthlyTile extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: ReachlyColors.primarySoft,
                   shape: BoxShape.circle,
                 ),
-                child: const Center(
+                child: Center(
                   child: Text('🤝', style: TextStyle(fontSize: 24)),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       quest.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: ReachlyColors.ink,
@@ -474,7 +474,7 @@ class _MonthlyTile extends StatelessWidget {
                       rule?.isDuration == true
                           ? '$target min of calls this month'
                           : quest.description,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: ReachlyColors.inkSecondary,
                       ),
@@ -488,7 +488,7 @@ class _MonthlyTile extends StatelessWidget {
                   Text.rich(
                     TextSpan(
                       text: '$current',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: ReachlyColors.ink,
@@ -497,7 +497,7 @@ class _MonthlyTile extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: '/$target',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w400,
                             color: ReachlyColors.inkTertiary,
@@ -506,7 +506,7 @@ class _MonthlyTile extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Text(
+                  Text(
                     'min',
                     style: TextStyle(
                       fontSize: 12,
@@ -517,21 +517,21 @@ class _MonthlyTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           GradientBar(
             progress: progress,
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [ReachlyColors.flameStart, ReachlyColors.primary],
             ),
             height: 8,
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 '+${quest.rewardEmber} Ember · +${quest.rewardXp} XP',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: ReachlyColors.amber,
@@ -539,7 +539,7 @@ class _MonthlyTile extends StatelessWidget {
               ),
               Text(
                 '$daysLeft days left',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   color: ReachlyColors.inkTertiary,
                 ),

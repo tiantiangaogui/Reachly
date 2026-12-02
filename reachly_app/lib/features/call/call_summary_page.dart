@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
+import '../../core/utils/quest_judge.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/call_record.dart';
 import '../../core/providers/reachly_providers.dart';
 
@@ -32,8 +34,8 @@ class CallSummaryPage extends ConsumerWidget {
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: const [
-                SizedBox(
+              children: [
+                const SizedBox(
                   width: 26,
                   height: 26,
                   child: CircularProgressIndicator(
@@ -43,7 +45,7 @@ class CallSummaryPage extends ConsumerWidget {
                 ),
                 SizedBox(height: 16),
                 Text(
-                  'Working out your results…',
+                  AppL10n.of(context).summaryWorking,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -72,15 +74,15 @@ class CallSummaryPage extends ConsumerWidget {
             padding: const EdgeInsets.all(ReachlySpacing.page),
             child: Column(
               children: [
-                const Spacer(),
-                const EmptyState(
+                Spacer(),
+                EmptyState(
                   icon: Icons.call_end_rounded,
-                  title: 'Call ended',
-                  subtitle: "We couldn't work out the results for this call.",
+                  title: AppL10n.of(context).summaryCallEnded,
+                  subtitle: AppL10n.of(context).summaryNoResult,
                 ),
-                const Spacer(),
+                Spacer(),
                 SecondaryButton(
-                  label: 'Back to Today',
+                  label: AppL10n.of(context).rewardBackToToday,
                   onPressed: () {
                     ref.read(callEndPhaseProvider.notifier).reset();
                     context.go('/today');
@@ -101,13 +103,13 @@ class CallSummaryPage extends ConsumerWidget {
             padding: const EdgeInsets.all(ReachlySpacing.page),
             child: Column(
               children: [
-                const Spacer(),
-                const EmptyState(
+                Spacer(),
+                EmptyState(
                   icon: Icons.history_toggle_off_rounded,
-                  title: 'No call to review',
-                  subtitle: 'Your last call summary is no longer available.',
+                  title: AppL10n.of(context).summaryNoCall,
+                  subtitle: AppL10n.of(context).summaryUnavailable,
                 ),
-                const Spacer(),
+                Spacer(),
                 SecondaryButton(
                   label: 'Back to Today',
                   onPressed: () => context.go('/today'),
@@ -130,7 +132,7 @@ class CallSummaryPage extends ConsumerWidget {
               ReachlySpacing.page, 24, ReachlySpacing.page, 24),
           child: Column(
             children: [
-              const Text(
+              Text(
                 'Call ended',
                 style: TextStyle(
                   fontSize: 15,
@@ -138,10 +140,10 @@ class CallSummaryPage extends ConsumerWidget {
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 j.timerLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 60,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.ink,
@@ -149,58 +151,58 @@ class CallSummaryPage extends ConsumerWidget {
                   fontFeatures: [FontFeature.tabularFigures()],
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               Wrap(
                 spacing: 12,
                 runSpacing: 8,
                 alignment: WrapAlignment.center,
                 children: [
-                  if (j.bothStayed) const _QualityChip.good('You both stayed'),
-                  if (j.connectionGreat) const _QualityChip.neutral('Great connection'),
-                  if (!j.connectionGreat) const _QualityChip.warn('Shaky connection'),
+                  if (j.bothStayed) _QualityChip.good(AppL10n.of(context).summaryBothStayed),
+                  if (j.connectionGreat) _QualityChip.neutral(AppL10n.of(context).summaryGreatConnection),
+                  if (!j.connectionGreat) _QualityChip.warn(AppL10n.of(context).summaryShaky),
                 ],
               ),
-              const SizedBox(height: 28),
+              SizedBox(height: 28),
               if (success)
                 FloatUp(
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
+                      gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [Color(0xFFE4F0D9), Color(0xFFF0FAE8)],
                       ),
                       borderRadius: BorderRadius.circular(ReachlyRadius.lg),
-                      border: Border.all(color: const Color(0xFFC8E6C0), width: 1.5),
+                      border: Border.all(color: Color(0xFFC8E6C0), width: 1.5),
                     ),
                     child: Column(
                       children: [
                         Container(
                           width: 56,
                           height: 56,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: ReachlyColors.secondary,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.check_rounded,
+                          child: Icon(Icons.check_rounded,
                               size: 28, color: Colors.white),
                         ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Quest completed!',
+                        SizedBox(height: 12),
+                        Text(
+                          AppL10n.of(context).summaryQuestCompleted,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: Color(0xFF3E7A3E),
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           '${result.reward.questTitle} with ${j.friendName} — ${j.durationLabel}',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             color: ReachlyColors.inkSecondary,
                           ),
@@ -215,7 +217,7 @@ class CallSummaryPage extends ConsumerWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF7EE),
+                      color: Color(0xFFFFF7EE),
                       borderRadius: BorderRadius.circular(ReachlyRadius.lg),
                       border: Border.all(color: ReachlyColors.primarySoft, width: 1.5),
                     ),
@@ -224,27 +226,27 @@ class CallSummaryPage extends ConsumerWidget {
                         Container(
                           width: 56,
                           height: 56,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: ReachlyColors.amber,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.timer_outlined,
+                          child: Icon(Icons.timer_outlined,
                               size: 28, color: Colors.white),
                         ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Almost there!',
+                        SizedBox(height: 12),
+                        Text(
+                          AppL10n.of(context).summaryAlmost,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: ReachlyColors.amber,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           j.failReason,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             color: ReachlyColors.inkSecondary,
                           ),
@@ -253,36 +255,36 @@ class CallSummaryPage extends ConsumerWidget {
                     ),
                   ),
                 ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               ReachlyCard(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    _DetailRow(label: 'With', value: j.friendName),
-                    const Divider(height: 17, color: ReachlyColors.stroke),
-                    _DetailRow(label: 'Duration', value: j.durationLabel),
-                    const Divider(height: 17, color: ReachlyColors.stroke),
+                    _DetailRow(label: AppL10n.of(context).summaryWith, value: j.friendName),
+                    Divider(height: 17, color: ReachlyColors.stroke),
+                    _DetailRow(label: AppL10n.of(context).summaryDuration, value: j.durationLabel),
+                    Divider(height: 17, color: ReachlyColors.stroke),
                     _DetailRow(
-                      label: 'Type',
+                      label: AppL10n.of(context).summaryType,
                       value: j.mediaType == CallMediaType.video
-                          ? 'Video call'
-                          : 'Voice call',
+                          ? AppL10n.of(context).callsVideo
+                          : AppL10n.of(context).callsVoice,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               _JudgementBreakdown(judgement: j),
-              const SizedBox(height: 28),
+              SizedBox(height: 28),
               if (success) ...[
                 PrimaryButton(
-                  label: 'View reward 🎉',
+                  label: AppL10n.of(context).summaryViewReward,
                   onPressed: () => context.pushReplacement('/reward'),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
               ],
               SecondaryButton(
-                label: 'Done',
+                label: AppL10n.of(context).summaryDone,
                 onPressed: () => context.go('/today'),
               ),
             ],
@@ -306,14 +308,14 @@ class _DetailRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             color: ReachlyColors.inkSecondary,
           ),
         ),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: ReachlyColors.ink,
@@ -337,8 +339,8 @@ class _JudgementBreakdown extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionLabel('Quest check'),
-          const SizedBox(height: 12),
+          SectionLabel(AppL10n.of(context).summaryQuestCheck),
+          SizedBox(height: 12),
           for (final JudgementStep step in judgement.steps)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -354,13 +356,13 @@ class _JudgementBreakdown extends StatelessWidget {
                         ? ReachlyColors.secondary
                         : ReachlyColors.inkTertiary,
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          step.label,
+                          judgeLabelOf(AppL10n.of(context), step.label),
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -372,7 +374,7 @@ class _JudgementBreakdown extends StatelessWidget {
                         if (step.detail.isNotEmpty)
                           Text(
                             step.detail,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               color: ReachlyColors.inkTertiary,
                             ),
@@ -395,8 +397,8 @@ class _QualityChip extends StatelessWidget {
         foreground = ReachlyColors.secondary,
         icon = Icons.check_rounded;
 
-  const _QualityChip.neutral(this.text)
-      : background = const Color(0x1AE6E0D8),
+  _QualityChip.neutral(this.text)
+      : background = Color(0x1AE6E0D8),
         foreground = ReachlyColors.inkSecondary,
         icon = null;
 
@@ -423,7 +425,7 @@ class _QualityChip extends StatelessWidget {
         children: [
           if (icon != null) ...[
             Icon(icon, size: 14, color: foreground),
-            const SizedBox(width: 6),
+            SizedBox(width: 6),
           ],
           Text(
             text,

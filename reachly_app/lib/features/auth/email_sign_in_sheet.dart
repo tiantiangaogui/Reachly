@@ -95,7 +95,7 @@ class _EmailSignInSheetState extends State<_EmailSignInSheet> {
     final bool alreadyExists =
         outcome.message.contains('already registered');
     setState(() {
-      _error = outcome.message;
+      _error = _authMessage(AppL10n.of(context), outcome.message);
       if (alreadyExists && _register) _register = false;
     });
   }
@@ -326,3 +326,20 @@ class _Field extends StatelessWidget {
     );
   }
 }
+
+
+/// 服务层只返回英文文案（`email_auth._messageFor`），展示前按文案映射。
+/// 不改成错误码是有意的：服务层的文案已经写明「该怎么办」，改动面最小。
+String _authMessage(AppL10n l10n, String raw) => switch (raw) {
+      'That email already has an account. Try signing in instead.' =>
+        l10n.authAlreadyHasAccount,
+      'Use at least 6 characters for your password.' => l10n.authWeakPassword,
+      "That doesn't look like an email address." => l10n.authInvalidEmail,
+      'Email or password is incorrect.' => l10n.authBadCredential,
+      'This account has been disabled.' => l10n.authDisabled,
+      'Too many attempts. Wait a moment and try again.' => l10n.authTooMany,
+      'No connection. Check your network and try again.' => l10n.authNetwork,
+      'Email sign-in is not enabled for this project.' => l10n.authNotEnabled,
+      'We could not sign you in just now. Please try again.' => l10n.authGeneric,
+      _ => raw,
+    };

@@ -993,6 +993,417 @@ class AppL10nZh extends AppL10n {
   @override
   String get supportEmailBody =>
       '每一封信我們都會讀，通常兩個工作天內回覆。請附上裝置型號與 App 版本，我們能更快幫上忙。';
+
+  @override
+  String get catMoments => '時刻';
+
+  @override
+  String get questsTitle => '任務';
+
+  @override
+  String get questsToday => '今天';
+
+  @override
+  String get questsThisWeek => '本週';
+
+  @override
+  String get questsMonthlyChallenge => '每月挑戰';
+
+  @override
+  String get questsNoMonthly => '目前還沒有每月挑戰。';
+
+  @override
+  String get inviteTitle => '新增好友';
+
+  @override
+  String get inviteAdded => '已加入 —— 對方已在你的好友名單中';
+
+  @override
+  String get inviteCodeCopied => '邀請碼已複製';
+
+  @override
+  String get inviteCopied => '已複製';
+
+  @override
+  String get inviteCopyCode => '複製邀請碼';
+
+  @override
+  String get inviteCopyLink => '複製邀請連結';
+
+  @override
+  String get inviteLinkCopied => '連結已複製';
+
+  @override
+  String get inviteAddFailed => '無法加入對方，請再試一次。';
+
+  @override
+  String inviteCodeLength(int n) {
+    return '邀請碼為 $n 個字元';
+  }
+
+  @override
+  String get inviteShareBody => '把邀請碼分享給對方。對方加你之後，你們就會出現在彼此的好友名單中。';
+
+  @override
+  String get invitePrivacyNote => '邀請碼只會顯示你選擇的名稱，不會透露你的電子郵件或電話號碼。';
+
+  @override
+  String get inviteSignInAgain => '請重新登入才能新增好友';
+
+  @override
+  String get inviteBadCode => '這個邀請碼格式不對';
+
+  @override
+  String get inviteOwnCode => '這是你自己的邀請碼';
+
+  @override
+  String get inviteNoMatch => '沒有這個邀請碼';
+
+  @override
+  String get inviteOrAddByCode => '或輸入邀請碼';
+
+  @override
+  String get summaryNoResult => '這通電話的結果算不出來。';
+
+  @override
+  String get summaryAlmost => '就差一點！';
+
+  @override
+  String get summaryCallEnded => '通話結束';
+
+  @override
+  String get summaryDone => '完成';
+
+  @override
+  String get summaryDuration => '通話時間';
+
+  @override
+  String get summaryGreatConnection => '連線良好';
+
+  @override
+  String get summaryNoCall => '沒有可回顧的通話';
+
+  @override
+  String get summaryQuestCheck => '任務判定';
+
+  @override
+  String get summaryQuestCompleted => '任務完成！';
+
+  @override
+  String get friendLoadError => '無法載入這位好友';
+
+  @override
+  String get friendBondProgress => '關係進度';
+
+  @override
+  String get friendCallsTogether => '一起通話次數';
+
+  @override
+  String get friendInvite => '邀請加入 Reachly';
+
+  @override
+  String get friendLastCall => '上次通話';
+
+  @override
+  String get friendMaxLevel => '最高等級';
+
+  @override
+  String get friendNoCalls => '還沒有通話紀錄。主動打給對方吧。';
+
+  @override
+  String get friendRecentCalls => '最近通話';
+
+  @override
+  String get friendReport => '檢舉';
+
+  @override
+  String get unlockHeader => '成就解鎖';
+
+  @override
+  String get unlockNoBadges => '還沒有徽章';
+
+  @override
+  String get unlockEmptyHint => '完成第一個任務即可解鎖。';
+
+  @override
+  String get unlockRewardEarned => '已獲得獎勵';
+
+  @override
+  String get reportTitle => '檢舉';
+
+  @override
+  String get reportAlsoBlock => '同時封鎖這個人';
+
+  @override
+  String get reportAnonymousNote => '檢舉是匿名的，我們不會告訴對方是誰檢舉的。';
+
+  @override
+  String get reportSubmit => '送出檢舉';
+
+  @override
+  String get reportSubmitting => '送出中…';
+
+  @override
+  String get reportThanks => '謝謝你告訴我們';
+
+  @override
+  String get reportBlockedNote => '對方已被封鎖。他們無法再打電話給你，也不會知道你封鎖了他們。';
+
+  @override
+  String get reportWillNotCall => '對方將無法打電話給你';
+
+  @override
+  String get summaryWorking => '正在整理你的結果…';
+
+  @override
+  String get summaryUnavailable => '上一通電話的摘要已經不在了。';
+
+  @override
+  String get summaryWith => '對象';
+
+  @override
+  String get summaryType => '類型';
+
+  @override
+  String get summaryBothStayed => '你們都待到最後';
+
+  @override
+  String get summaryShaky => '連線不穩';
+
+  @override
+  String get pvCollect => '我們收集什麼';
+
+  @override
+  String get pvNever => '我們絕不做的事';
+
+  @override
+  String get pvWhoHelps => '誰協助我們營運 Reachly';
+
+  @override
+  String get pvControls => '你的控制權';
+
+  @override
+  String get pvFullDocs => '完整文件';
+
+  @override
+  String get pvAccount => '帳號';
+
+  @override
+  String get pvAccountBody => 'Apple 提供的使用者 ID，以及你登入時選擇分享的顯示名稱與電子郵件。';
+
+  @override
+  String get pvProfile => '個人資料';
+
+  @override
+  String get pvProfileBody => '你的顯示名稱、你新增的照片，以及邀請碼。';
+
+  @override
+  String get pvCalls => '通話';
+
+  @override
+  String get pvCallsBody => '你打給誰、什麼時候、講了多久，以及是語音還是視訊 —— 只記錄通話資訊，不記錄內容。';
+
+  @override
+  String get pvProgress => '進度';
+
+  @override
+  String get pvProgressBody => '連續天數、通話總數、分鐘數、徽章、火花與 XP。';
+
+  @override
+  String get pvOnDevice => '在你的裝置上';
+
+  @override
+  String get pvOnDeviceBody => '年齡確認、通知設定與你選的照片只存在本機。';
+
+  @override
+  String get pvNoRecording => '不錄音';
+
+  @override
+  String get pvNoRecordingBody => 'Reachly 無法錄製你的通話，通話的聲音與影像都不會被保存。';
+
+  @override
+  String get pvNoContact => '不上傳通訊錄';
+
+  @override
+  String get pvNoContactBody => '你的通訊錄留在裝置上，Reachly 從不要求存取。';
+
+  @override
+  String get pvNoLocation => '不收集位置';
+
+  @override
+  String get pvNoLocationBody => '我們不收集你所在的地點。';
+
+  @override
+  String get pvNoTracking => '不追蹤';
+
+  @override
+  String get pvNoTrackingBody => '我們不會跨其他 App 或網站追蹤你，也不會把你的資料用於廣告。';
+
+  @override
+  String get pvNoSelling => '不販售資料';
+
+  @override
+  String get pvNoSellingBody => '你的個人資料絕不會被販售，也不會提供給他人的行銷用途。';
+
+  @override
+  String get pvApple => 'Apple';
+
+  @override
+  String get pvAppleBody => '用你的 Apple ID 幫你登入。';
+
+  @override
+  String get pvFirebase => 'Google Firebase';
+
+  @override
+  String get pvFirebaseBody => '儲存你的帳號、通話資訊與進度（伺服器在美國）。';
+
+  @override
+  String get pvAgora => 'Agora';
+
+  @override
+  String get pvAgoraBody => '負責通話的即時聲音與影像，因此會處理你的 IP 位址與通話識別碼。';
+
+  @override
+  String get pvCloudinary => 'Cloudinary';
+
+  @override
+  String get pvCloudinaryBody => '儲存你上傳的個人照片。';
+
+  @override
+  String get pvExport => '匯出';
+
+  @override
+  String get pvExportBody => '隨時向我們索取通話紀錄與統計的副本。';
+
+  @override
+  String get pvDelete => '刪除';
+
+  @override
+  String get pvDeleteBody => '刪除帳號會移除你的個人資料、紀錄、關係與獎勵。';
+
+  @override
+  String get pvReadPrivacy => '閱讀隱私權政策';
+
+  @override
+  String get pvReadTerms => '閱讀服務條款';
+
+  @override
+  String get pvAgeReq => '年齡要求';
+
+  @override
+  String get pvAgeReqBody => 'Reachly 適合 13 歲以上的使用者。我們不會刻意收集 13 歲以下兒童的資料。';
+
+  @override
+  String get pvDeleteAccountTitle => '刪除你的帳號';
+
+  @override
+  String get pvDeleteAccountBody => '你隨時可以刪除帳號與 Reachly 所知道的一切。此操作無法復原。';
+
+  @override
+  String get pvDeleteCta => '刪除我的帳號 →';
+
+  @override
+  String pvSummaryNote(String v, String date) {
+    return '此頁為摘要。目前版本為 v$v，生效日 $date。';
+  }
+
+  @override
+  String pvAgreedNote(String agreed, String current) {
+    return '你已同意 v$agreed。目前版本為 v$current —— 下次登入時我們會請你同意新版本。';
+  }
+
+  @override
+  String get pvTitle => '隱私與資料';
+
+  @override
+  String get judgeBothStayed => '雙方都在';
+
+  @override
+  String get judgeCallConnected => '通話已接通';
+
+  @override
+  String get judgeCameraOn => '鏡頭已開啟';
+
+  @override
+  String get judgeConnectionQuality => '連線品質';
+
+  @override
+  String get judgeDailyLimit => '今日次數已滿';
+
+  @override
+  String get judgeRightPerson => '對象正確';
+
+  @override
+  String get judgeTimeAccumulated => '已累積時長';
+
+  @override
+  String get judgeLongEnough => '時長足夠';
+
+  @override
+  String get judgeUnstable => '連線太不穩，不計入';
+
+  @override
+  String get slotMornings => '早上 6 點 – 中午 12 點';
+
+  @override
+  String get slotAfternoons => '中午 12 點 – 下午 5 點';
+
+  @override
+  String get slotEvenings => '下午 5 點 – 晚上 10 點';
+
+  @override
+  String get slotWeekends => '週末';
+
+  @override
+  String get setupNewCall => '新通話';
+
+  @override
+  String get setupFaceToFace => '面對面';
+
+  @override
+  String get summaryViewReward => '查看獎勵 🎉';
+
+  @override
+  String get friendMaybeRemoved => '對方可能已經把你移除。';
+
+  @override
+  String get friendStartCall => '發起通話';
+
+  @override
+  String get privacyShowMe => '讓其他人看到我';
+
+  @override
+  String get privacyYourProfile => '你的個人資料';
+
+  @override
+  String get authWeakPassword => '密碼至少需要 6 個字元。';
+
+  @override
+  String get authEmailTaken => '這個電子郵件已經註冊過了。';
+
+  @override
+  String get authAlreadyHasAccount => '這個電子郵件已經有帳號了，請改用登入。';
+
+  @override
+  String get authInvalidEmail => '這看起來不像電子郵件地址。';
+
+  @override
+  String get authBadCredential => '電子郵件或密碼不正確。';
+
+  @override
+  String get authDisabled => '這個帳號已被停用。';
+
+  @override
+  String get authTooMany => '嘗試次數太多，請稍候再試。';
+
+  @override
+  String get authNetwork => '沒有連線，請檢查網路後再試。';
+
+  @override
+  String get authNotEnabled => '此專案未啟用電子郵件登入。';
+
+  @override
+  String get authGeneric => '目前無法登入，請再試一次。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1984,4 +2395,415 @@ class AppL10nZhHant extends AppL10nZh {
   @override
   String get supportEmailBody =>
       '每一封信我們都會讀，通常兩個工作天內回覆。請附上裝置型號與 App 版本，我們能更快幫上忙。';
+
+  @override
+  String get catMoments => '時刻';
+
+  @override
+  String get questsTitle => '任務';
+
+  @override
+  String get questsToday => '今天';
+
+  @override
+  String get questsThisWeek => '本週';
+
+  @override
+  String get questsMonthlyChallenge => '每月挑戰';
+
+  @override
+  String get questsNoMonthly => '目前還沒有每月挑戰。';
+
+  @override
+  String get inviteTitle => '新增好友';
+
+  @override
+  String get inviteAdded => '已加入 —— 對方已在你的好友名單中';
+
+  @override
+  String get inviteCodeCopied => '邀請碼已複製';
+
+  @override
+  String get inviteCopied => '已複製';
+
+  @override
+  String get inviteCopyCode => '複製邀請碼';
+
+  @override
+  String get inviteCopyLink => '複製邀請連結';
+
+  @override
+  String get inviteLinkCopied => '連結已複製';
+
+  @override
+  String get inviteAddFailed => '無法加入對方，請再試一次。';
+
+  @override
+  String inviteCodeLength(int n) {
+    return '邀請碼為 $n 個字元';
+  }
+
+  @override
+  String get inviteShareBody => '把邀請碼分享給對方。對方加你之後，你們就會出現在彼此的好友名單中。';
+
+  @override
+  String get invitePrivacyNote => '邀請碼只會顯示你選擇的名稱，不會透露你的電子郵件或電話號碼。';
+
+  @override
+  String get inviteSignInAgain => '請重新登入才能新增好友';
+
+  @override
+  String get inviteBadCode => '這個邀請碼格式不對';
+
+  @override
+  String get inviteOwnCode => '這是你自己的邀請碼';
+
+  @override
+  String get inviteNoMatch => '沒有這個邀請碼';
+
+  @override
+  String get inviteOrAddByCode => '或輸入邀請碼';
+
+  @override
+  String get summaryNoResult => '這通電話的結果算不出來。';
+
+  @override
+  String get summaryAlmost => '就差一點！';
+
+  @override
+  String get summaryCallEnded => '通話結束';
+
+  @override
+  String get summaryDone => '完成';
+
+  @override
+  String get summaryDuration => '通話時間';
+
+  @override
+  String get summaryGreatConnection => '連線良好';
+
+  @override
+  String get summaryNoCall => '沒有可回顧的通話';
+
+  @override
+  String get summaryQuestCheck => '任務判定';
+
+  @override
+  String get summaryQuestCompleted => '任務完成！';
+
+  @override
+  String get friendLoadError => '無法載入這位好友';
+
+  @override
+  String get friendBondProgress => '關係進度';
+
+  @override
+  String get friendCallsTogether => '一起通話次數';
+
+  @override
+  String get friendInvite => '邀請加入 Reachly';
+
+  @override
+  String get friendLastCall => '上次通話';
+
+  @override
+  String get friendMaxLevel => '最高等級';
+
+  @override
+  String get friendNoCalls => '還沒有通話紀錄。主動打給對方吧。';
+
+  @override
+  String get friendRecentCalls => '最近通話';
+
+  @override
+  String get friendReport => '檢舉';
+
+  @override
+  String get unlockHeader => '成就解鎖';
+
+  @override
+  String get unlockNoBadges => '還沒有徽章';
+
+  @override
+  String get unlockEmptyHint => '完成第一個任務即可解鎖。';
+
+  @override
+  String get unlockRewardEarned => '已獲得獎勵';
+
+  @override
+  String get reportTitle => '檢舉';
+
+  @override
+  String get reportAlsoBlock => '同時封鎖這個人';
+
+  @override
+  String get reportAnonymousNote => '檢舉是匿名的，我們不會告訴對方是誰檢舉的。';
+
+  @override
+  String get reportSubmit => '送出檢舉';
+
+  @override
+  String get reportSubmitting => '送出中…';
+
+  @override
+  String get reportThanks => '謝謝你告訴我們';
+
+  @override
+  String get reportBlockedNote => '對方已被封鎖。他們無法再打電話給你，也不會知道你封鎖了他們。';
+
+  @override
+  String get reportWillNotCall => '對方將無法打電話給你';
+
+  @override
+  String get summaryWorking => '正在整理你的結果…';
+
+  @override
+  String get summaryUnavailable => '上一通電話的摘要已經不在了。';
+
+  @override
+  String get summaryWith => '對象';
+
+  @override
+  String get summaryType => '類型';
+
+  @override
+  String get summaryBothStayed => '你們都待到最後';
+
+  @override
+  String get summaryShaky => '連線不穩';
+
+  @override
+  String get pvCollect => '我們收集什麼';
+
+  @override
+  String get pvNever => '我們絕不做的事';
+
+  @override
+  String get pvWhoHelps => '誰協助我們營運 Reachly';
+
+  @override
+  String get pvControls => '你的控制權';
+
+  @override
+  String get pvFullDocs => '完整文件';
+
+  @override
+  String get pvAccount => '帳號';
+
+  @override
+  String get pvAccountBody => 'Apple 提供的使用者 ID，以及你登入時選擇分享的顯示名稱與電子郵件。';
+
+  @override
+  String get pvProfile => '個人資料';
+
+  @override
+  String get pvProfileBody => '你的顯示名稱、你新增的照片，以及邀請碼。';
+
+  @override
+  String get pvCalls => '通話';
+
+  @override
+  String get pvCallsBody => '你打給誰、什麼時候、講了多久，以及是語音還是視訊 —— 只記錄通話資訊，不記錄內容。';
+
+  @override
+  String get pvProgress => '進度';
+
+  @override
+  String get pvProgressBody => '連續天數、通話總數、分鐘數、徽章、火花與 XP。';
+
+  @override
+  String get pvOnDevice => '在你的裝置上';
+
+  @override
+  String get pvOnDeviceBody => '年齡確認、通知設定與你選的照片只存在本機。';
+
+  @override
+  String get pvNoRecording => '不錄音';
+
+  @override
+  String get pvNoRecordingBody => 'Reachly 無法錄製你的通話，通話的聲音與影像都不會被保存。';
+
+  @override
+  String get pvNoContact => '不上傳通訊錄';
+
+  @override
+  String get pvNoContactBody => '你的通訊錄留在裝置上，Reachly 從不要求存取。';
+
+  @override
+  String get pvNoLocation => '不收集位置';
+
+  @override
+  String get pvNoLocationBody => '我們不收集你所在的地點。';
+
+  @override
+  String get pvNoTracking => '不追蹤';
+
+  @override
+  String get pvNoTrackingBody => '我們不會跨其他 App 或網站追蹤你，也不會把你的資料用於廣告。';
+
+  @override
+  String get pvNoSelling => '不販售資料';
+
+  @override
+  String get pvNoSellingBody => '你的個人資料絕不會被販售，也不會提供給他人的行銷用途。';
+
+  @override
+  String get pvApple => 'Apple';
+
+  @override
+  String get pvAppleBody => '用你的 Apple ID 幫你登入。';
+
+  @override
+  String get pvFirebase => 'Google Firebase';
+
+  @override
+  String get pvFirebaseBody => '儲存你的帳號、通話資訊與進度（伺服器在美國）。';
+
+  @override
+  String get pvAgora => 'Agora';
+
+  @override
+  String get pvAgoraBody => '負責通話的即時聲音與影像，因此會處理你的 IP 位址與通話識別碼。';
+
+  @override
+  String get pvCloudinary => 'Cloudinary';
+
+  @override
+  String get pvCloudinaryBody => '儲存你上傳的個人照片。';
+
+  @override
+  String get pvExport => '匯出';
+
+  @override
+  String get pvExportBody => '隨時向我們索取通話紀錄與統計的副本。';
+
+  @override
+  String get pvDelete => '刪除';
+
+  @override
+  String get pvDeleteBody => '刪除帳號會移除你的個人資料、紀錄、關係與獎勵。';
+
+  @override
+  String get pvReadPrivacy => '閱讀隱私權政策';
+
+  @override
+  String get pvReadTerms => '閱讀服務條款';
+
+  @override
+  String get pvAgeReq => '年齡要求';
+
+  @override
+  String get pvAgeReqBody => 'Reachly 適合 13 歲以上的使用者。我們不會刻意收集 13 歲以下兒童的資料。';
+
+  @override
+  String get pvDeleteAccountTitle => '刪除你的帳號';
+
+  @override
+  String get pvDeleteAccountBody => '你隨時可以刪除帳號與 Reachly 所知道的一切。此操作無法復原。';
+
+  @override
+  String get pvDeleteCta => '刪除我的帳號 →';
+
+  @override
+  String pvSummaryNote(String v, String date) {
+    return '此頁為摘要。目前版本為 v$v，生效日 $date。';
+  }
+
+  @override
+  String pvAgreedNote(String agreed, String current) {
+    return '你已同意 v$agreed。目前版本為 v$current —— 下次登入時我們會請你同意新版本。';
+  }
+
+  @override
+  String get pvTitle => '隱私與資料';
+
+  @override
+  String get judgeBothStayed => '雙方都在';
+
+  @override
+  String get judgeCallConnected => '通話已接通';
+
+  @override
+  String get judgeCameraOn => '鏡頭已開啟';
+
+  @override
+  String get judgeConnectionQuality => '連線品質';
+
+  @override
+  String get judgeDailyLimit => '今日次數已滿';
+
+  @override
+  String get judgeRightPerson => '對象正確';
+
+  @override
+  String get judgeTimeAccumulated => '已累積時長';
+
+  @override
+  String get judgeLongEnough => '時長足夠';
+
+  @override
+  String get judgeUnstable => '連線太不穩，不計入';
+
+  @override
+  String get slotMornings => '早上 6 點 – 中午 12 點';
+
+  @override
+  String get slotAfternoons => '中午 12 點 – 下午 5 點';
+
+  @override
+  String get slotEvenings => '下午 5 點 – 晚上 10 點';
+
+  @override
+  String get slotWeekends => '週末';
+
+  @override
+  String get setupNewCall => '新通話';
+
+  @override
+  String get setupFaceToFace => '面對面';
+
+  @override
+  String get summaryViewReward => '查看獎勵 🎉';
+
+  @override
+  String get friendMaybeRemoved => '對方可能已經把你移除。';
+
+  @override
+  String get friendStartCall => '發起通話';
+
+  @override
+  String get privacyShowMe => '讓其他人看到我';
+
+  @override
+  String get privacyYourProfile => '你的個人資料';
+
+  @override
+  String get authWeakPassword => '密碼至少需要 6 個字元。';
+
+  @override
+  String get authEmailTaken => '這個電子郵件已經註冊過了。';
+
+  @override
+  String get authAlreadyHasAccount => '這個電子郵件已經有帳號了，請改用登入。';
+
+  @override
+  String get authInvalidEmail => '這看起來不像電子郵件地址。';
+
+  @override
+  String get authBadCredential => '電子郵件或密碼不正確。';
+
+  @override
+  String get authDisabled => '這個帳號已被停用。';
+
+  @override
+  String get authTooMany => '嘗試次數太多，請稍候再試。';
+
+  @override
+  String get authNetwork => '沒有連線，請檢查網路後再試。';
+
+  @override
+  String get authNotEnabled => '此專案未啟用電子郵件登入。';
+
+  @override
+  String get authGeneric => '目前無法登入，請再試一次。';
 }

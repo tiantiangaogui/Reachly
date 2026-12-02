@@ -43,10 +43,10 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
       backgroundColor: ReachlyColors.background,
       body: SafeArea(
         child: async.when(
-          loading: () => const Center(
+          loading: () => Center(
             child: CircularProgressIndicator(color: ReachlyColors.primary),
           ),
-          error: (_, _) => const EmptyState(
+          error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
             title: "Couldn't open call setup",
             subtitle: 'Try again in a moment.',
@@ -54,7 +54,7 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
           data: (data) {
             final _Resolved? resolved = _resolve(data, widget.args);
             if (resolved == null) {
-              return const EmptyState(
+              return EmptyState(
                 icon: Icons.person_off_outlined,
                 title: 'No one to call yet',
                 subtitle: 'Add a friend first, then start a call.',
@@ -252,7 +252,7 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
 }
 
 class _Resolved {
-  const _Resolved({required this.quest, required this.friend});
+  _Resolved({required this.quest, required this.friend});
 
   final Quest quest;
   final Friend friend;
@@ -292,9 +292,9 @@ class _Body extends StatelessWidget {
                 semanticLabel: 'Back',
                 onTap: () => context.pop(),
               ),
-              const SizedBox(width: 12),
-              const Text(
-                'New Call',
+              SizedBox(width: 12),
+              Text(
+                AppL10n.of(context).setupNewCall,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -320,12 +320,12 @@ class _Body extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.chat_bubble_rounded,
+                      Icon(Icons.chat_bubble_rounded,
                           size: 14, color: ReachlyColors.primary),
-                      const SizedBox(width: 6),
+                      SizedBox(width: 6),
                       Text(
                         '${questTitleOf(AppL10n.of(context), quest.questId, quest.title)} · ${quest.requiredMinutes} ${AppL10n.of(context).questMinUnit} · +${quest.rewardEmber} Ember',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.primary,
@@ -334,43 +334,43 @@ class _Body extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 24),
                 ReachlyAvatar(
                   url: friend.avatarUrl,
                   size: 88,
                   borderColor: Colors.white,
                   borderWidth: 3,
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Text(
                   'Call ${friend.name}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
                     color: ReachlyColors.ink,
                   ),
                 ),
-                const SizedBox(height: 4),
-                const Text(
+                SizedBox(height: 4),
+                Text(
                   "Choose how you'd like to connect",
                   style: TextStyle(
                     fontSize: 14,
                     color: ReachlyColors.inkSecondary,
                   ),
                 ),
-                const SizedBox(height: 28),
+                SizedBox(height: 28),
                 Row(
                   children: [
                     Expanded(
                       child: _MediaCard(
                         icon: Icons.videocam_rounded,
                         label: 'Video',
-                        hint: 'Face to face',
+                        hint: AppL10n.of(context).setupFaceToFace,
                         selected: mediaType == CallMediaType.video,
                         onTap: () => onMediaTypeChanged(CallMediaType.video),
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    SizedBox(width: 16),
                     Expanded(
                       child: _MediaCard(
                         icon: Icons.call_rounded,
@@ -382,10 +382,10 @@ class _Body extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 24),
                 Text.rich(
                   TextSpan(
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       color: ReachlyColors.inkTertiary,
                     ),
@@ -395,15 +395,15 @@ class _Body extends StatelessWidget {
                       ),
                       TextSpan(
                         text: '+${quest.rewardEmber} Ember',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.amber,
                         ),
                       ),
-                      const TextSpan(text: ' & '),
+                      TextSpan(text: ' & '),
                       TextSpan(
                         text: '+${quest.rewardXp} XP',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.inkSecondary,
                         ),
@@ -427,7 +427,7 @@ class _Body extends StatelessWidget {
                   child: Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: ReachlyColors.danger,
@@ -440,7 +440,7 @@ class _Body extends StatelessWidget {
                   child: Text(
                     '${friend.name} is offline — they will see a missed call.',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: ReachlyColors.inkTertiary,
                     ),
@@ -478,7 +478,7 @@ class _MediaCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 20),
         decoration: BoxDecoration(
           color: selected ? ReachlyColors.primarySoft : ReachlyColors.surface,
@@ -491,7 +491,7 @@ class _MediaCard extends StatelessWidget {
               ? [
                   BoxShadow(
                     color: ReachlyColors.primary.withValues(alpha: 0.2),
-                    offset: const Offset(0, 8),
+                    offset: Offset(0, 8),
                     blurRadius: 24,
                   ),
                 ]
@@ -514,7 +514,7 @@ class _MediaCard extends StatelessWidget {
                 color: selected ? Colors.white : ReachlyColors.inkTertiary,
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             Text(
               label,
               style: TextStyle(
@@ -523,10 +523,10 @@ class _MediaCard extends StatelessWidget {
                 color: selected ? ReachlyColors.primary : ReachlyColors.ink,
               ),
             ),
-            const SizedBox(height: 2),
+            SizedBox(height: 2),
             Text(
               hint,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 color: ReachlyColors.inkTertiary,
               ),

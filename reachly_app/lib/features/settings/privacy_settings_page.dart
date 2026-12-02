@@ -36,7 +36,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                   ),
                   SizedBox(width: 12),
                   Text(
-                    'Privacy & Data',
+                    AppL10n.of(context).pvTitle,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -49,100 +49,72 @@ class PrivacySettingsPage extends ConsumerWidget {
               _DiscoverableCard(),
               SizedBox(height: 14),
               _SectionCard(
-                title: 'What we collect',
+                title: AppL10n.of(context).pvCollect,
                 items: [
                   (
-                    'Account',
-                    'A user id from Apple, plus the display name and email '
-                        'you choose to share when signing in.'
-                  ),
+                    AppL10n.of(context).pvAccount,
+                    AppL10n.of(context).pvAccountBody),
                   (
-                    'Profile',
-                    'Your display name, your photo if you add one, and your '
-                        'invite code.'
-                  ),
+                    AppL10n.of(context).pvProfile,
+                    AppL10n.of(context).pvProfileBody),
                   (
-                    'Calls',
-                    'Who you called, when, how long, and whether it was voice '
-                        'or video \u2014 recorded as call details, never as '
-                        'content.'
-                  ),
+                    AppL10n.of(context).pvCalls,
+                    AppL10n.of(context).pvCallsBody),
                   (
-                    'Progress',
-                    'Streaks, call totals, minutes, badges, Ember and XP.'
-                  ),
+                    AppL10n.of(context).pvProgress,
+                    AppL10n.of(context).pvProgressBody),
                   (
-                    'On your device',
-                    'Your age confirmation, notification settings, and the '
-                        'photo you picked are stored locally.'
-                  ),
+                    AppL10n.of(context).pvOnDevice,
+                    AppL10n.of(context).pvOnDeviceBody),
                 ],
               ),
               SizedBox(height: 14),
               _SectionCard(
-                title: 'What we never do',
+                title: AppL10n.of(context).pvNever,
                 items: [
                   (
-                    'No recording',
-                    'Reachly cannot record your calls, and call audio or video '
-                        'is never stored.'
-                  ),
+                    AppL10n.of(context).pvNoRecording,
+                    AppL10n.of(context).pvNoRecordingBody),
                   (
-                    'No contact upload',
-                    'Your address book stays on your device. Reachly never '
-                        'asks for it.'
-                  ),
-                  ('No location', 'We do not collect where you are.'),
+                    AppL10n.of(context).pvNoContact,
+                    AppL10n.of(context).pvNoContactBody),
+                  (AppL10n.of(context).pvNoLocation, AppL10n.of(context).pvNoLocationBody),
                   (
-                    'No tracking',
-                    'We do not follow you across other apps or websites, and '
-                        'we do not use your data for advertising.'
-                  ),
+                    AppL10n.of(context).pvNoTracking,
+                    AppL10n.of(context).pvNoTrackingBody),
                   (
-                    'No selling data',
-                    'Your personal information is never sold, and never shared '
-                        'for anyone else\u2019s marketing.'
-                  ),
+                    AppL10n.of(context).pvNoSelling,
+                    AppL10n.of(context).pvNoSellingBody),
                 ],
               ),
               SizedBox(height: 14),
               _SectionCard(
-                title: 'Who helps us run Reachly',
+                title: AppL10n.of(context).pvWhoHelps,
                 items: [
                   (
-                    'Apple',
-                    'Signs you in with your Apple ID.'
-                  ),
+                    AppL10n.of(context).pvApple,
+                    AppL10n.of(context).pvAppleBody),
                   (
-                    'Google Firebase',
-                    'Stores your account, call details and progress '
-                        '(servers in the United States).'
-                  ),
+                    AppL10n.of(context).pvFirebase,
+                    AppL10n.of(context).pvFirebaseBody),
                   (
-                    'Agora',
-                    'Carries the live audio and video of your calls, so it '
-                        'handles your IP address and the call identifiers.'
-                  ),
+                    AppL10n.of(context).pvAgora,
+                    AppL10n.of(context).pvAgoraBody),
                   (
-                    'Cloudinary',
-                    'Stores the profile photo you upload.'
-                  ),
+                    AppL10n.of(context).pvCloudinary,
+                    AppL10n.of(context).pvCloudinaryBody),
                 ],
               ),
               SizedBox(height: 14),
               _SectionCard(
-                title: 'Your controls',
+                title: AppL10n.of(context).pvControls,
                 items: [
                   (
-                    'Export',
-                    'Ask us for a copy of your call history and stats at any '
-                        'time.'
-                  ),
+                    AppL10n.of(context).pvExport,
+                    AppL10n.of(context).pvExportBody),
                   (
-                    'Delete',
-                    'Deleting your account removes your profile, history, '
-                        'connections and rewards.'
-                  ),
+                    AppL10n.of(context).pvDelete,
+                    AppL10n.of(context).pvDeleteBody),
                 ],
               ),
               SizedBox(height: 20),
@@ -157,7 +129,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'The full documents',
+                      AppL10n.of(context).pvFullDocs,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -175,12 +147,12 @@ class PrivacySettingsPage extends ConsumerWidget {
                     ),
                     SizedBox(height: 10),
                     LegalTextLink(
-                      label: 'Read the Privacy Policy',
+                      label: AppL10n.of(context).pvReadPrivacy,
                       onTap: () => context.push('/settings/privacy-policy'),
                     ),
                     SizedBox(height: 8),
                     LegalTextLink(
-                      label: 'Read the Terms of Service',
+                      label: AppL10n.of(context).pvReadTerms,
                       onTap: () => context.push('/settings/terms'),
                     ),
                   ],
@@ -193,7 +165,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Age requirement',
+                      AppL10n.of(context).pvAgeReq,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -202,8 +174,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      'Reachly is intended for people 13 and older. '
-                      'We do not knowingly collect data from children under 13.',
+                      AppL10n.of(context).pvAgeReqBody,
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
@@ -227,7 +198,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Deleting your account',
+                      AppL10n.of(context).pvDeleteAccountTitle,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -236,8 +207,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      'You can delete your account and everything Reachly '
-                      'knows about you at any time. This cannot be undone.',
+                      AppL10n.of(context).pvDeleteAccountBody,
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
@@ -248,7 +218,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                     GestureDetector(
                       onTap: () => context.push('/settings/delete'),
                       child: Text(
-                        'Delete my account →',
+                        AppL10n.of(context).pvDeleteCta,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -330,7 +300,7 @@ class _DiscoverableCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Show me to others',
+                  AppL10n.of(context).privacyShowMe,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -525,7 +495,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                     SectionLabel(AppL10n.of(context).deleteWhatGetsDeleted),
                     SizedBox(height: 12),
                     _DeleteItem(
-                      label: 'Your profile',
+                      label: AppL10n.of(context).privacyYourProfile,
                       value: data == null ? '—' : 'local account',
                     ),
                     _DeleteItem(

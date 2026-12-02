@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/models/report_entry.dart';
 import '../../core/providers/reachly_providers.dart';
 
@@ -73,42 +74,41 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             padding: const EdgeInsets.all(ReachlySpacing.page),
             child: Column(
               children: [
-                const Spacer(),
+                Spacer(),
                 Container(
                   width: 80,
                   height: 80,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: ReachlyColors.secondarySoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.check_rounded,
+                  child: Icon(Icons.check_rounded,
                       size: 38, color: ReachlyColors.secondary),
                 ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Thanks for telling us',
+                SizedBox(height: 20),
+                Text(
+                  AppL10n.of(context).reportThanks,
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     color: ReachlyColors.ink,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Text(
                   _canBlock && _block
-                      ? 'They have been blocked. They can no longer call you, '
-                          'and they are not told that you blocked them.'
+                      ? AppL10n.of(context).reportBlockedNote
                       : 'Your report has been noted.',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     height: 1.5,
                     color: ReachlyColors.inkSecondary,
                   ),
                 ),
-                const Spacer(),
+                Spacer(),
                 SecondaryButton(
-                  label: 'Back to Today',
+                  label: AppL10n.of(context).rewardBackToToday,
                   onPressed: () => context.go('/today'),
                 ),
               ],
@@ -131,12 +131,12 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 children: [
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Report',
+                  SizedBox(width: 12),
+                  Text(
+                    AppL10n.of(context).reportTitle,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -145,28 +145,27 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: 22),
               Text(
                 widget.targetName.isEmpty
                     ? 'What happened?'
                     : 'What happened with ${widget.targetName}?',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.ink,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
-                'Reports are anonymous. We never tell the other person '
-                'who reported them.',
+              SizedBox(height: 8),
+              Text(
+                AppL10n.of(context).reportAnonymousNote,
                 style: TextStyle(
                   fontSize: 15,
                   height: 1.45,
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: 22),
               for (final ReportReason r in ReportReason.all)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
@@ -178,17 +177,17 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   ),
                 ),
               if (_canBlock) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 ReachlyCard(
                   padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Also block this person',
+                              AppL10n.of(context).reportAlsoBlock,
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
@@ -197,7 +196,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                             ),
                             SizedBox(height: 2),
                             Text(
-                              'They will not be able to call you',
+                              AppL10n.of(context).reportWillNotCall,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: ReachlyColors.inkTertiary,
@@ -217,9 +216,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                   ),
                 ),
               ],
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               PrimaryButton(
-                label: _busy ? 'Submitting…' : 'Submit report',
+                label: _busy ? AppL10n.of(context).reportSubmitting : 'Submit report',
                 onPressed: _reason == null || _busy ? null : _submit,
               ),
             ],
@@ -248,7 +247,7 @@ class _ReasonTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: Duration(milliseconds: 180),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: selected ? ReachlyColors.primarySoft : ReachlyColors.surface,
@@ -266,7 +265,7 @@ class _ReasonTile extends StatelessWidget {
               color:
                   selected ? ReachlyColors.primary : ReachlyColors.inkTertiary,
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             Expanded(
               child: Text(
                 label,

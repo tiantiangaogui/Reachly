@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/services/account_service.dart';
 
@@ -44,10 +45,10 @@ class _AddFriendPageState extends ConsumerState<AddFriendPage> {
       SnackBar(
         content: Text(label),
         behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
+        duration: Duration(seconds: 2),
       ),
     );
-    Future<void>.delayed(const Duration(seconds: 2), () {
+    Future<void>.delayed(Duration(seconds: 2), () {
       if (mounted) setState(() => _copied = false);
     });
   }
@@ -69,12 +70,12 @@ class _AddFriendPageState extends ConsumerState<AddFriendPage> {
                 children: [
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Add a friend',
+                  SizedBox(width: 12),
+                  Text(
+                    AppL10n.of(context).inviteTitle,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
@@ -83,33 +84,32 @@ class _AddFriendPageState extends ConsumerState<AddFriendPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              const Text(
-                'Invite someone you miss',
+              SizedBox(height: 24),
+              Text(
+                AppL10n.of(context).friendsEmptySub,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   color: ReachlyColors.ink,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
-                'Share your code with them. Once they add you back, '
-                'you both show up in each other\u2019s friends list.',
+              SizedBox(height: 8),
+              Text(
+                AppL10n.of(context).inviteShareBody,
                 style: TextStyle(
                   fontSize: 15,
                   height: 1.45,
                   color: ReachlyColors.inkSecondary,
                 ),
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               ReachlyCard(
                 radius: ReachlyRadius.lg,
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    const SectionLabel('Your invite code'),
-                    const SizedBox(height: 14),
+                    SectionLabel('Your invite code'),
+                    SizedBox(height: 14),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 18),
@@ -119,10 +119,10 @@ class _AddFriendPageState extends ConsumerState<AddFriendPage> {
                       ),
                       child: Center(
                         child: code.isEmpty
-                            ? const _CodePlaceholder()
+                            ? _CodePlaceholder()
                             : Text(
                                 code,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 32,
                                   fontWeight: FontWeight.w800,
                                   color: ReachlyColors.primary,
@@ -132,43 +132,42 @@ class _AddFriendPageState extends ConsumerState<AddFriendPage> {
                               ),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
                     PrimaryButton(
-                      label: _copied ? 'Copied' : 'Copy code',
+                      label: _copied ? AppL10n.of(context).inviteCopied : AppL10n.of(context).inviteCopyCode,
                       icon: _copied ? Icons.check_rounded : Icons.copy_rounded,
                       onPressed:
-                          code.isEmpty ? null : () => _copy(code, 'Code copied'),
+                          code.isEmpty ? null : () => _copy(code, AppL10n.of(context).inviteCodeCopied),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     SecondaryButton(
-                      label: 'Copy invite link',
+                      label: AppL10n.of(context).inviteCopyLink,
                       onPressed: code.isEmpty
                           ? () {}
                           : () => _copy(
                                 inviteLinkFor(code),
-                                'Link copied',
+                                AppL10n.of(context).inviteLinkCopied,
                               ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
-              const SectionLabel('Or add by code'),
-              const SizedBox(height: 12),
-              const _AddByCodeField(),
-              const SizedBox(height: 24),
+              SizedBox(height: 20),
+              SectionLabel(AppL10n.of(context).inviteOrAddByCode),
+              SizedBox(height: 12),
+              _AddByCodeField(),
+              SizedBox(height: 24),
               ReachlyCard(
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.lock_outline_rounded,
+                    Icon(Icons.lock_outline_rounded,
                         size: 18, color: ReachlyColors.inkTertiary),
-                    const SizedBox(width: 10),
-                    const Expanded(
+                    SizedBox(width: 10),
+                    Expanded(
                       child: Text(
-                        'Your code only reveals the name you chose. '
-                        'It never exposes your email or phone number.',
+                        AppL10n.of(context).invitePrivacyNote,
                         style: TextStyle(
                           fontSize: 13,
                           height: 1.45,
@@ -200,7 +199,7 @@ class _CodePlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return SizedBox(
       height: 38,
       width: 38,
       child: CircularProgressIndicator(
@@ -234,7 +233,7 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
     final String value = _controller.text.trim().toUpperCase();
     if (value.length != AccountService.inviteLength) {
       setState(() => _error =
-          'Invite codes are ${AccountService.inviteLength} characters');
+          AppL10n.of(context).inviteCodeLength(AccountService.inviteLength));
       return;
     }
     setState(() {
@@ -254,8 +253,8 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
         // 已经是好友时也算成功：用户重复点「Add」是常见行为，
         // 报错只会让人以为没生效。
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Added \u2014 they\u2019re in your friends list'),
+          SnackBar(
+            content: Text(AppL10n.of(context).inviteAdded),
             behavior: SnackBarBehavior.floating,
             duration: Duration(seconds: 2),
           ),
@@ -263,15 +262,15 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
         // 回到好友列表：用户下一步就是拨给他。
         if (context.canPop()) context.pop();
       case AddFriendResult.selfCode:
-        setState(() => _error = 'That\u2019s your own code');
+        setState(() => _error = AppL10n.of(context).inviteOwnCode);
       case AddFriendResult.codeNotFound:
-        setState(() => _error = 'No one has that code');
+        setState(() => _error = AppL10n.of(context).inviteNoMatch);
       case AddFriendResult.badCode:
-        setState(() => _error = 'That code doesn\u2019t look right');
+        setState(() => _error = AppL10n.of(context).inviteBadCode);
       case AddFriendResult.notSignedIn:
-        setState(() => _error = 'Sign in again to add friends');
+        setState(() => _error = AppL10n.of(context).inviteSignInAgain);
       case AddFriendResult.failed:
-        setState(() => _error = 'Couldn\u2019t add them. Try again.');
+        setState(() => _error = AppL10n.of(context).inviteAddFailed);
     }
   }
 
@@ -288,7 +287,7 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
                 textCapitalization: TextCapitalization.characters,
                 maxLength: AccountService.inviteLength,
                 enabled: !_busy,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 3,
@@ -297,7 +296,7 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
                 decoration: InputDecoration(
                   counterText: '',
                   hintText: 'ABC234',
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     letterSpacing: 3,
                     color: ReachlyColors.inkTertiary,
                   ),
@@ -307,15 +306,15 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
                       horizontal: 16, vertical: 16),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(ReachlyRadius.md),
-                    borderSide: const BorderSide(color: ReachlyColors.stroke),
+                    borderSide: BorderSide(color: ReachlyColors.stroke),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(ReachlyRadius.md),
-                    borderSide: const BorderSide(color: ReachlyColors.stroke),
+                    borderSide: BorderSide(color: ReachlyColors.stroke),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(ReachlyRadius.md),
-                    borderSide: const BorderSide(
+                    borderSide: BorderSide(
                         color: ReachlyColors.primary, width: 2),
                   ),
                 ),
@@ -325,7 +324,7 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
                 onSubmitted: (_) => _submit(),
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             SizedBox(
               width: 96,
               child: PrimaryButton(
@@ -336,10 +335,10 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
           ],
         ),
         if (_error.isNotEmpty) ...[
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             _error,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               color: ReachlyColors.danger,
             ),

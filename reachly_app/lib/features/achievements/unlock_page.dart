@@ -53,7 +53,7 @@ class UnlockPage extends ConsumerWidget {
               children: [
                 Spacer(),
                 Text(
-                  'No badges yet',
+                  AppL10n.of(context).unlockNoBadges,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,
@@ -62,7 +62,7 @@ class UnlockPage extends ConsumerWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Complete your first quest to unlock one.',
+                  AppL10n.of(context).unlockEmptyHint,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
@@ -84,7 +84,7 @@ class UnlockPage extends ConsumerWidget {
                     ),
                     onPressed: () => context.go('/today'),
                     child: Text(
-                      'Back to Today',
+                      AppL10n.of(context).rewardBackToToday,
                       style: TextStyle(
                           fontSize: 17, fontWeight: FontWeight.w700),
                     ),
@@ -140,7 +140,7 @@ class UnlockPage extends ConsumerWidget {
                         child: Column(
                           children: [
                             Text(
-                              'ACHIEVEMENT UNLOCKED',
+                              AppL10n.of(context).unlockHeader,
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.6),
                                 fontSize: 15,
@@ -208,7 +208,7 @@ class UnlockPage extends ConsumerWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Reward earned',
+                                          AppL10n.of(context).unlockRewardEarned,
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w500,

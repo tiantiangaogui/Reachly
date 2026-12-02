@@ -1031,4 +1031,438 @@ class AppL10nEn extends AppL10n {
   @override
   String get supportEmailBody =>
       'We read every message and usually reply within two business days. Include your device model and app version so we can help faster.';
+
+  @override
+  String get catMoments => 'Moments';
+
+  @override
+  String get questsTitle => 'Quests';
+
+  @override
+  String get questsToday => 'Today';
+
+  @override
+  String get questsThisWeek => 'This week';
+
+  @override
+  String get questsMonthlyChallenge => 'Monthly challenge';
+
+  @override
+  String get questsNoMonthly => 'No monthly challenge yet.';
+
+  @override
+  String get inviteTitle => 'Add a friend';
+
+  @override
+  String get inviteAdded => 'Added — they’re in your friends list';
+
+  @override
+  String get inviteCodeCopied => 'Code copied';
+
+  @override
+  String get inviteCopied => 'Copied';
+
+  @override
+  String get inviteCopyCode => 'Copy code';
+
+  @override
+  String get inviteCopyLink => 'Copy invite link';
+
+  @override
+  String get inviteLinkCopied => 'Link copied';
+
+  @override
+  String get inviteAddFailed => 'Couldn’t add them. Try again.';
+
+  @override
+  String inviteCodeLength(int n) {
+    return 'Invite codes are $n characters';
+  }
+
+  @override
+  String get inviteShareBody =>
+      'Share your code with them. Once they add you back, you both show up in each other’s friends list.';
+
+  @override
+  String get invitePrivacyNote =>
+      'Your code only reveals the name you chose. It never exposes your email or phone number.';
+
+  @override
+  String get inviteSignInAgain => 'Sign in again to add friends';
+
+  @override
+  String get inviteBadCode => 'That code doesn’t look right';
+
+  @override
+  String get inviteOwnCode => 'That’s your own code';
+
+  @override
+  String get inviteNoMatch => 'No one has that code';
+
+  @override
+  String get inviteOrAddByCode => 'Or add by code';
+
+  @override
+  String get summaryNoResult =>
+      'We couldn\'t work out the results for this call.';
+
+  @override
+  String get summaryAlmost => 'Almost there!';
+
+  @override
+  String get summaryCallEnded => 'Call ended';
+
+  @override
+  String get summaryDone => 'Done';
+
+  @override
+  String get summaryDuration => 'Duration';
+
+  @override
+  String get summaryGreatConnection => 'Great connection';
+
+  @override
+  String get summaryNoCall => 'No call to review';
+
+  @override
+  String get summaryQuestCheck => 'Quest check';
+
+  @override
+  String get summaryQuestCompleted => 'Quest completed!';
+
+  @override
+  String get friendLoadError => 'Couldn\'t load this friend';
+
+  @override
+  String get friendBondProgress => 'Bond progress';
+
+  @override
+  String get friendCallsTogether => 'Calls together';
+
+  @override
+  String get friendInvite => 'Invite to Reachly';
+
+  @override
+  String get friendLastCall => 'Last call';
+
+  @override
+  String get friendMaxLevel => 'Max level';
+
+  @override
+  String get friendNoCalls => 'No calls yet. Be the first to reach out.';
+
+  @override
+  String get friendRecentCalls => 'Recent calls';
+
+  @override
+  String get friendReport => 'Report';
+
+  @override
+  String get unlockHeader => 'ACHIEVEMENT UNLOCKED';
+
+  @override
+  String get unlockNoBadges => 'No badges yet';
+
+  @override
+  String get unlockEmptyHint => 'Complete your first quest to unlock one.';
+
+  @override
+  String get unlockRewardEarned => 'Reward earned';
+
+  @override
+  String get reportTitle => 'Report';
+
+  @override
+  String get reportAlsoBlock => 'Also block this person';
+
+  @override
+  String get reportAnonymousNote =>
+      'Reports are anonymous. We never tell the other person who reported them.';
+
+  @override
+  String get reportSubmit => 'Submit report';
+
+  @override
+  String get reportSubmitting => 'Submitting…';
+
+  @override
+  String get reportThanks => 'Thanks for telling us';
+
+  @override
+  String get reportBlockedNote =>
+      'They have been blocked. They can no longer call you, and they are not told that you blocked them.';
+
+  @override
+  String get reportWillNotCall => 'They will not be able to call you';
+
+  @override
+  String get summaryWorking => 'Working out your results…';
+
+  @override
+  String get summaryUnavailable =>
+      'Your last call summary is no longer available.';
+
+  @override
+  String get summaryWith => 'With';
+
+  @override
+  String get summaryType => 'Type';
+
+  @override
+  String get summaryBothStayed => 'You both stayed';
+
+  @override
+  String get summaryShaky => 'Shaky connection';
+
+  @override
+  String get pvCollect => 'What we collect';
+
+  @override
+  String get pvNever => 'What we never do';
+
+  @override
+  String get pvWhoHelps => 'Who helps us run Reachly';
+
+  @override
+  String get pvControls => 'Your controls';
+
+  @override
+  String get pvFullDocs => 'The full documents';
+
+  @override
+  String get pvAccount => 'Account';
+
+  @override
+  String get pvAccountBody =>
+      'A user id from Apple, plus the display name and email you choose to share when signing in.';
+
+  @override
+  String get pvProfile => 'Profile';
+
+  @override
+  String get pvProfileBody =>
+      'Your display name, your photo if you add one, and your invite code.';
+
+  @override
+  String get pvCalls => 'Calls';
+
+  @override
+  String get pvCallsBody =>
+      'Who you called, when, how long, and whether it was voice or video — recorded as call details, never as content.';
+
+  @override
+  String get pvProgress => 'Progress';
+
+  @override
+  String get pvProgressBody =>
+      'Streaks, call totals, minutes, badges, Ember and XP.';
+
+  @override
+  String get pvOnDevice => 'On your device';
+
+  @override
+  String get pvOnDeviceBody =>
+      'Your age confirmation, notification settings, and the photo you picked are stored locally.';
+
+  @override
+  String get pvNoRecording => 'No recording';
+
+  @override
+  String get pvNoRecordingBody =>
+      'Reachly cannot record your calls, and call audio or video is never stored.';
+
+  @override
+  String get pvNoContact => 'No contact upload';
+
+  @override
+  String get pvNoContactBody =>
+      'Your address book stays on your device. Reachly never asks for it.';
+
+  @override
+  String get pvNoLocation => 'No location';
+
+  @override
+  String get pvNoLocationBody => 'We do not collect where you are.';
+
+  @override
+  String get pvNoTracking => 'No tracking';
+
+  @override
+  String get pvNoTrackingBody =>
+      'We do not follow you across other apps or websites, and we do not use your data for advertising.';
+
+  @override
+  String get pvNoSelling => 'No selling data';
+
+  @override
+  String get pvNoSellingBody =>
+      'Your personal information is never sold, and never shared for anyone else’s marketing.';
+
+  @override
+  String get pvApple => 'Apple';
+
+  @override
+  String get pvAppleBody => 'Signs you in with your Apple ID.';
+
+  @override
+  String get pvFirebase => 'Google Firebase';
+
+  @override
+  String get pvFirebaseBody =>
+      'Stores your account, call details and progress (servers in the United States).';
+
+  @override
+  String get pvAgora => 'Agora';
+
+  @override
+  String get pvAgoraBody =>
+      'Carries the live audio and video of your calls, so it handles your IP address and the call identifiers.';
+
+  @override
+  String get pvCloudinary => 'Cloudinary';
+
+  @override
+  String get pvCloudinaryBody => 'Stores the profile photo you upload.';
+
+  @override
+  String get pvExport => 'Export';
+
+  @override
+  String get pvExportBody =>
+      'Ask us for a copy of your call history and stats at any time.';
+
+  @override
+  String get pvDelete => 'Delete';
+
+  @override
+  String get pvDeleteBody =>
+      'Deleting your account removes your profile, history, connections and rewards.';
+
+  @override
+  String get pvReadPrivacy => 'Read the Privacy Policy';
+
+  @override
+  String get pvReadTerms => 'Read the Terms of Service';
+
+  @override
+  String get pvAgeReq => 'Age requirement';
+
+  @override
+  String get pvAgeReqBody =>
+      'Reachly is intended for people 13 and older. We do not knowingly collect data from children under 13.';
+
+  @override
+  String get pvDeleteAccountTitle => 'Deleting your account';
+
+  @override
+  String get pvDeleteAccountBody =>
+      'You can delete your account and everything Reachly knows about you at any time. This cannot be undone.';
+
+  @override
+  String get pvDeleteCta => 'Delete my account →';
+
+  @override
+  String pvSummaryNote(String v, String date) {
+    return 'This page is the summary. The current version is v$v, effective $date.';
+  }
+
+  @override
+  String pvAgreedNote(String agreed, String current) {
+    return 'You agreed to v$agreed. The current version is v$current — we will ask you to accept it next time you sign in.';
+  }
+
+  @override
+  String get pvTitle => 'Privacy & Data';
+
+  @override
+  String get judgeBothStayed => 'Both stayed';
+
+  @override
+  String get judgeCallConnected => 'Call connected';
+
+  @override
+  String get judgeCameraOn => 'Camera on';
+
+  @override
+  String get judgeConnectionQuality => 'Connection quality';
+
+  @override
+  String get judgeDailyLimit => 'Daily limit';
+
+  @override
+  String get judgeRightPerson => 'Right person';
+
+  @override
+  String get judgeTimeAccumulated => 'Time accumulated';
+
+  @override
+  String get judgeLongEnough => 'Long enough';
+
+  @override
+  String get judgeUnstable => 'Connection too unstable to count';
+
+  @override
+  String get slotMornings => '6am – 12pm';
+
+  @override
+  String get slotAfternoons => '12pm – 5pm';
+
+  @override
+  String get slotEvenings => '5pm – 10pm';
+
+  @override
+  String get slotWeekends => 'Weekends';
+
+  @override
+  String get setupNewCall => 'New Call';
+
+  @override
+  String get setupFaceToFace => 'Face to face';
+
+  @override
+  String get summaryViewReward => 'View reward 🎉';
+
+  @override
+  String get friendMaybeRemoved => 'They may have removed you.';
+
+  @override
+  String get friendStartCall => 'Start a call';
+
+  @override
+  String get privacyShowMe => 'Show me to others';
+
+  @override
+  String get privacyYourProfile => 'Your profile';
+
+  @override
+  String get authWeakPassword => 'Use at least 6 characters for your password.';
+
+  @override
+  String get authEmailTaken => 'That email is already registered.';
+
+  @override
+  String get authAlreadyHasAccount =>
+      'That email already has an account. Try signing in instead.';
+
+  @override
+  String get authInvalidEmail => 'That doesn\'t look like an email address.';
+
+  @override
+  String get authBadCredential => 'Email or password is incorrect.';
+
+  @override
+  String get authDisabled => 'This account has been disabled.';
+
+  @override
+  String get authTooMany => 'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get authNetwork => 'No connection. Check your network and try again.';
+
+  @override
+  String get authNotEnabled => 'Email sign-in is not enabled for this project.';
+
+  @override
+  String get authGeneric =>
+      'We could not sign you in just now. Please try again.';
 }

@@ -58,7 +58,11 @@ void main() {
   group('[可被发现] 界面入口', () {
     test('隐私页有开关且接到 setDiscoverable', () {
       final String page = read('lib/features/settings/privacy_settings_page.dart');
-      expect(page.contains('Show me to others'), isTrue);
+      // 文案已接入多语言（privacyShowMe）—— 判键名，不判英文原文
+      expect(
+        page.contains('privacyShowMe') || page.contains('Show me to others'),
+        isTrue,
+      );
       expect(page.contains('Switch('), isTrue);
       expect(page.contains('setDiscoverable'), isTrue,
           reason: '开关必须真的调用 setter，不能只是本地 UI 状态');

@@ -2035,6 +2035,816 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'We read every message and usually reply within two business days. Include your device model and app version so we can help faster.'**
   String get supportEmailBody;
+
+  /// No description provided for @catMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Moments'**
+  String get catMoments;
+
+  /// No description provided for @questsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get questsTitle;
+
+  /// No description provided for @questsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get questsToday;
+
+  /// No description provided for @questsThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get questsThisWeek;
+
+  /// No description provided for @questsMonthlyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly challenge'**
+  String get questsMonthlyChallenge;
+
+  /// No description provided for @questsNoMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'No monthly challenge yet.'**
+  String get questsNoMonthly;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added — they’re in your friends list'**
+  String get inviteAdded;
+
+  /// No description provided for @inviteCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get inviteCodeCopied;
+
+  /// No description provided for @inviteCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get inviteCopied;
+
+  /// No description provided for @inviteCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get inviteCopyCode;
+
+  /// No description provided for @inviteCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite link'**
+  String get inviteCopyLink;
+
+  /// No description provided for @inviteLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get inviteLinkCopied;
+
+  /// No description provided for @inviteAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t add them. Try again.'**
+  String get inviteAddFailed;
+
+  /// No description provided for @inviteCodeLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite codes are {n} characters'**
+  String inviteCodeLength(int n);
+
+  /// No description provided for @inviteShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your code with them. Once they add you back, you both show up in each other’s friends list.'**
+  String get inviteShareBody;
+
+  /// No description provided for @invitePrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code only reveals the name you chose. It never exposes your email or phone number.'**
+  String get invitePrivacyNote;
+
+  /// No description provided for @inviteSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to add friends'**
+  String get inviteSignInAgain;
+
+  /// No description provided for @inviteBadCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code doesn’t look right'**
+  String get inviteBadCode;
+
+  /// No description provided for @inviteOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s your own code'**
+  String get inviteOwnCode;
+
+  /// No description provided for @inviteNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has that code'**
+  String get inviteNoMatch;
+
+  /// No description provided for @inviteOrAddByCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Or add by code'**
+  String get inviteOrAddByCode;
+
+  /// No description provided for @summaryNoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t work out the results for this call.'**
+  String get summaryNoResult;
+
+  /// No description provided for @summaryAlmost.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there!'**
+  String get summaryAlmost;
+
+  /// No description provided for @summaryCallEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Call ended'**
+  String get summaryCallEnded;
+
+  /// No description provided for @summaryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get summaryDone;
+
+  /// No description provided for @summaryDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get summaryDuration;
+
+  /// No description provided for @summaryGreatConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Great connection'**
+  String get summaryGreatConnection;
+
+  /// No description provided for @summaryNoCall.
+  ///
+  /// In en, this message translates to:
+  /// **'No call to review'**
+  String get summaryNoCall;
+
+  /// No description provided for @summaryQuestCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest check'**
+  String get summaryQuestCheck;
+
+  /// No description provided for @summaryQuestCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest completed!'**
+  String get summaryQuestCompleted;
+
+  /// No description provided for @friendLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this friend'**
+  String get friendLoadError;
+
+  /// No description provided for @friendBondProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond progress'**
+  String get friendBondProgress;
+
+  /// No description provided for @friendCallsTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls together'**
+  String get friendCallsTogether;
+
+  /// No description provided for @friendInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to Reachly'**
+  String get friendInvite;
+
+  /// No description provided for @friendLastCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Last call'**
+  String get friendLastCall;
+
+  /// No description provided for @friendMaxLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Max level'**
+  String get friendMaxLevel;
+
+  /// No description provided for @friendNoCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No calls yet. Be the first to reach out.'**
+  String get friendNoCalls;
+
+  /// No description provided for @friendRecentCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent calls'**
+  String get friendRecentCalls;
+
+  /// No description provided for @friendReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get friendReport;
+
+  /// No description provided for @unlockHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'ACHIEVEMENT UNLOCKED'**
+  String get unlockHeader;
+
+  /// No description provided for @unlockNoBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'No badges yet'**
+  String get unlockNoBadges;
+
+  /// No description provided for @unlockEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first quest to unlock one.'**
+  String get unlockEmptyHint;
+
+  /// No description provided for @unlockRewardEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward earned'**
+  String get unlockRewardEarned;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportTitle;
+
+  /// No description provided for @reportAlsoBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block this person'**
+  String get reportAlsoBlock;
+
+  /// No description provided for @reportAnonymousNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are anonymous. We never tell the other person who reported them.'**
+  String get reportAnonymousNote;
+
+  /// No description provided for @reportSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get reportSubmit;
+
+  /// No description provided for @reportSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting…'**
+  String get reportSubmitting;
+
+  /// No description provided for @reportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for telling us'**
+  String get reportThanks;
+
+  /// No description provided for @reportBlockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'They have been blocked. They can no longer call you, and they are not told that you blocked them.'**
+  String get reportBlockedNote;
+
+  /// No description provided for @reportWillNotCall.
+  ///
+  /// In en, this message translates to:
+  /// **'They will not be able to call you'**
+  String get reportWillNotCall;
+
+  /// No description provided for @summaryWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out your results…'**
+  String get summaryWorking;
+
+  /// No description provided for @summaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last call summary is no longer available.'**
+  String get summaryUnavailable;
+
+  /// No description provided for @summaryWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With'**
+  String get summaryWith;
+
+  /// No description provided for @summaryType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get summaryType;
+
+  /// No description provided for @summaryBothStayed.
+  ///
+  /// In en, this message translates to:
+  /// **'You both stayed'**
+  String get summaryBothStayed;
+
+  /// No description provided for @summaryShaky.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaky connection'**
+  String get summaryShaky;
+
+  /// No description provided for @pvCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'What we collect'**
+  String get pvCollect;
+
+  /// No description provided for @pvNever.
+  ///
+  /// In en, this message translates to:
+  /// **'What we never do'**
+  String get pvNever;
+
+  /// No description provided for @pvWhoHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'Who helps us run Reachly'**
+  String get pvWhoHelps;
+
+  /// No description provided for @pvControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Your controls'**
+  String get pvControls;
+
+  /// No description provided for @pvFullDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'The full documents'**
+  String get pvFullDocs;
+
+  /// No description provided for @pvAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get pvAccount;
+
+  /// No description provided for @pvAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A user id from Apple, plus the display name and email you choose to share when signing in.'**
+  String get pvAccountBody;
+
+  /// No description provided for @pvProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get pvProfile;
+
+  /// No description provided for @pvProfileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your display name, your photo if you add one, and your invite code.'**
+  String get pvProfileBody;
+
+  /// No description provided for @pvCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls'**
+  String get pvCalls;
+
+  /// No description provided for @pvCallsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Who you called, when, how long, and whether it was voice or video — recorded as call details, never as content.'**
+  String get pvCallsBody;
+
+  /// No description provided for @pvProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get pvProgress;
+
+  /// No description provided for @pvProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks, call totals, minutes, badges, Ember and XP.'**
+  String get pvProgressBody;
+
+  /// No description provided for @pvOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On your device'**
+  String get pvOnDevice;
+
+  /// No description provided for @pvOnDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your age confirmation, notification settings, and the photo you picked are stored locally.'**
+  String get pvOnDeviceBody;
+
+  /// No description provided for @pvNoRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'No recording'**
+  String get pvNoRecording;
+
+  /// No description provided for @pvNoRecordingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly cannot record your calls, and call audio or video is never stored.'**
+  String get pvNoRecordingBody;
+
+  /// No description provided for @pvNoContact.
+  ///
+  /// In en, this message translates to:
+  /// **'No contact upload'**
+  String get pvNoContact;
+
+  /// No description provided for @pvNoContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address book stays on your device. Reachly never asks for it.'**
+  String get pvNoContactBody;
+
+  /// No description provided for @pvNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get pvNoLocation;
+
+  /// No description provided for @pvNoLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not collect where you are.'**
+  String get pvNoLocationBody;
+
+  /// No description provided for @pvNoTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracking'**
+  String get pvNoTracking;
+
+  /// No description provided for @pvNoTrackingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not follow you across other apps or websites, and we do not use your data for advertising.'**
+  String get pvNoTrackingBody;
+
+  /// No description provided for @pvNoSelling.
+  ///
+  /// In en, this message translates to:
+  /// **'No selling data'**
+  String get pvNoSelling;
+
+  /// No description provided for @pvNoSellingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal information is never sold, and never shared for anyone else’s marketing.'**
+  String get pvNoSellingBody;
+
+  /// No description provided for @pvApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get pvApple;
+
+  /// No description provided for @pvAppleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs you in with your Apple ID.'**
+  String get pvAppleBody;
+
+  /// No description provided for @pvFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Firebase'**
+  String get pvFirebase;
+
+  /// No description provided for @pvFirebaseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores your account, call details and progress (servers in the United States).'**
+  String get pvFirebaseBody;
+
+  /// No description provided for @pvAgora.
+  ///
+  /// In en, this message translates to:
+  /// **'Agora'**
+  String get pvAgora;
+
+  /// No description provided for @pvAgoraBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Carries the live audio and video of your calls, so it handles your IP address and the call identifiers.'**
+  String get pvAgoraBody;
+
+  /// No description provided for @pvCloudinary.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudinary'**
+  String get pvCloudinary;
+
+  /// No description provided for @pvCloudinaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores the profile photo you upload.'**
+  String get pvCloudinaryBody;
+
+  /// No description provided for @pvExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get pvExport;
+
+  /// No description provided for @pvExportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask us for a copy of your call history and stats at any time.'**
+  String get pvExportBody;
+
+  /// No description provided for @pvDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get pvDelete;
+
+  /// No description provided for @pvDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account removes your profile, history, connections and rewards.'**
+  String get pvDeleteBody;
+
+  /// No description provided for @pvReadPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Privacy Policy'**
+  String get pvReadPrivacy;
+
+  /// No description provided for @pvReadTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Terms of Service'**
+  String get pvReadTerms;
+
+  /// No description provided for @pvAgeReq.
+  ///
+  /// In en, this message translates to:
+  /// **'Age requirement'**
+  String get pvAgeReq;
+
+  /// No description provided for @pvAgeReqBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachly is intended for people 13 and older. We do not knowingly collect data from children under 13.'**
+  String get pvAgeReqBody;
+
+  /// No description provided for @pvDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account'**
+  String get pvDeleteAccountTitle;
+
+  /// No description provided for @pvDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete your account and everything Reachly knows about you at any time. This cannot be undone.'**
+  String get pvDeleteAccountBody;
+
+  /// No description provided for @pvDeleteCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account →'**
+  String get pvDeleteCta;
+
+  /// No description provided for @pvSummaryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is the summary. The current version is v{v}, effective {date}.'**
+  String pvSummaryNote(String v, String date);
+
+  /// No description provided for @pvAgreedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed to v{agreed}. The current version is v{current} — we will ask you to accept it next time you sign in.'**
+  String pvAgreedNote(String agreed, String current);
+
+  /// No description provided for @pvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Data'**
+  String get pvTitle;
+
+  /// No description provided for @judgeBothStayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Both stayed'**
+  String get judgeBothStayed;
+
+  /// No description provided for @judgeCallConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Call connected'**
+  String get judgeCallConnected;
+
+  /// No description provided for @judgeCameraOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera on'**
+  String get judgeCameraOn;
+
+  /// No description provided for @judgeConnectionQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection quality'**
+  String get judgeConnectionQuality;
+
+  /// No description provided for @judgeDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit'**
+  String get judgeDailyLimit;
+
+  /// No description provided for @judgeRightPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Right person'**
+  String get judgeRightPerson;
+
+  /// No description provided for @judgeTimeAccumulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Time accumulated'**
+  String get judgeTimeAccumulated;
+
+  /// No description provided for @judgeLongEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Long enough'**
+  String get judgeLongEnough;
+
+  /// No description provided for @judgeUnstable.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection too unstable to count'**
+  String get judgeUnstable;
+
+  /// No description provided for @slotMornings.
+  ///
+  /// In en, this message translates to:
+  /// **'6am – 12pm'**
+  String get slotMornings;
+
+  /// No description provided for @slotAfternoons.
+  ///
+  /// In en, this message translates to:
+  /// **'12pm – 5pm'**
+  String get slotAfternoons;
+
+  /// No description provided for @slotEvenings.
+  ///
+  /// In en, this message translates to:
+  /// **'5pm – 10pm'**
+  String get slotEvenings;
+
+  /// No description provided for @slotWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends'**
+  String get slotWeekends;
+
+  /// No description provided for @setupNewCall.
+  ///
+  /// In en, this message translates to:
+  /// **'New Call'**
+  String get setupNewCall;
+
+  /// No description provided for @setupFaceToFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face to face'**
+  String get setupFaceToFace;
+
+  /// No description provided for @summaryViewReward.
+  ///
+  /// In en, this message translates to:
+  /// **'View reward 🎉'**
+  String get summaryViewReward;
+
+  /// No description provided for @friendMaybeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'They may have removed you.'**
+  String get friendMaybeRemoved;
+
+  /// No description provided for @friendStartCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a call'**
+  String get friendStartCall;
+
+  /// No description provided for @privacyShowMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me to others'**
+  String get privacyShowMe;
+
+  /// No description provided for @privacyYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get privacyYourProfile;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters for your password.'**
+  String get authWeakPassword;
+
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That email is already registered.'**
+  String get authEmailTaken;
+
+  /// No description provided for @authAlreadyHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'That email already has an account. Try signing in instead.'**
+  String get authAlreadyHasAccount;
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That doesn\'t look like an email address.'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authBadCredential.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect.'**
+  String get authBadCredential;
+
+  /// No description provided for @authDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get authDisabled;
+
+  /// No description provided for @authTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment and try again.'**
+  String get authTooMany;
+
+  /// No description provided for @authNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your network and try again.'**
+  String get authNetwork;
+
+  /// No description provided for @authNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sign-in is not enabled for this project.'**
+  String get authNotEnabled;
+
+  /// No description provided for @authGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not sign you in just now. Please try again.'**
+  String get authGeneric;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
