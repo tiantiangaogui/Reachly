@@ -234,12 +234,12 @@ class _FriendTile extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    BondBadge(label: friend.bondLabel, color: bondColor),
+                    BondBadge(label: friend.bondLabelOf(AppL10n.of(context)), color: bondColor),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  friend.statusLabel,
+                  friend.statusLabelOf(AppL10n.of(context)),
                   style: const TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,

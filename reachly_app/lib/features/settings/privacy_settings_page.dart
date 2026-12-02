@@ -138,7 +138,11 @@ class PrivacySettingsPage extends ConsumerWidget {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      _consentLine(ref.watch(sessionProvider)),
+                      _consentLine(
+                        ref.watch(sessionProvider),
+                        AppL10n.of(context),
+                        MaterialLocalizations.of(context),
+                      ),
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
@@ -246,35 +250,27 @@ class PrivacySettingsPage extends ConsumerWidget {
 ///   - 已接受且与现行版本一致 → 给出具体版本与日期
 ///   - 接受过、但现行版本已升 → 明说已更新，并说明下次登录会重新询问
 ///   - 从未接受               → 绝不说「你已同意」，只报当前版本
-String _consentLine(SessionState session) {
+///
+/// 日期用 `MaterialLocalizations.formatMediumDate` 而不是自己拼：
+/// 自拼的 `Jan / Feb …` 在德语里是错的（应为 `28. Nov. 2026`），
+/// 而 Flutter 已经为每个支持的语言内置了这套格式，不需要再引 intl 的语言数据。
+String _consentLine(
+  SessionState session,
+  AppL10n l10n,
+  MaterialLocalizations material,
+) {
   if (session.termsVersion.isEmpty) {
-    return 'This page is the summary. The current version is '
-        'v$kLegalVersion, effective $kLegalEffectiveDate.';
+    return l10n.pvSummaryNote(kLegalVersion, kLegalEffectiveDate);
   }
   if (!session.termsAccepted) {
-    return 'You agreed to v${session.termsVersion}. The current version is '
-        'v$kLegalVersion \u2014 we will ask you to accept it next time you '
-        'sign in.';
+    return l10n.pvAgreedNote(session.termsVersion, kLegalVersion);
   }
   final int ms = session.termsAcceptedAtMs;
-  final String when = ms <= 0 ? '' : ' on ${_formatLegalDate(ms)}';
-  return 'You agreed to v${session.termsVersion}$when. This page is the '
-      'summary \u2014 the links below are the full text.';
-}
-
-const List<String> _monthNames = <String>[
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
-
-/// 格式化同意日期。
-///
-/// 手写而不引入 `intl`：全工程只需要这一种日期格式，为它拉一个带语言数据的
-/// 依赖（数百 KB）不划算，而且 `intl` 还要额外处理 `initializeDateFormatting`
-/// 的初始化时机。
-String _formatLegalDate(int ms) {
-  final DateTime d = DateTime.fromMillisecondsSinceEpoch(ms);
-  return '${_monthNames[d.month - 1]} ${d.day}, ${d.year}';
+  if (ms <= 0) return l10n.pvAgreedSummaryPlain(session.termsVersion);
+  return l10n.pvAgreedSummaryDated(
+    session.termsVersion,
+    material.formatMediumDate(DateTime.fromMillisecondsSinceEpoch(ms)),
+  );
 }
 
 /// 「可被发现」开关 —— 控制自己是否出现在 Friends ▸ Online 列表里。
@@ -310,10 +306,8 @@ class _DiscoverableCard extends ConsumerWidget {
                 SizedBox(height: 4),
                 Text(
                   on
-                      ? 'Your name and photo appear in the online list, so other '
-                          'Reachly users can see you are around.'
-                      : 'You are hidden from the online list. Nobody can see '
-                          'you there.',
+                      ? AppL10n.of(context).pvVisibleBody
+                      : AppL10n.of(context).pvHiddenBody,
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.4,

@@ -3,6 +3,7 @@
 /// 权威来源：`config/data-models.json` → tables.friendships。
 library;
 
+import '../../l10n/app_localizations.dart';
 import 'active_slots.dart';
 
 enum BondLevel { acquaintance, friend, closeFriend, bestFriend, soulBond }
@@ -70,18 +71,19 @@ class Friend {
   /// 就是让好友列表里那句「Available / Usually …」不再是写死的常量。
   final List<String> activeSlots;
 
-  String get bondLabel => switch (bondLevel) {
-        BondLevel.acquaintance => 'Acquaintance',
-        BondLevel.friend => 'Friend',
-        BondLevel.closeFriend => 'Close Friend',
-        BondLevel.bestFriend => 'Best Friend',
-        BondLevel.soulBond => 'Soul Bond',
+  /// 连结等级名（好友卡片 / 详情页上的那颗小标签）。
+  String bondLabelOf(AppL10n l10n) => switch (bondLevel) {
+        BondLevel.acquaintance => l10n.bondAcquaintance,
+        BondLevel.friend => l10n.bondFriend,
+        BondLevel.closeFriend => l10n.bondCloseFriend,
+        BondLevel.bestFriend => l10n.bondBestFriend,
+        BondLevel.soulBond => l10n.bondSoulBond,
       };
 
-  String get statusLabel => switch (status) {
-        PresenceStatus.online => 'Online now',
-        PresenceStatus.available => _availableLabel,
-        PresenceStatus.offline => _lastSeenLabel,
+  String statusLabelOf(AppL10n l10n) => switch (status) {
+        PresenceStatus.online => l10n.onlineNow,
+        PresenceStatus.available => _availableLabel(l10n),
+        PresenceStatus.offline => _lastSeenLabel(l10n),
       };
 
   /// 「现在能不能打」这一行的文案 —— **全部来自真实数据**。
@@ -97,21 +99,21 @@ class Friend {
   /// `'Available 7–9pm'`，而 `availableHint` 全项目没有任何写入点。
   /// 于是每个人、任何时候看到的都是同一句话 —— 而且它看起来像真实数据，
   /// 用户会据此判断「现在能不能打」，然后打不通。
-  String get _availableLabel {
+  String _availableLabel(AppL10n l10n) {
     // 兜底一句显式声明：给测试与极端场景留一个不依赖档位的覆盖点。
     if (availableHint.isNotEmpty) return availableHint;
     if (activeSlots.isNotEmpty) {
       return ActiveSlots.isNow(activeSlots, DateTime.now())
-          ? 'Available now'
-          : 'Usually ${ActiveSlots.summary(activeSlots)}';
+          ? l10n.statusAvailableNow
+          : l10n.statusUsually(ActiveSlots.summaryOf(l10n, activeSlots));
     }
-    return _lastSeenLabel;
+    return _lastSeenLabel(l10n);
   }
 
   /// 没有档位信息时，退回「上次通话多久之前」—— 这是本端真实记录的事实。
-  String get _lastSeenLabel => lastCallAt == null
-      ? 'No calls yet'
-      : 'Last seen ${_relativeFrom(lastCallAt!)}';
+  String _lastSeenLabel(AppL10n l10n) => lastCallAt == null
+      ? l10n.statusNoCalls
+      : l10n.statusLastSeen(_relativeFrom(l10n, lastCallAt!));
 
   /// 活跃档位是否覆盖当前时刻（决定状态点的颜色）。
   ///
@@ -131,12 +133,12 @@ class Friend {
 
   bool get hasCalledBefore => lastCallAt != null;
 
-  static String _relativeFrom(DateTime t) {
+  static String _relativeFrom(AppL10n l10n, DateTime t) {
     final Duration d = DateTime.now().difference(t);
-    if (d.inMinutes < 60) return '${d.inMinutes}m ago';
-    if (d.inHours < 24) return '${d.inHours}h ago';
-    if (d.inDays < 7) return '${d.inDays}d ago';
-    return '${(d.inDays / 7).floor()}w ago';
+    if (d.inMinutes < 60) return l10n.timeMinutesAgo(d.inMinutes);
+    if (d.inHours < 24) return l10n.timeHoursAgo(d.inHours);
+    if (d.inDays < 7) return l10n.timeDaysAgo(d.inDays);
+    return l10n.timeWeeksAgo((d.inDays / 7).floor());
   }
 
   Friend copyWith({

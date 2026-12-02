@@ -35,7 +35,9 @@ class ActiveSlots {
     'weekends',
   ];
 
-  /// 档位 → 展示文案（用在「Usually evenings」这类句子里）。
+  /// 档位 → 名称（用在「Usually evenings」这类句子里，以及设置页的行标题）。
+  ///
+  /// 这里只留英文兜底：真正的展示文案在 `slotNameOf` 里按语言取。
   static const Map<String, String> labels = <String, String>{
     'mornings': 'mornings',
     'afternoons': 'afternoons',
@@ -45,6 +47,8 @@ class ActiveSlots {
   };
 
   /// 档位 → 设置页里的一句说明（含具体时段，让用户知道自己在声明什么）。
+  ///
+  /// 同上，英文兜底；展示走 `slotHintOf`。
   static const Map<String, String> hints = <String, String>{
     'mornings': '6am – 12pm',
     'afternoons': '12pm – 5pm',
@@ -111,10 +115,10 @@ class ActiveSlots {
     return false;
   }
 
-  /// 「Usually evenings」里的那半句。
-  static String summary(List<String> slots) {
+  /// 「Usually evenings」里的那半句（档位**名称**，不是时间区间）。
+  static String summaryOf(AppL10n l10n, List<String> slots) {
     final List<String> names = slots
-        .map((String s) => labels[s] ?? s)
+        .map((String s) => slotNameOf(l10n, s, labels[s] ?? s))
         .toList(growable: false);
     if (names.isEmpty) return '';
     if (names.length == 1) return names.first;
@@ -123,11 +127,26 @@ class ActiveSlots {
 }
 
 
-/// 时段展示名。数据里存的是 id 与英文区间，展示时按语言取。
-String slotLabelOf(AppL10n l10n, String id, String fallback) => switch (id) {
+/// 时段**名称**（用于「通常 evenings」这类句子）。
+///
+/// 与 [slotHintOf] 分开：名称是名词短语，说明是「具体几点到几点」。
+/// 两者混用会让设置页的行标题变成一串时间（早先就是这样，标题和副标题
+/// 都显示 6am–12pm，看起来像重复）。
+String slotNameOf(AppL10n l10n, String id, String fallback) => switch (id) {
+      'mornings' => l10n.slotNameMornings,
+      'afternoons' => l10n.slotNameAfternoons,
+      'evenings' => l10n.slotNameEvenings,
+      'lateNights' => l10n.slotNameLateNights,
+      'weekends' => l10n.slotNameWeekends,
+      _ => fallback,
+    };
+
+/// 时段**区间说明**（设置页行标题下面那行灰字）。
+String slotHintOf(AppL10n l10n, String id, String fallback) => switch (id) {
       'mornings' => l10n.slotMornings,
       'afternoons' => l10n.slotAfternoons,
       'evenings' => l10n.slotEvenings,
+      'lateNights' => l10n.slotLateNights,
       'weekends' => l10n.slotWeekends,
       _ => fallback,
     };

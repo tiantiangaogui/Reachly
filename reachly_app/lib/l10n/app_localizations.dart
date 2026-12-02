@@ -2751,7 +2751,7 @@ abstract class AppL10n {
   /// No description provided for @slotWeekends.
   ///
   /// In en, this message translates to:
-  /// **'Weekends'**
+  /// **'All day, Saturday and Sunday'**
   String get slotWeekends;
 
   /// No description provided for @setupNewCall.
@@ -3258,11 +3258,215 @@ abstract class AppL10n {
   /// **'{n} more calls to reach the next bond level.'**
   String friendNextBond(int n);
 
-  /// No description provided for @friendDaysAgo.
+  /// No description provided for @pvVisibleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and photo appear in the online list, so other Reachly users can see you are around.'**
+  String get pvVisibleBody;
+
+  /// No description provided for @pvHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are hidden from the online list. Nobody can see you there.'**
+  String get pvHiddenBody;
+
+  /// No description provided for @pvAgreedSummaryDated.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed to v{agreed} on {date}. This page is the summary — the links below are the full text.'**
+  String pvAgreedSummaryDated(String agreed, String date);
+
+  /// No description provided for @pvAgreedSummaryPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed to v{agreed}. This page is the summary — the links below are the full text.'**
+  String pvAgreedSummaryPlain(String agreed);
+
+  /// No description provided for @reportNoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report has been noted.'**
+  String get reportNoted;
+
+  /// No description provided for @reportWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get reportWhatHappened;
+
+  /// No description provided for @reportWhatHappenedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened with {name}?'**
+  String reportWhatHappenedWith(String name);
+
+  /// No description provided for @editNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name cannot be empty.'**
+  String get editNameEmpty;
+
+  /// No description provided for @editNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get editNameHint;
+
+  /// No description provided for @editNameCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the name your friends see in their list.'**
+  String get editNameCaption;
+
+  /// No description provided for @inviteYourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite code'**
+  String get inviteYourCode;
+
+  /// No description provided for @inviteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get inviteAdd;
+
+  /// No description provided for @availNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing selected. Friends will only see when you last spoke — you can still be called at any time.'**
+  String get availNoneHint;
+
+  /// No description provided for @availSetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see “Usually {slots}” next to your name, or “Available now” while it is inside one of these times.'**
+  String availSetHint(String slots);
+
+  /// No description provided for @timeDaysAgo.
   ///
   /// In en, this message translates to:
   /// **'{n}d ago'**
-  String friendDaysAgo(int n);
+  String timeDaysAgo(int n);
+
+  /// No description provided for @slotNameMornings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mornings'**
+  String get slotNameMornings;
+
+  /// No description provided for @slotNameAfternoons.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoons'**
+  String get slotNameAfternoons;
+
+  /// No description provided for @slotNameEvenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Evenings'**
+  String get slotNameEvenings;
+
+  /// No description provided for @slotNameLateNights.
+  ///
+  /// In en, this message translates to:
+  /// **'Late nights'**
+  String get slotNameLateNights;
+
+  /// No description provided for @slotNameWeekends.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekends'**
+  String get slotNameWeekends;
+
+  /// No description provided for @slotLateNights.
+  ///
+  /// In en, this message translates to:
+  /// **'10pm – 2am'**
+  String get slotLateNights;
+
+  /// No description provided for @statusAvailableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now'**
+  String get statusAvailableNow;
+
+  /// No description provided for @statusUsually.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually {slots}'**
+  String statusUsually(String slots);
+
+  /// No description provided for @statusNoCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'No calls yet'**
+  String get statusNoCalls;
+
+  /// No description provided for @statusLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {when}'**
+  String statusLastSeen(String when);
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m ago'**
+  String timeMinutesAgo(int n);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h ago'**
+  String timeHoursAgo(int n);
+
+  /// No description provided for @bondAcquaintance.
+  ///
+  /// In en, this message translates to:
+  /// **'Acquaintance'**
+  String get bondAcquaintance;
+
+  /// No description provided for @bondFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get bondFriend;
+
+  /// No description provided for @bondCloseFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Close friend'**
+  String get bondCloseFriend;
+
+  /// No description provided for @bondBestFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Best friend'**
+  String get bondBestFriend;
+
+  /// No description provided for @bondSoulBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Soul bond'**
+  String get bondSoulBond;
+
+  /// No description provided for @timeWeeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}w ago'**
+  String timeWeeksAgo(int n);
+
+  /// No description provided for @todayTopicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ask how the move went'**
+  String get todayTopicHint;
+
+  /// No description provided for @blockedUnblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is unblocked'**
+  String blockedUnblocked(String name);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

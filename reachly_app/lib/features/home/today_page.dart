@@ -432,7 +432,7 @@ class _TalkNextEditorSheetState extends State<_TalkNextEditorSheet> {
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
                 decoration: InputDecoration(
-                  hintText: 'e.g. Ask how the move went',
+                  hintText: AppL10n.of(context).todayTopicHint,
                   filled: true,
                   fillColor: ReachlyColors.background,
                   border: OutlineInputBorder(
@@ -951,12 +951,12 @@ class _FriendCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 8),
-                    BondBadge(label: friend.bondLabel, color: bondColor),
+                    BondBadge(label: friend.bondLabelOf(AppL10n.of(context)), color: bondColor),
                   ],
                 ),
                 SizedBox(height: 2),
                 Text(
-                  friend.statusLabel,
+                  friend.statusLabelOf(AppL10n.of(context)),
                   style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkTertiary,

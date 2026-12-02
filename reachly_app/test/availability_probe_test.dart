@@ -3,13 +3,14 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:reachly_app/core/models/active_slots.dart';
+import 'package:reachly_app/l10n/app_localizations_en.dart';
 import 'package:reachly_app/core/models/friend.dart';
 
 /// 冻结「好友列表的活跃状态」这条链路：它原来是**写死的常量**。
 ///
 /// ## 修之前
 ///
-/// `Friend.statusLabel` 在 `availableHint` 为空时直接返回
+/// `Friend.statusLabelOf` 在 `availableHint` 为空时直接返回
 /// `'Available 7–9pm'`，而 `availableHint` 全项目**没有任何写入点**
 /// （`account_service` 构造 Friend 时传空串，`Friend.fromSignal` 也不传）。
 /// 于是：
@@ -28,6 +29,9 @@ import 'package:reachly_app/core/models/friend.dart';
 ///   声明了但此刻不在 → `Usually evenings`
 ///   没声明 → 退回本端真实观测到的「上次通话多久之前」
 void main() {
+  // 这些断言只验「文案来自真实数据」，所以固定用英文语种取词。
+  final AppL10nEn en = AppL10nEn();
+
   group('[机制] ActiveSlots 的时段判定', () {
     test('★ 每个档位覆盖它自己那个时段，且不越界', () {
       // 周三（weekday=3）测工作日的四个档位。
@@ -92,18 +96,19 @@ void main() {
     });
 
     test('摘要文案读得懂（设置页与好友列表共用）', () {
-      expect(ActiveSlots.summary(<String>['evenings']), 'evenings');
-      expect(ActiveSlots.summary(<String>['lateNights']), 'late nights');
-      expect(ActiveSlots.summary(<String>['mornings', 'evenings']),
-          'mornings & evenings');
+      expect(ActiveSlots.summaryOf(en, <String>['evenings']), 'Evenings');
+      expect(ActiveSlots.summaryOf(en, <String>['lateNights']), 'Late nights');
+      expect(ActiveSlots.summaryOf(en, <String>['mornings', 'evenings']),
+          'Mornings & Evenings');
       expect(
-        ActiveSlots.summary(<String>['mornings', 'afternoons', 'weekends']),
-        'mornings, afternoons & weekends',
+        ActiveSlots.summaryOf(
+            en, <String>['mornings', 'afternoons', 'weekends']),
+        'Mornings, Afternoons & Weekends',
       );
     });
   });
 
-  group('[机制] Friend.statusLabel 来自真实数据', () {
+  group('[机制] Friend.statusLabelOf 来自真实数据', () {
     Friend friend({List<String> slots = const <String>[], DateTime? lastCall}) =>
         Friend(
           id: 'peer-1',
@@ -119,8 +124,8 @@ void main() {
       // 周三 20:00 —— 正好落在一个「看起来像 7-9pm」的时刻。
       // 若还有那行常量，这里会读到它。
       final Friend f = friend();
-      expect(f.statusLabel, isNot(contains('7–9pm')));
-      expect(f.statusLabel, isNot(contains('7-9pm')));
+      expect(f.statusLabelOf(en), isNot(contains('7–9pm')));
+      expect(f.statusLabelOf(en), isNot(contains('7-9pm')));
 
       final String lib = _readAllLib();
       expect(lib.contains('Available 7–9pm'), isFalse,
@@ -135,9 +140,9 @@ void main() {
       // 而「不在任何档位内」的时刻为 Usually …。用显式的判定函数取反来验证。
       final bool inAnySlot = ActiveSlots.isNow(f.activeSlots, DateTime.now());
       if (inAnySlot) {
-        expect(f.statusLabel, 'Available now');
+        expect(f.statusLabelOf(en), 'Available now');
       } else {
-        expect(f.statusLabel, startsWith('Usually '));
+        expect(f.statusLabelOf(en), startsWith('Usually '));
       }
     });
 
@@ -146,17 +151,17 @@ void main() {
       final Friend f = friend(slots: <String>['mornings']);
       final DateTime at4am = DateTime(2026, 9, 23, 4);
       expect(f.isAvailableNow(at4am), isFalse);
-      // statusLabel 内部用的是 DateTime.now()，所以这里只验「一定不在」那半边，
+      // statusLabelOf 内部用的是 DateTime.now()，所以这里只验「一定不在」那半边，
       // 文案本身由下一条钉住。
-      expect('Usually ${ActiveSlots.summary(f.activeSlots)}',
-          'Usually mornings');
+      expect('Usually ${ActiveSlots.summaryOf(en, f.activeSlots)}',
+          'Usually Mornings');
     });
 
     test('★ 没声明档位 → 退回本端真实观测到的「上次通话」', () {
       final DateTime threeDaysAgo =
           DateTime.now().subtract(const Duration(days: 3));
-      expect(friend(lastCall: threeDaysAgo).statusLabel, 'Last seen 3d ago');
-      expect(friend().statusLabel, 'No calls yet');
+      expect(friend(lastCall: threeDaysAgo).statusLabelOf(en), 'Last seen 3d ago');
+      expect(friend().statusLabelOf(en), 'No calls yet');
       expect(friend().isAvailableNow(DateTime.now()), isFalse,
           reason: '没声明档位时状态点不该是绿色 —— 那是「现在可打」的意思');
     });
@@ -170,7 +175,7 @@ void main() {
         status: PresenceStatus.available,
         availableHint: 'Back on Monday',
       );
-      expect(f.statusLabel, 'Back on Monday');
+      expect(f.statusLabelOf(en), 'Back on Monday');
     });
   });
 

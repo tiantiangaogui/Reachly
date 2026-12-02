@@ -512,7 +512,7 @@
   "slotMornings": "6am – 12pm",
   "slotAfternoons": "12pm – 5pm",
   "slotEvenings": "5pm – 10pm",
-  "slotWeekends": "Weekends",
+  "slotWeekends": "All day, Saturday and Sunday",
   "setupNewCall": "New Call",
   "setupFaceToFace": "Face to face",
   "summaryViewReward": "View reward 🎉",
@@ -690,11 +690,118 @@
       }
     }
   },
-  "friendDaysAgo": "{n}d ago",
-  "@friendDaysAgo": {
+  "pvVisibleBody": "Your name and photo appear in the online list, so other Reachly users can see you are around.",
+  "pvHiddenBody": "You are hidden from the online list. Nobody can see you there.",
+  "pvAgreedSummaryDated": "You agreed to v{agreed} on {date}. This page is the summary — the links below are the full text.",
+  "@pvAgreedSummaryDated": {
+    "placeholders": {
+      "agreed": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pvAgreedSummaryPlain": "You agreed to v{agreed}. This page is the summary — the links below are the full text.",
+  "@pvAgreedSummaryPlain": {
+    "placeholders": {
+      "agreed": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNoted": "Your report has been noted.",
+  "reportWhatHappened": "What happened?",
+  "reportWhatHappenedWith": "What happened with {name}?",
+  "@reportWhatHappenedWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editNameEmpty": "Your name cannot be empty.",
+  "editNameHint": "Your name",
+  "editNameCaption": "This is the name your friends see in their list.",
+  "inviteYourCode": "Your invite code",
+  "inviteAdd": "Add",
+  "availNoneHint": "Nothing selected. Friends will only see when you last spoke — you can still be called at any time.",
+  "availSetHint": "Friends see “Usually {slots}” next to your name, or “Available now” while it is inside one of these times.",
+  "@availSetHint": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "timeDaysAgo": "{n}d ago",
+  "slotNameMornings": "Mornings",
+  "slotNameAfternoons": "Afternoons",
+  "slotNameEvenings": "Evenings",
+  "slotNameLateNights": "Late nights",
+  "slotNameWeekends": "Weekends",
+  "slotLateNights": "10pm – 2am",
+  "statusAvailableNow": "Available now",
+  "statusUsually": "Usually {slots}",
+  "statusNoCalls": "No calls yet",
+  "statusLastSeen": "Last seen {when}",
+  "timeMinutesAgo": "{n}m ago",
+  "timeHoursAgo": "{n}h ago",
+  "bondAcquaintance": "Acquaintance",
+  "bondFriend": "Friend",
+  "bondCloseFriend": "Close friend",
+  "bondBestFriend": "Best friend",
+  "bondSoulBond": "Soul bond",
+  "@timeDaysAgo": {
     "placeholders": {
       "n": {
         "type": "int"
+      }
+    }
+  },
+  "@statusUsually": {
+    "placeholders": {
+      "slots": {
+        "type": "String"
+      }
+    }
+  },
+  "@statusLastSeen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeHoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeWeeksAgo": "{n}w ago",
+  "@timeWeeksAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTopicHint": "e.g. Ask how the move went",
+  "blockedUnblocked": "{name} is unblocked",
+  "@blockedUnblocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
     }
   }

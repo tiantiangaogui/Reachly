@@ -108,10 +108,10 @@ class _Body extends ConsumerWidget {
                   ),
                 ),
                 SizedBox(height: 8),
-                BondBadge(label: friend.bondLabel, color: bondColor),
+                BondBadge(label: friend.bondLabelOf(AppL10n.of(context)), color: bondColor),
                 SizedBox(height: 6),
                 Text(
-                  friend.statusLabel,
+                  friend.statusLabelOf(AppL10n.of(context)),
                   style: TextStyle(
                     fontSize: 13,
                     color: ReachlyColors.inkTertiary,
@@ -265,7 +265,7 @@ class _Body extends ConsumerWidget {
     if (days == null) return '—';
     if (days == 0) return l10n.friendToday;
     if (days == 1) return l10n.friendYesterday;
-    return l10n.friendDaysAgo(days);
+    return l10n.timeDaysAgo(days);
   }
 }
 

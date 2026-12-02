@@ -133,7 +133,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       return;
     }
     if (nameChanged && trimmed.isEmpty) {
-      _toast('Your name cannot be empty.');
+      _toast(AppL10n.of(context).editNameEmpty);
       return;
     }
     // 体积在客户端先拦一道，理由：服务层把「太大」和「网络失败」都压成
@@ -254,7 +254,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                     _nameField(),
                     SizedBox(height: 8),
                     Text(
-                      'This is the name your friends see in their list.',
+                      AppL10n.of(context).editNameCaption,
                       style: TextStyle(
                         fontSize: 12,
                         color: ReachlyColors.inkTertiary,
@@ -457,7 +457,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
         decoration: InputDecoration(
           border: InputBorder.none,
           counterText: '',
-          hintText: 'Your name',
+          hintText: AppL10n.of(context).editNameHint,
           hintStyle: TextStyle(
             fontSize: 16,
             color: ReachlyColors.inkTertiary,

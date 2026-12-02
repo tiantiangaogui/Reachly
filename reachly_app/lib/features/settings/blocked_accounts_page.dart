@@ -118,7 +118,7 @@ class BlockedAccountsPage extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${entry.targetName} is unblocked'),
+        content: Text(AppL10n.of(context).blockedUnblocked(entry.targetName)),
         behavior: SnackBarBehavior.floating,
         backgroundColor: ReachlyColors.ink,
       ),

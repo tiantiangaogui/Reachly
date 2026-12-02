@@ -1352,7 +1352,7 @@ class AppL10nZh extends AppL10n {
   String get slotEvenings => '下午 5 點 – 晚上 10 點';
 
   @override
-  String get slotWeekends => '週末';
+  String get slotWeekends => '周六日全天';
 
   @override
   String get setupNewCall => '新通話';
@@ -1631,8 +1631,130 @@ class AppL10nZh extends AppL10n {
   }
 
   @override
-  String friendDaysAgo(int n) {
+  String get pvVisibleBody => '你的名字和照片会出现在在线列表，其他 Reachly 用户能看到你在线。';
+
+  @override
+  String get pvHiddenBody => '你已从在线列表隐藏，那里没有人看得到你。';
+
+  @override
+  String pvAgreedSummaryDated(String agreed, String date) {
+    return '你已于 $date 同意 v$agreed。这一页是摘要，下方链接是完整条文。';
+  }
+
+  @override
+  String pvAgreedSummaryPlain(String agreed) {
+    return '你已同意 v$agreed。这一页是摘要，下方链接是完整条文。';
+  }
+
+  @override
+  String get reportNoted => '已收到你的举报。';
+
+  @override
+  String get reportWhatHappened => '发生了什么事？';
+
+  @override
+  String reportWhatHappenedWith(String name) {
+    return '$name 发生了什么事？';
+  }
+
+  @override
+  String get editNameEmpty => '名字不能留空。';
+
+  @override
+  String get editNameHint => '你的名字';
+
+  @override
+  String get editNameCaption => '好友在列表里看到的就是这个名字。';
+
+  @override
+  String get inviteYourCode => '你的邀请码';
+
+  @override
+  String get inviteAdd => '添加';
+
+  @override
+  String get availNoneHint => '没有选择任何时段。好友只会看到你上次通话的时间，你仍然随时可以被拨打。';
+
+  @override
+  String availSetHint(String slots) {
+    return '好友会在你的名字旁看到「通常 $slots」，若现在正好落在其中一个时段则显示「现在可通话」。';
+  }
+
+  @override
+  String timeDaysAgo(int n) {
     return '$n 天前';
+  }
+
+  @override
+  String get slotNameMornings => '上午';
+
+  @override
+  String get slotNameAfternoons => '下午';
+
+  @override
+  String get slotNameEvenings => '晚上';
+
+  @override
+  String get slotNameLateNights => '深夜';
+
+  @override
+  String get slotNameWeekends => '周末';
+
+  @override
+  String get slotLateNights => '晚上 10 点 – 凌晨 2 点';
+
+  @override
+  String get statusAvailableNow => '现在可通话';
+
+  @override
+  String statusUsually(String slots) {
+    return '通常 $slots';
+  }
+
+  @override
+  String get statusNoCalls => '还没有通话';
+
+  @override
+  String statusLastSeen(String when) {
+    return '上次通话 $when';
+  }
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n 分钟前';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n 小时前';
+  }
+
+  @override
+  String get bondAcquaintance => '认识的人';
+
+  @override
+  String get bondFriend => '好友';
+
+  @override
+  String get bondCloseFriend => '挚友';
+
+  @override
+  String get bondBestFriend => '最好的朋友';
+
+  @override
+  String get bondSoulBond => '灵魂伴侣';
+
+  @override
+  String timeWeeksAgo(int n) {
+    return '$n 周前';
+  }
+
+  @override
+  String get todayTopicHint => '例如：问问搬家的事';
+
+  @override
+  String blockedUnblocked(String name) {
+    return '已解除封锁 $name';
   }
 }
 
@@ -2984,7 +3106,7 @@ class AppL10nZhHant extends AppL10nZh {
   String get slotEvenings => '下午 5 點 – 晚上 10 點';
 
   @override
-  String get slotWeekends => '週末';
+  String get slotWeekends => '週六日全天';
 
   @override
   String get setupNewCall => '新通話';
@@ -3263,7 +3385,129 @@ class AppL10nZhHant extends AppL10nZh {
   }
 
   @override
-  String friendDaysAgo(int n) {
+  String get pvVisibleBody => '你的名字與照片會出現在線上列表，其他 Reachly 使用者能看到你在線上。';
+
+  @override
+  String get pvHiddenBody => '你已從線上列表隱藏，那裡沒有人看得到你。';
+
+  @override
+  String pvAgreedSummaryDated(String agreed, String date) {
+    return '你已於 $date 同意 v$agreed。這一頁是摘要，下方連結是完整條文。';
+  }
+
+  @override
+  String pvAgreedSummaryPlain(String agreed) {
+    return '你已同意 v$agreed。這一頁是摘要，下方連結是完整條文。';
+  }
+
+  @override
+  String get reportNoted => '已收到你的檢舉。';
+
+  @override
+  String get reportWhatHappened => '發生了什麼事？';
+
+  @override
+  String reportWhatHappenedWith(String name) {
+    return '$name 發生了什麼事？';
+  }
+
+  @override
+  String get editNameEmpty => '名字不能留空。';
+
+  @override
+  String get editNameHint => '你的名字';
+
+  @override
+  String get editNameCaption => '好友在名單裡看到的就是這個名字。';
+
+  @override
+  String get inviteYourCode => '你的邀請碼';
+
+  @override
+  String get inviteAdd => '新增';
+
+  @override
+  String get availNoneHint => '沒有勾選任何時段。好友只會看到你上次通話的時間，你仍然隨時可以被撥打。';
+
+  @override
+  String availSetHint(String slots) {
+    return '好友會在你的名字旁看到「通常 $slots」，若現在正好落在其中一個時段則顯示「現在可通話」。';
+  }
+
+  @override
+  String timeDaysAgo(int n) {
     return '$n 天前';
+  }
+
+  @override
+  String get slotNameMornings => '上午';
+
+  @override
+  String get slotNameAfternoons => '下午';
+
+  @override
+  String get slotNameEvenings => '晚上';
+
+  @override
+  String get slotNameLateNights => '深夜';
+
+  @override
+  String get slotNameWeekends => '週末';
+
+  @override
+  String get slotLateNights => '晚上 10 點 – 凌晨 2 點';
+
+  @override
+  String get statusAvailableNow => '現在可通話';
+
+  @override
+  String statusUsually(String slots) {
+    return '通常 $slots';
+  }
+
+  @override
+  String get statusNoCalls => '還沒有通話';
+
+  @override
+  String statusLastSeen(String when) {
+    return '上次通話 $when';
+  }
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n 分鐘前';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n 小時前';
+  }
+
+  @override
+  String get bondAcquaintance => '認識的人';
+
+  @override
+  String get bondFriend => '好友';
+
+  @override
+  String get bondCloseFriend => '摯友';
+
+  @override
+  String get bondBestFriend => '最好的朋友';
+
+  @override
+  String get bondSoulBond => '靈魂伴侶';
+
+  @override
+  String timeWeeksAgo(int n) {
+    return '$n 週前';
+  }
+
+  @override
+  String get todayTopicHint => '例如：問問搬家的事';
+
+  @override
+  String blockedUnblocked(String name) {
+    return '已解除封鎖 $name';
   }
 }

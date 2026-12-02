@@ -23,9 +23,9 @@ class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
   /// 昵称作为「编辑资料」那一行的摘要，让用户不必点进去就知道当前叫什么。
-  static String _nameHint(WidgetRef ref) {
+  static String _nameHint(WidgetRef ref, AppL10n l10n) {
     final String name = ref.watch(sessionProvider).displayName.trim();
-    return name.isEmpty ? 'Friend' : name;
+    return name.isEmpty ? l10n.profileFriend : name;
   }
 
   @override
@@ -70,7 +70,7 @@ class SettingsPage extends ConsumerWidget {
                     _Row(
                       icon: Icons.person_outline_rounded,
                       label: l10n.settingsEditProfile,
-                      hint: _nameHint(ref),
+                      hint: _nameHint(ref, l10n),
                       onTap: () => context.push('/profile/edit'),
                     ),
                   ],
@@ -112,7 +112,7 @@ class SettingsPage extends ConsumerWidget {
                       // 好友列表里显示的是**对方的**声明。
                       hint: session.activeSlots.isEmpty
                           ? l10n.settingsNotSet
-                          : ActiveSlots.summary(session.activeSlots),
+                          : ActiveSlots.summaryOf(l10n, session.activeSlots),
                       onTap: () => context.push('/settings/availability'),
                     ),
                     const Divider(height: 1, color: ReachlyColors.stroke),
@@ -346,6 +346,7 @@ class AvailabilitySettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final SessionState session = ref.watch(sessionProvider);
     final List<String> mine = session.activeSlots;
+    final AppL10n l10n = AppL10n.of(context);
 
     return Scaffold(
       backgroundColor: ReachlyColors.background,
@@ -397,7 +398,8 @@ class AvailabilitySettingsPage extends ConsumerWidget {
                       _ => Icons.weekend_rounded,
                     },
                     label: _slotTitle(AppL10n.of(context), ActiveSlots.all[i]),
-                    subtitle: ActiveSlots.hints[ActiveSlots.all[i]] ?? '',
+                    subtitle: slotHintOf(AppL10n.of(context), ActiveSlots.all[i],
+                        ActiveSlots.hints[ActiveSlots.all[i]] ?? ''),
                     value: mine.contains(ActiveSlots.all[i]),
                     onChanged: (bool on) => _toggle(ref, mine, ActiveSlots.all[i], on),
                   ),
@@ -419,11 +421,8 @@ class AvailabilitySettingsPage extends ConsumerWidget {
                     // 说清「不勾会怎样」：不勾不是变得不可拨打，
                     // 只是好友看不到你的习惯时段。
                     mine.isEmpty
-                        ? 'Nothing selected. Friends will only see when you '
-                            'last spoke — you can still be called at any time.'
-                        : 'Friends see "Usually ${ActiveSlots.summary(mine)}" '
-                            'next to your name, or "Available now" while it '
-                            'is inside one of these times.',
+                        ? l10n.availNoneHint
+                        : l10n.availSetHint(ActiveSlots.summaryOf(l10n, mine)),
                     style: const TextStyle(
                       fontSize: 13,
                       height: 1.5,
@@ -440,7 +439,7 @@ class AvailabilitySettingsPage extends ConsumerWidget {
   }
 
   static String _slotTitle(AppL10n l10n, String slot) {
-    final String label = slotLabelOf(l10n, slot, ActiveSlots.labels[slot] ?? slot);
+    final String label = slotNameOf(l10n, slot, ActiveSlots.labels[slot] ?? slot);
     return label[0].toUpperCase() + label.substring(1);
   }
 

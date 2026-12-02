@@ -1421,7 +1421,7 @@ class AppL10nIt extends AppL10n {
   String get slotEvenings => '17–22';
 
   @override
-  String get slotWeekends => 'Fine settimana';
+  String get slotWeekends => 'Tutto il giorno, sabato e domenica';
 
   @override
   String get setupNewCall => 'Nuova chiamata';
@@ -1711,7 +1711,133 @@ class AppL10nIt extends AppL10n {
   }
 
   @override
-  String friendDaysAgo(int n) {
+  String get pvVisibleBody =>
+      'Il tuo nome e la tua foto compaiono nell’elenco online, così gli altri utenti di Reachly vedono che ci sei.';
+
+  @override
+  String get pvHiddenBody =>
+      'Sei nascosto dall’elenco online. Nessuno può vederti lì.';
+
+  @override
+  String pvAgreedSummaryDated(String agreed, String date) {
+    return 'Hai accettato la v$agreed il $date. Questa pagina è il riepilogo: i link qui sotto sono il testo completo.';
+  }
+
+  @override
+  String pvAgreedSummaryPlain(String agreed) {
+    return 'Hai accettato la v$agreed. Questa pagina è il riepilogo: i link qui sotto sono il testo completo.';
+  }
+
+  @override
+  String get reportNoted => 'La tua segnalazione è stata registrata.';
+
+  @override
+  String get reportWhatHappened => 'Cos’è successo?';
+
+  @override
+  String reportWhatHappenedWith(String name) {
+    return 'Cos’è successo con $name?';
+  }
+
+  @override
+  String get editNameEmpty => 'Il nome non può essere vuoto.';
+
+  @override
+  String get editNameHint => 'Il tuo nome';
+
+  @override
+  String get editNameCaption =>
+      'Questo è il nome che i tuoi amici vedono nella loro lista.';
+
+  @override
+  String get inviteYourCode => 'Il tuo codice di invito';
+
+  @override
+  String get inviteAdd => 'Aggiungi';
+
+  @override
+  String get availNoneHint =>
+      'Niente selezionato. Gli amici vedranno solo quando hai parlato l’ultima volta: possono comunque chiamarti in qualsiasi momento.';
+
+  @override
+  String availSetHint(String slots) {
+    return 'Gli amici vedono «Di solito $slots» accanto al tuo nome, oppure «Disponibile ora» quando sei dentro uno di questi orari.';
+  }
+
+  @override
+  String timeDaysAgo(int n) {
     return '${n}g fa';
+  }
+
+  @override
+  String get slotNameMornings => 'Mattina';
+
+  @override
+  String get slotNameAfternoons => 'Pomeriggio';
+
+  @override
+  String get slotNameEvenings => 'Sera';
+
+  @override
+  String get slotNameLateNights => 'Notte fonda';
+
+  @override
+  String get slotNameWeekends => 'Fine settimana';
+
+  @override
+  String get slotLateNights => '22–2';
+
+  @override
+  String get statusAvailableNow => 'Disponibile ora';
+
+  @override
+  String statusUsually(String slots) {
+    return 'Di solito $slots';
+  }
+
+  @override
+  String get statusNoCalls => 'Ancora nessuna chiamata';
+
+  @override
+  String statusLastSeen(String when) {
+    return 'Visto $when';
+  }
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n min fa';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n h fa';
+  }
+
+  @override
+  String get bondAcquaintance => 'Conoscenza';
+
+  @override
+  String get bondFriend => 'Amico';
+
+  @override
+  String get bondCloseFriend => 'Amico stretto';
+
+  @override
+  String get bondBestFriend => 'Migliore amico';
+
+  @override
+  String get bondSoulBond => 'Legame d’anima';
+
+  @override
+  String timeWeeksAgo(int n) {
+    return '$n sett. fa';
+  }
+
+  @override
+  String get todayTopicHint => 'es. Chiedi com’è andato il trasloco';
+
+  @override
+  String blockedUnblocked(String name) {
+    return '$name non è più bloccato';
   }
 }

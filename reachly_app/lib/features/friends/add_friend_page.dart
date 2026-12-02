@@ -108,7 +108,7 @@ class _AddFriendPageState extends ConsumerState<AddFriendPage> {
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    SectionLabel('Your invite code'),
+                    SectionLabel(AppL10n.of(context).inviteYourCode),
                     SizedBox(height: 14),
                     Container(
                       width: double.infinity,
@@ -328,7 +328,7 @@ class _AddByCodeFieldState extends ConsumerState<_AddByCodeField> {
             SizedBox(
               width: 96,
               child: PrimaryButton(
-                label: _busy ? '…' : 'Add',
+                label: _busy ? '…' : AppL10n.of(context).inviteAdd,
                 onPressed: _busy ? null : _submit,
               ),
             ),

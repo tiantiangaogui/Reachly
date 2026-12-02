@@ -98,7 +98,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                 Text(
                   _canBlock && _block
                       ? AppL10n.of(context).reportBlockedNote
-                      : 'Your report has been noted.',
+                      : AppL10n.of(context).reportNoted,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 15,
@@ -148,8 +148,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               SizedBox(height: 22),
               Text(
                 widget.targetName.isEmpty
-                    ? 'What happened?'
-                    : 'What happened with ${widget.targetName}?',
+                    ? AppL10n.of(context).reportWhatHappened
+                    : AppL10n.of(context)
+                        .reportWhatHappenedWith(widget.targetName),
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
