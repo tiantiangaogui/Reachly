@@ -1866,4 +1866,83 @@ class AppL10nIt extends AppL10n {
 
   @override
   String get wcThemeNewPeople => 'Conoscere gente nuova';
+
+  @override
+  String get shopTitle => 'Negozio dello spazio';
+
+  @override
+  String get shopSlotTheme => 'Temi';
+
+  @override
+  String get shopSlotCallFrame => 'Cornici chiamata';
+
+  @override
+  String get shopSlotAvatarFrame => 'Cornici profilo';
+
+  @override
+  String get shopSlotNameColor => 'Colori del nome';
+
+  @override
+  String get shopBuy => 'Comprare';
+
+  @override
+  String get shopOwned => 'Già tuo';
+
+  @override
+  String get shopEquip => 'Usa';
+
+  @override
+  String get shopEquipped => 'In uso';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Si sblocca al livello $n';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return 'Mancano $n';
+  }
+
+  @override
+  String get shopPurchased => 'Acquistato';
+
+  @override
+  String get shopEmpty => 'Ancora niente nel negozio.';
+
+  @override
+  String get shopItemThemeMorningMist => 'Foschia del mattino';
+
+  @override
+  String get shopItemThemeNightSail => 'Navigazione notturna';
+
+  @override
+  String get shopItemThemeWarmWood => 'Legno caldo';
+
+  @override
+  String get shopItemThemeSnowfield => 'Campo innevato';
+
+  @override
+  String get shopItemFrameEmber => 'Cornice brace';
+
+  @override
+  String get shopItemFrameTide => 'Cornice marea';
+
+  @override
+  String get shopItemFrameMoss => 'Cornice muschio';
+
+  @override
+  String get shopItemFrameGold => 'Cornice dorata';
+
+  @override
+  String get shopItemAvatarRing => 'Anello semplice';
+
+  @override
+  String get shopItemAvatarGlow => 'Anello luminoso';
+
+  @override
+  String get shopItemAvatarHalo => 'Anello alone';
+
+  @override
+  String get shopItemNameColorPack => 'Colori del nome';
 }

@@ -3515,6 +3515,156 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Meet someone new'**
   String get wcThemeNewPeople;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Space shop'**
+  String get shopTitle;
+
+  /// No description provided for @shopSlotTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Themes'**
+  String get shopSlotTheme;
+
+  /// No description provided for @shopSlotCallFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Call frames'**
+  String get shopSlotCallFrame;
+
+  /// No description provided for @shopSlotAvatarFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar frames'**
+  String get shopSlotAvatarFrame;
+
+  /// No description provided for @shopSlotNameColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Name colors'**
+  String get shopSlotNameColor;
+
+  /// No description provided for @shopBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get shopBuy;
+
+  /// No description provided for @shopOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get shopOwned;
+
+  /// No description provided for @shopEquip.
+  ///
+  /// In en, this message translates to:
+  /// **'Equip'**
+  String get shopEquip;
+
+  /// No description provided for @shopEquipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipped'**
+  String get shopEquipped;
+
+  /// No description provided for @shopLevelLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at Lv{n}'**
+  String shopLevelLocked(int n);
+
+  /// No description provided for @shopShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Need {n} more'**
+  String shopShortfall(int n);
+
+  /// No description provided for @shopPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get shopPurchased;
+
+  /// No description provided for @shopEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the shop yet.'**
+  String get shopEmpty;
+
+  /// No description provided for @shopItemThemeMorningMist.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Mist'**
+  String get shopItemThemeMorningMist;
+
+  /// No description provided for @shopItemThemeNightSail.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Sail'**
+  String get shopItemThemeNightSail;
+
+  /// No description provided for @shopItemThemeWarmWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Wood'**
+  String get shopItemThemeWarmWood;
+
+  /// No description provided for @shopItemThemeSnowfield.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowfield'**
+  String get shopItemThemeSnowfield;
+
+  /// No description provided for @shopItemFrameEmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember Frame'**
+  String get shopItemFrameEmber;
+
+  /// No description provided for @shopItemFrameTide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tide Frame'**
+  String get shopItemFrameTide;
+
+  /// No description provided for @shopItemFrameMoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Moss Frame'**
+  String get shopItemFrameMoss;
+
+  /// No description provided for @shopItemFrameGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold Frame'**
+  String get shopItemFrameGold;
+
+  /// No description provided for @shopItemAvatarRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain Ring'**
+  String get shopItemAvatarRing;
+
+  /// No description provided for @shopItemAvatarGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Glow Ring'**
+  String get shopItemAvatarGlow;
+
+  /// No description provided for @shopItemAvatarHalo.
+  ///
+  /// In en, this message translates to:
+  /// **'Halo Ring'**
+  String get shopItemAvatarHalo;
+
+  /// No description provided for @shopItemNameColorPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Name Colors'**
+  String get shopItemNameColorPack;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

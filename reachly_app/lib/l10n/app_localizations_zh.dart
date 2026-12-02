@@ -1782,6 +1782,85 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get wcThemeNewPeople => '认识新的人';
+
+  @override
+  String get shopTitle => '空间商店';
+
+  @override
+  String get shopSlotTheme => '主题';
+
+  @override
+  String get shopSlotCallFrame => '通话挂件';
+
+  @override
+  String get shopSlotAvatarFrame => '头像框';
+
+  @override
+  String get shopSlotNameColor => '名字颜色';
+
+  @override
+  String get shopBuy => '购买';
+
+  @override
+  String get shopOwned => '已拥有';
+
+  @override
+  String get shopEquip => '装备';
+
+  @override
+  String get shopEquipped => '已装备';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Lv$n 解锁';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return '还差 $n';
+  }
+
+  @override
+  String get shopPurchased => '已购买';
+
+  @override
+  String get shopEmpty => '商店还没有上架任何东西。';
+
+  @override
+  String get shopItemThemeMorningMist => '晨雾';
+
+  @override
+  String get shopItemThemeNightSail => '夜航';
+
+  @override
+  String get shopItemThemeWarmWood => '暖木';
+
+  @override
+  String get shopItemThemeSnowfield => '雪原';
+
+  @override
+  String get shopItemFrameEmber => '余烬框';
+
+  @override
+  String get shopItemFrameTide => '潮汐框';
+
+  @override
+  String get shopItemFrameMoss => '苔绿框';
+
+  @override
+  String get shopItemFrameGold => '金框';
+
+  @override
+  String get shopItemAvatarRing => '素圈';
+
+  @override
+  String get shopItemAvatarGlow => '光晕圈';
+
+  @override
+  String get shopItemAvatarHalo => '光环';
+
+  @override
+  String get shopItemNameColorPack => '名字颜色包';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3562,4 +3641,83 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get wcThemeNewPeople => '認識新的人';
+
+  @override
+  String get shopTitle => '空間商店';
+
+  @override
+  String get shopSlotTheme => '主題';
+
+  @override
+  String get shopSlotCallFrame => '通話掛件';
+
+  @override
+  String get shopSlotAvatarFrame => '頭像框';
+
+  @override
+  String get shopSlotNameColor => '名字顏色';
+
+  @override
+  String get shopBuy => '購買';
+
+  @override
+  String get shopOwned => '已擁有';
+
+  @override
+  String get shopEquip => '裝備';
+
+  @override
+  String get shopEquipped => '已裝備';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Lv$n 解鎖';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return '還差 $n';
+  }
+
+  @override
+  String get shopPurchased => '已購買';
+
+  @override
+  String get shopEmpty => '商店還沒有上架任何東西。';
+
+  @override
+  String get shopItemThemeMorningMist => '晨霧';
+
+  @override
+  String get shopItemThemeNightSail => '夜航';
+
+  @override
+  String get shopItemThemeWarmWood => '暖木';
+
+  @override
+  String get shopItemThemeSnowfield => '雪原';
+
+  @override
+  String get shopItemFrameEmber => '餘燼框';
+
+  @override
+  String get shopItemFrameTide => '潮汐框';
+
+  @override
+  String get shopItemFrameMoss => '苔綠框';
+
+  @override
+  String get shopItemFrameGold => '金框';
+
+  @override
+  String get shopItemAvatarRing => '素圈';
+
+  @override
+  String get shopItemAvatarGlow => '光暈圈';
+
+  @override
+  String get shopItemAvatarHalo => '光環';
+
+  @override
+  String get shopItemNameColorPack => '名字顏色包';
 }

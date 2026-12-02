@@ -357,6 +357,12 @@ class _Body extends ConsumerWidget {
                 ),
                 Divider(height: 1, color: ReachlyColors.stroke),
                 _SettingRow(
+                  icon: Icons.storefront_rounded,
+                  label: AppL10n.of(context).shopTitle,
+                  onTap: () => context.push('/shop'),
+                ),
+                Divider(height: 1, color: ReachlyColors.stroke),
+                _SettingRow(
                   icon: Icons.settings_rounded,
                   label: AppL10n.of(context).profileSettings,
                   onTap: () => context.push('/settings'),

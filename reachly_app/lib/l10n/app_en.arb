@@ -819,5 +819,44 @@
         "type": "int"
       }
     }
+  },
+  "shopTitle": "Space shop",
+  "shopSlotTheme": "Themes",
+  "shopSlotCallFrame": "Call frames",
+  "shopSlotAvatarFrame": "Avatar frames",
+  "shopSlotNameColor": "Name colors",
+  "shopBuy": "Buy",
+  "shopOwned": "Owned",
+  "shopEquip": "Equip",
+  "shopEquipped": "Equipped",
+  "shopLevelLocked": "Unlocks at Lv{n}",
+  "shopShortfall": "Need {n} more",
+  "shopPurchased": "Purchased",
+  "shopEmpty": "Nothing in the shop yet.",
+  "shopItemThemeMorningMist": "Morning Mist",
+  "shopItemThemeNightSail": "Night Sail",
+  "shopItemThemeWarmWood": "Warm Wood",
+  "shopItemThemeSnowfield": "Snowfield",
+  "shopItemFrameEmber": "Ember Frame",
+  "shopItemFrameTide": "Tide Frame",
+  "shopItemFrameMoss": "Moss Frame",
+  "shopItemFrameGold": "Gold Frame",
+  "shopItemAvatarRing": "Plain Ring",
+  "shopItemAvatarGlow": "Glow Ring",
+  "shopItemAvatarHalo": "Halo Ring",
+  "shopItemNameColorPack": "Name Colors",
+  "@shopLevelLocked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@shopShortfall": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

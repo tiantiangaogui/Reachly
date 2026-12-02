@@ -1887,4 +1887,83 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get wcThemeNewPeople => 'Neue Leute';
+
+  @override
+  String get shopTitle => 'Space-Shop';
+
+  @override
+  String get shopSlotTheme => 'Themes';
+
+  @override
+  String get shopSlotCallFrame => 'Anrufrahmen';
+
+  @override
+  String get shopSlotAvatarFrame => 'Profilrahmen';
+
+  @override
+  String get shopSlotNameColor => 'Namensfarben';
+
+  @override
+  String get shopBuy => 'Kaufen';
+
+  @override
+  String get shopOwned => 'Schon deins';
+
+  @override
+  String get shopEquip => 'Anlegen';
+
+  @override
+  String get shopEquipped => 'Angelegt';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Ab Level $n';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return 'Noch $n nötig';
+  }
+
+  @override
+  String get shopPurchased => 'Gekauft';
+
+  @override
+  String get shopEmpty => 'Noch nichts im Shop.';
+
+  @override
+  String get shopItemThemeMorningMist => 'Morgennebel';
+
+  @override
+  String get shopItemThemeNightSail => 'Nachtfahrt';
+
+  @override
+  String get shopItemThemeWarmWood => 'Warmes Holz';
+
+  @override
+  String get shopItemThemeSnowfield => 'Schneefeld';
+
+  @override
+  String get shopItemFrameEmber => 'Glutrahmen';
+
+  @override
+  String get shopItemFrameTide => 'Gezeitenrahmen';
+
+  @override
+  String get shopItemFrameMoss => 'Moosrahmen';
+
+  @override
+  String get shopItemFrameGold => 'Goldrahmen';
+
+  @override
+  String get shopItemAvatarRing => 'Schlichter Ring';
+
+  @override
+  String get shopItemAvatarGlow => 'Leuchtring';
+
+  @override
+  String get shopItemAvatarHalo => 'Heiligenschein';
+
+  @override
+  String get shopItemNameColorPack => 'Namensfarben';
 }

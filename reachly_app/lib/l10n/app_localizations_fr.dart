@@ -1878,4 +1878,83 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get wcThemeNewPeople => 'De nouvelles têtes';
+
+  @override
+  String get shopTitle => 'Boutique de l\'espace';
+
+  @override
+  String get shopSlotTheme => 'Thèmes';
+
+  @override
+  String get shopSlotCallFrame => 'Cadres d\'appel';
+
+  @override
+  String get shopSlotAvatarFrame => 'Cadres de profil';
+
+  @override
+  String get shopSlotNameColor => 'Couleurs de nom';
+
+  @override
+  String get shopBuy => 'Acheter';
+
+  @override
+  String get shopOwned => 'Déjà à toi';
+
+  @override
+  String get shopEquip => 'Utiliser';
+
+  @override
+  String get shopEquipped => 'Utilisé';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Débloqué au niveau $n';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return 'Encore $n';
+  }
+
+  @override
+  String get shopPurchased => 'Acheté';
+
+  @override
+  String get shopEmpty => 'Rien en boutique pour l\'instant.';
+
+  @override
+  String get shopItemThemeMorningMist => 'Brume du matin';
+
+  @override
+  String get shopItemThemeNightSail => 'Navigation nocturne';
+
+  @override
+  String get shopItemThemeWarmWood => 'Bois chaud';
+
+  @override
+  String get shopItemThemeSnowfield => 'Champ de neige';
+
+  @override
+  String get shopItemFrameEmber => 'Cadre braise';
+
+  @override
+  String get shopItemFrameTide => 'Cadre marée';
+
+  @override
+  String get shopItemFrameMoss => 'Cadre mousse';
+
+  @override
+  String get shopItemFrameGold => 'Cadre doré';
+
+  @override
+  String get shopItemAvatarRing => 'Anneau sobre';
+
+  @override
+  String get shopItemAvatarGlow => 'Anneau lumineux';
+
+  @override
+  String get shopItemAvatarHalo => 'Anneau halo';
+
+  @override
+  String get shopItemNameColorPack => 'Couleurs de nom';
 }

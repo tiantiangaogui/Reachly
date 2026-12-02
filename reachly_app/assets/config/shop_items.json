@@ -1,0 +1,23 @@
+{
+  "$schema": "../config/schemas/shop-items.schema.json",
+  "version": "1.1.0",
+  "generated_at": "2026-12-02",
+  "note": "Ember 商店首批 12 件。视觉用渐变描述（accent/accent2），不依赖图片资源，避免包体与缺图。",
+  "items": [
+    { "id": "theme_morning_mist", "slot": "theme", "name_key": "shopItemThemeMorningMist", "price": 600, "min_level": 1, "rarity": "common", "accent": "#DCE7F2", "accent2": "#F6E9DA" },
+    { "id": "theme_night_sail", "slot": "theme", "name_key": "shopItemThemeNightSail", "price": 900, "min_level": 1, "rarity": "rare", "accent": "#1F2A44", "accent2": "#3E4C6B" },
+    { "id": "theme_warm_wood", "slot": "theme", "name_key": "shopItemThemeWarmWood", "price": 750, "min_level": 1, "rarity": "common", "accent": "#C89F7B", "accent2": "#F0D9C4" },
+    { "id": "theme_snowfield", "slot": "theme", "name_key": "shopItemThemeSnowfield", "price": 1200, "min_level": 10, "rarity": "epic", "accent": "#E8EEF3", "accent2": "#B9C6D4" },
+
+    { "id": "frame_ember", "slot": "callFrame", "name_key": "shopItemFrameEmber", "price": 400, "min_level": 5, "rarity": "common", "accent": "#FF7A45", "accent2": "#FFB27A" },
+    { "id": "frame_tide", "slot": "callFrame", "name_key": "shopItemFrameTide", "price": 550, "min_level": 5, "rarity": "common", "accent": "#3F8FD1", "accent2": "#8FD0E8" },
+    { "id": "frame_moss", "slot": "callFrame", "name_key": "shopItemFrameMoss", "price": 650, "min_level": 5, "rarity": "rare", "accent": "#5E8C61", "accent2": "#A8C79A" },
+    { "id": "frame_gold", "slot": "callFrame", "name_key": "shopItemFrameGold", "price": 900, "min_level": 8, "rarity": "epic", "accent": "#D9A441", "accent2": "#F3D27A" },
+
+    { "id": "avatar_ring", "slot": "avatarFrame", "name_key": "shopItemAvatarRing", "price": 300, "min_level": 1, "rarity": "common", "accent": "#E6E0D8", "accent2": "#C9BFB2" },
+    { "id": "avatar_glow", "slot": "avatarFrame", "name_key": "shopItemAvatarGlow", "price": 450, "min_level": 1, "rarity": "common", "accent": "#FFD9A0", "accent2": "#FF9E6B" },
+    { "id": "avatar_halo", "slot": "avatarFrame", "name_key": "shopItemAvatarHalo", "price": 600, "min_level": 6, "rarity": "rare", "accent": "#B7A6F3", "accent2": "#7F6BD9" },
+
+    { "id": "name_color_pack", "slot": "nameColor", "name_key": "shopItemNameColorPack", "price": 500, "min_level": 8, "rarity": "rare", "accent": "#7F6BD9", "accent2": "#D96B8E" }
+  ]
+}

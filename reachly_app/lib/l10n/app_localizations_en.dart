@@ -1854,4 +1854,83 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get wcThemeNewPeople => 'Meet someone new';
+
+  @override
+  String get shopTitle => 'Space shop';
+
+  @override
+  String get shopSlotTheme => 'Themes';
+
+  @override
+  String get shopSlotCallFrame => 'Call frames';
+
+  @override
+  String get shopSlotAvatarFrame => 'Avatar frames';
+
+  @override
+  String get shopSlotNameColor => 'Name colors';
+
+  @override
+  String get shopBuy => 'Buy';
+
+  @override
+  String get shopOwned => 'Owned';
+
+  @override
+  String get shopEquip => 'Equip';
+
+  @override
+  String get shopEquipped => 'Equipped';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Unlocks at Lv$n';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return 'Need $n more';
+  }
+
+  @override
+  String get shopPurchased => 'Purchased';
+
+  @override
+  String get shopEmpty => 'Nothing in the shop yet.';
+
+  @override
+  String get shopItemThemeMorningMist => 'Morning Mist';
+
+  @override
+  String get shopItemThemeNightSail => 'Night Sail';
+
+  @override
+  String get shopItemThemeWarmWood => 'Warm Wood';
+
+  @override
+  String get shopItemThemeSnowfield => 'Snowfield';
+
+  @override
+  String get shopItemFrameEmber => 'Ember Frame';
+
+  @override
+  String get shopItemFrameTide => 'Tide Frame';
+
+  @override
+  String get shopItemFrameMoss => 'Moss Frame';
+
+  @override
+  String get shopItemFrameGold => 'Gold Frame';
+
+  @override
+  String get shopItemAvatarRing => 'Plain Ring';
+
+  @override
+  String get shopItemAvatarGlow => 'Glow Ring';
+
+  @override
+  String get shopItemAvatarHalo => 'Halo Ring';
+
+  @override
+  String get shopItemNameColorPack => 'Name Colors';
 }

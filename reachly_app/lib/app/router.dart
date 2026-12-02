@@ -31,6 +31,7 @@ import '../features/settings/legal_document_page.dart';
 import '../features/settings/privacy_settings_page.dart';
 import '../features/settings/report_page.dart';
 import '../features/settings/settings_page.dart';
+import '../features/shop/shop_page.dart';
 import '../features/settings/support_page.dart';
 import '../features/shell/not_found_page.dart';
 import '../features/shell/splash_page.dart';
@@ -212,6 +213,10 @@ GoRouter createRouter({ProviderContainer? container}) {
       ),
 
       // 任务
+      GoRoute(
+        path: '/shop',
+        builder: (context, state) => const ShopPage(),
+      ),
       GoRoute(
         path: '/quests',
         builder: (context, state) => QuestBoardPage(),

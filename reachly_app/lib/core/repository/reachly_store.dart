@@ -8,6 +8,7 @@ import '../models/achievement.dart';
 import '../models/active_slots.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
+import '../models/shop_item.dart';
 import '../models/weekly_challenge.dart';
 import '../models/report_entry.dart';
 import '../models/talk_next_note.dart';
@@ -82,6 +83,12 @@ class ReachlyStore {
   /// 已经发过「每周挑战完成奖励」的 weekKey（形如 `2026-W49`）。
   /// 只记键、不记明细：完成度本身由 questProgress 派生，这里只防重复发奖。
   static const String _kChallengeClaimed = 'reachly.challenge_claimed';
+
+  /// 已购买的装扮 id（买断制，永久拥有）。
+  static const String _kShopOwned = 'reachly.shop_owned';
+
+  /// 已装备：slotKey → itemId（每个槽位一件）。
+  static const String _kShopEquipped = 'reachly.shop_equipped';
   static const String _kUnlockedAchievements = 'reachly.unlocked_achievements';
   static const String _kRateLimits = 'reachly.rate_limits';
   static const String _kTodayQuests = 'reachly.today_quests';
@@ -242,6 +249,42 @@ class ReachlyStore {
   Future<void> markChallengeClaimed(String weekKey) async {
     final Set<String> weeks = challengeClaimedWeeks..add(weekKey);
     await _prefs.setStringList(_kChallengeClaimed, weeks.toList());
+  }
+
+  /// 商店目录（`assets/config/shop_items.json`）。
+  Future<List<ShopItem>> loadShopCatalog() async {
+    try {
+      final String raw =
+          await rootBundle.loadString('assets/config/shop_items.json');
+      final Map<String, dynamic> json =
+          jsonDecode(raw) as Map<String, dynamic>;
+      return ((json['items'] as List?) ?? const [])
+          .map((e) => ShopItem.fromJson((e as Map).cast<String, dynamic>()))
+          .whereType<ShopItem>()
+          .toList();
+    } catch (_) {
+      // 目录缺失时商店显示为空，不影响其它页面。
+      return const <ShopItem>[];
+    }
+  }
+
+  Set<String> get ownedItems =>
+      (_prefs.getStringList(_kShopOwned) ?? const <String>[]).toSet();
+
+  Future<void> saveOwnedItems(Set<String> ids) async {
+    await _prefs.setStringList(_kShopOwned, ids.toList());
+  }
+
+  Map<String, String> get equippedItems {
+    final String? raw = _prefs.getString(_kShopEquipped);
+    if (raw == null) return <String, String>{};
+    final Map<String, dynamic> json =
+        (jsonDecode(raw) as Map).cast<String, dynamic>();
+    return json.map((k, v) => MapEntry(k, v.toString()));
+  }
+
+  Future<void> saveEquipped(Map<String, String> equipped) async {
+    await _prefs.setString(_kShopEquipped, jsonEncode(equipped));
   }
 
   Future<List<Achievement>> loadAchievementTemplates() async {

@@ -1867,4 +1867,83 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get wcThemeNewPeople => 'Gente nova';
+
+  @override
+  String get shopTitle => 'Loja do espaço';
+
+  @override
+  String get shopSlotTheme => 'Temas';
+
+  @override
+  String get shopSlotCallFrame => 'Molduras de chamada';
+
+  @override
+  String get shopSlotAvatarFrame => 'Molduras de perfil';
+
+  @override
+  String get shopSlotNameColor => 'Cores do nome';
+
+  @override
+  String get shopBuy => 'Comprar';
+
+  @override
+  String get shopOwned => 'Já é seu';
+
+  @override
+  String get shopEquip => 'Usar';
+
+  @override
+  String get shopEquipped => 'Em uso';
+
+  @override
+  String shopLevelLocked(int n) {
+    return 'Libera no nível $n';
+  }
+
+  @override
+  String shopShortfall(int n) {
+    return 'Faltam $n';
+  }
+
+  @override
+  String get shopPurchased => 'Comprado';
+
+  @override
+  String get shopEmpty => 'Ainda não há nada na loja.';
+
+  @override
+  String get shopItemThemeMorningMist => 'Névoa da manhã';
+
+  @override
+  String get shopItemThemeNightSail => 'Navegação noturna';
+
+  @override
+  String get shopItemThemeWarmWood => 'Madeira quente';
+
+  @override
+  String get shopItemThemeSnowfield => 'Campo de neve';
+
+  @override
+  String get shopItemFrameEmber => 'Moldura de brasa';
+
+  @override
+  String get shopItemFrameTide => 'Moldura de maré';
+
+  @override
+  String get shopItemFrameMoss => 'Moldura de musgo';
+
+  @override
+  String get shopItemFrameGold => 'Moldura dourada';
+
+  @override
+  String get shopItemAvatarRing => 'Anel simples';
+
+  @override
+  String get shopItemAvatarGlow => 'Anel de luz';
+
+  @override
+  String get shopItemAvatarHalo => 'Anel de halo';
+
+  @override
+  String get shopItemNameColorPack => 'Cores do nome';
 }
