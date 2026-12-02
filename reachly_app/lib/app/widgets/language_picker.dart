@@ -30,6 +30,8 @@ const List<LanguageOption> kLanguageOptions = <LanguageOption>[
   LanguageOption('es', 'Español (LatAm)'),
   LanguageOption('pt', 'Português (Brasil)'),
   LanguageOption('fr', 'Français'),
+  LanguageOption('de', 'Deutsch'),
+  LanguageOption('it', 'Italiano'),
 ];
 
 /// 语言代码 → 展示名。空串表示跟随系统（这一项要本地化，其余用各自母语写法）。

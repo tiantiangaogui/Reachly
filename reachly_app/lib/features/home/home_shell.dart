@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 5 Tab 主框架（StatefulShellRoute 外壳）。
 ///
@@ -40,14 +41,28 @@ class _ReachlyTabBar extends StatelessWidget {
   /// 贴在栏底、上方留一大片空白，看着像没对齐。
   ///
   /// [label] 仍然保留，但**只喂给 `semanticLabel`**：屏幕上不显示，
-  /// 但读屏软件仍然念得出「Today / Friends / Badges / Profile」，
-  /// 无障碍树里也仍然能按名字定位到这几个 tab。
-  static const List<_TabItem> _items = [
-    _TabItem(label: 'Today', icon: Icons.home_rounded, outline: Icons.home_outlined),
-    _TabItem(label: 'Friends', icon: Icons.people_rounded, outline: Icons.people_outline),
-    _TabItem(label: 'Call', icon: null, outline: null, isCenter: true),
-    _TabItem(label: 'Badges', icon: Icons.emoji_events_rounded, outline: Icons.emoji_events_outlined),
-    _TabItem(label: 'Profile', icon: Icons.person_rounded, outline: Icons.person_outline),
+  /// 但读屏软件仍然念得出「今天 / 好友 / 通话 / 徽章 / 个人」，
+  /// 无障碍树里也仍然能按名字定位到这几个 tab —— 所以它必须跟着界面语言走，
+  /// 不能写死英文（读屏用户听到的语言和界面不一致，等于没有本地化）。
+  List<_TabItem> _itemsFor(AppL10n l10n) => <_TabItem>[
+    _TabItem(
+        label: l10n.navToday,
+        icon: Icons.home_rounded,
+        outline: Icons.home_outlined),
+    _TabItem(
+        label: l10n.navFriends,
+        icon: Icons.people_rounded,
+        outline: Icons.people_outline),
+    _TabItem(
+        label: l10n.navCalls, icon: null, outline: null, isCenter: true),
+    _TabItem(
+        label: l10n.navBadges,
+        icon: Icons.emoji_events_rounded,
+        outline: Icons.emoji_events_outlined),
+    _TabItem(
+        label: l10n.navProfile,
+        icon: Icons.person_rounded,
+        outline: Icons.person_outline),
   ];
 
   /// 图标行高度。中键圆形按钮直径 54，留 6 上下余量刚好居中不贴边。
@@ -55,6 +70,7 @@ class _ReachlyTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<_TabItem> items = _itemsFor(AppL10n.of(context));
     return Container(
       decoration: BoxDecoration(
         color: ReachlyColors.surface,
@@ -66,10 +82,10 @@ class _ReachlyTabBar extends StatelessWidget {
           SizedBox(
             height: _rowHeight,
             child: Row(
-              children: List.generate(_items.length, (i) {
-                final _TabItem item = _items[i];
+              children: List.generate(items.length, (i) {
+                final _TabItem item = items[i];
                 if (item.isCenter) {
-                  return _buildCenter(context, i);
+                  return _buildCenter(context, i, item);
                 }
                 return _buildTab(context, i, item);
               }),
@@ -92,9 +108,8 @@ class _ReachlyTabBar extends StatelessWidget {
     );
   }
 
-  Widget _buildCenter(BuildContext context, int index) {
+  Widget _buildCenter(BuildContext context, int index, _TabItem item) {
     final bool active = currentIndex == index;
-    final _TabItem item = _items[index];
     return Expanded(
       child: Center(
         child: Semantics(

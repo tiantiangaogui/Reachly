@@ -48,16 +48,16 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
           ),
           error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
-            title: "Couldn't open call setup",
-            subtitle: 'Try again in a moment.',
+            title: AppL10n.of(context).setupLoadErrorTitle,
+            subtitle: AppL10n.of(context).commonTryAgain,
           ),
           data: (data) {
             final _Resolved? resolved = _resolve(data, widget.args);
             if (resolved == null) {
               return EmptyState(
                 icon: Icons.person_off_outlined,
-                title: 'No one to call yet',
-                subtitle: 'Add a friend first, then start a call.',
+                title: AppL10n.of(context).setupNoOneTitle,
+                subtitle: AppL10n.of(context).setupNoOneBody,
               );
             }
             return _Body(
@@ -152,16 +152,17 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
     );
 
     if (!mounted) return;
+    final AppL10n l10n = AppL10n.of(context);
 
     if (result != PlaceCallResult.ok) {
       ref.read(callSessionProvider.notifier).clear();
       setState(() {
         _started = false;
         _error = switch (result) {
-          PlaceCallResult.notSignedIn => 'Please sign in again to make calls.',
-          PlaceCallResult.noPeer => "That friend isn't reachable yet.",
-          PlaceCallResult.busy => '${friend.name} is on another call.',
-          _ => "Couldn't start the call. Check your connection and retry.",
+          PlaceCallResult.notSignedIn => l10n.setupSignInAgain,
+          PlaceCallResult.noPeer => l10n.setupNoPeer,
+          PlaceCallResult.busy => l10n.setupBusy(friend.name),
+          _ => l10n.setupStartFailed,
         };
       });
       return;
@@ -289,7 +290,7 @@ class _Body extends StatelessWidget {
             children: [
               CircleIconButton(
                 icon: Icons.arrow_back,
-                semanticLabel: 'Back',
+                semanticLabel: AppL10n.of(context).commonBack,
                 onTap: () => context.pop(),
               ),
               SizedBox(width: 12),
@@ -343,7 +344,7 @@ class _Body extends StatelessWidget {
                 ),
                 SizedBox(height: 14),
                 Text(
-                  'Call ${friend.name}',
+                  AppL10n.of(context).setupCallFriend(friend.name),
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
@@ -352,7 +353,7 @@ class _Body extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  "Choose how you'd like to connect",
+                  AppL10n.of(context).setupChooseHow,
                   style: TextStyle(
                     fontSize: 14,
                     color: ReachlyColors.inkSecondary,
@@ -364,7 +365,7 @@ class _Body extends StatelessWidget {
                     Expanded(
                       child: _MediaCard(
                         icon: Icons.videocam_rounded,
-                        label: 'Video',
+                        label: AppL10n.of(context).setupVideo,
                         hint: AppL10n.of(context).setupFaceToFace,
                         selected: mediaType == CallMediaType.video,
                         onTap: () => onMediaTypeChanged(CallMediaType.video),
@@ -374,8 +375,8 @@ class _Body extends StatelessWidget {
                     Expanded(
                       child: _MediaCard(
                         icon: Icons.call_rounded,
-                        label: 'Voice',
-                        hint: 'Audio only',
+                        label: AppL10n.of(context).setupVoice,
+                        hint: AppL10n.of(context).setupAudioOnly,
                         selected: mediaType == CallMediaType.voice,
                         onTap: () => onMediaTypeChanged(CallMediaType.voice),
                       ),
@@ -391,7 +392,8 @@ class _Body extends StatelessWidget {
                     ),
                     children: [
                       TextSpan(
-                        text: 'Complete a ${quest.requiredMinutes}-min call to earn ',
+                        text: AppL10n.of(context)
+                            .setupCompleteQuest(quest.requiredMinutes),
                       ),
                       TextSpan(
                         text: '+${quest.rewardEmber} Ember',
@@ -438,7 +440,7 @@ class _Body extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Text(
-                    '${friend.name} is offline — they will see a missed call.',
+                    AppL10n.of(context).setupOffline(friend.name),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,
@@ -447,7 +449,9 @@ class _Body extends StatelessWidget {
                   ),
                 ),
               PrimaryButton(
-                label: busy ? 'Connecting…' : 'Call now',
+                label: busy
+                    ? AppL10n.of(context).callConnecting
+                    : AppL10n.of(context).callNow,
                 onPressed: busy ? null : onStart,
               ),
             ],

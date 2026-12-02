@@ -218,7 +218,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               ],
               SizedBox(height: 24),
               PrimaryButton(
-                label: _busy ? AppL10n.of(context).reportSubmitting : 'Submit report',
+                label: _busy
+                    ? AppL10n.of(context).reportSubmitting
+                    : AppL10n.of(context).reportSubmit,
                 onPressed: _reason == null || _busy ? null : _submit,
               ),
             ],

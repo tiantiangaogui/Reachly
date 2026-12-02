@@ -72,7 +72,7 @@ class _SupportPageState extends State<SupportPage> {
                 children: <Widget>[
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
                   SizedBox(width: 12),

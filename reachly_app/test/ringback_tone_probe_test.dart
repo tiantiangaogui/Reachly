@@ -153,8 +153,11 @@ void main() {
     test('回铃音是这一页（"Starting video call"）', () {
       // 用户的原话是「在 starting video call 页面等对方接听的时候播放」。
       // 这条把「哪个页面」也钉住，免得将来有人把它挪到别的页面。
-      expect(page.contains("'Starting video call'"), isTrue);
-      expect(page.contains("'Starting voice call'"), isTrue);
+      //
+      // 文案本身已本地化（`callStartingVideo` / `callStartingVoice`），
+      // 所以这里认的是键而不是那句英文。
+      expect(page.contains('callStartingVideo'), isTrue);
+      expect(page.contains('callStartingVoice'), isTrue);
     });
 
     test('失败不阻断拨打（没有铃声也要能打通电话）', () {

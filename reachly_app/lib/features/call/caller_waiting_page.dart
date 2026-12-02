@@ -13,6 +13,7 @@ import '../../core/models/quest.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/services/call_signaling_service.dart';
 import '../../core/services/ringtone_player.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 呼出中（主叫侧）。
 ///
@@ -134,22 +135,34 @@ class _CallerWaitingPageState extends ConsumerState<CallerWaitingPage> {
         // 不该靠一个全局单例去猜。
         context.pushReplacement('/call/active?callId=${s.callId}');
       case CallSignalStatus.declined:
-        _settled = true;
-        _timeout?.cancel();
-        _finish('Declined', '${s.calleeName} can\'t talk right now.');
+        {
+          _settled = true;
+          _timeout?.cancel();
+          final AppL10n l10n = AppL10n.of(context);
+          _finish(l10n.callDeclinedTitle, l10n.callDeclinedBody(s.calleeName));
+        }
       case CallSignalStatus.timeout:
-        _settled = true;
-        _timeout?.cancel();
-        _finish('No answer', '${s.calleeName} didn\'t pick up.');
+        {
+          _settled = true;
+          _timeout?.cancel();
+          final AppL10n l10n = AppL10n.of(context);
+          _finish(l10n.callNoAnswerTitle, l10n.callNoAnswerBody(s.calleeName));
+        }
       case CallSignalStatus.ended:
       case CallSignalStatus.cancelled:
         _settled = true;
         _timeout?.cancel();
-        _finish('Call ended', 'The call was ended.');
+        _finish(
+          AppL10n.of(context).callEndedTitle,
+          AppL10n.of(context).callEndedByPeer,
+        );
       case CallSignalStatus.archived:
         _settled = true;
         _timeout?.cancel();
-        _finish('Call ended', 'The call is over.');
+        _finish(
+          AppL10n.of(context).callEndedTitle,
+          AppL10n.of(context).callEndedOver,
+        );
       case CallSignalStatus.ringing:
         break;
     }
@@ -177,12 +190,12 @@ class _CallerWaitingPageState extends ConsumerState<CallerWaitingPage> {
   Widget build(BuildContext context) {
     final CallSession? session = ref.watch(callSessionProvider);
     if (session == null) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: ReachlyColors.background,
         body: EmptyState(
           icon: Icons.phone_disabled_rounded,
-          title: 'Call ended',
-          subtitle: 'This call is no longer active.',
+          title: AppL10n.of(context).callEndedTitle,
+          subtitle: AppL10n.of(context).callEndedNotActive,
         ),
       );
     }
@@ -215,7 +228,9 @@ class _CallerWaitingPageState extends ConsumerState<CallerWaitingPage> {
             children: <Widget>[
               const SizedBox(height: 48),
               Text(
-                isVideo ? 'Starting video call' : 'Starting voice call',
+                isVideo
+                    ? AppL10n.of(context).callStartingVideo
+                    : AppL10n.of(context).callStartingVoice,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.85),
                   fontSize: 15,
@@ -248,7 +263,13 @@ class _CallerWaitingPageState extends ConsumerState<CallerWaitingPage> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      '${isVideo ? 'Video' : 'Voice'} · ${quest.title} quest',
+                      AppL10n.of(context).callQuestLine(
+                        isVideo
+                            ? AppL10n.of(context).setupVideo
+                            : AppL10n.of(context).setupVoice,
+                        questTitleOf(AppL10n.of(context), quest.questId,
+                            quest.title),
+                      ),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.92),
                         fontSize: 13,
@@ -260,7 +281,7 @@ class _CallerWaitingPageState extends ConsumerState<CallerWaitingPage> {
               ),
               const SizedBox(height: 18),
               Text(
-                'Calling…',
+                AppL10n.of(context).callCalling,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.9),
                   fontSize: 14,
@@ -317,7 +338,7 @@ class _CallerWaitingPageState extends ConsumerState<CallerWaitingPage> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Cancel',
+                            AppL10n.of(context).commonCancel,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.92),
                               fontSize: 13,

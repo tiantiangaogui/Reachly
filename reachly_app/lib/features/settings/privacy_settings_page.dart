@@ -31,7 +31,7 @@ class PrivacySettingsPage extends ConsumerWidget {
                 children: [
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
                   SizedBox(width: 12),
@@ -443,7 +443,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                 children: [
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
                   SizedBox(width: 12),

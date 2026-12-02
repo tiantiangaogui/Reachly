@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
 import '../../core/legal/legal_documents.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 法律文本页：渲染 [LegalDocument]。
 ///
@@ -37,7 +38,7 @@ class LegalDocumentPage extends StatelessWidget {
                 children: <Widget>[
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () {
                       // 从设置页和登录页都是 push 进来的，因此正常路径是 pop。
                       // 直接打开链接（Web 上刷新）时栈里没有上一页，

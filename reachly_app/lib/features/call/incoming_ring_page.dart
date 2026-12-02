@@ -7,6 +7,7 @@ import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../core/services/call_signaling_service.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 来电页（真正的被叫界面）。
 ///
@@ -117,7 +118,9 @@ class _IncomingRingPageState extends ConsumerState<IncomingRingPage> {
             children: <Widget>[
               const SizedBox(height: 56),
               Text(
-                isVideo ? 'Incoming video call' : 'Incoming voice call',
+                isVideo
+                    ? AppL10n.of(context).callIncomingVideo
+                    : AppL10n.of(context).callIncomingVoice,
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.88),
                   fontSize: 15,
@@ -154,7 +157,9 @@ class _IncomingRingPageState extends ConsumerState<IncomingRingPage> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      isVideo ? 'Video' : 'Voice',
+                      isVideo
+                          ? AppL10n.of(context).setupVideo
+                          : AppL10n.of(context).setupVoice,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.92),
                         fontSize: 13,
@@ -188,7 +193,7 @@ class _IncomingRingPageState extends ConsumerState<IncomingRingPage> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text(
-                    'Connecting…',
+                    AppL10n.of(context).callConnecting,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.85),
                       fontSize: 13,
@@ -203,14 +208,14 @@ class _IncomingRingPageState extends ConsumerState<IncomingRingPage> {
                   children: <Widget>[
                     _RingAction(
                       icon: Icons.call_end_rounded,
-                      label: 'Decline',
+                      label: AppL10n.of(context).callRingDecline,
                       color: ReachlyColors.danger,
                       onTap: _responding ? null : _decline,
                     ),
                     const SizedBox(width: 64),
                     _RingAction(
                       icon: isVideo ? Icons.videocam_rounded : Icons.call_rounded,
-                      label: 'Accept',
+                      label: AppL10n.of(context).callRingAccept,
                       color: const Color(0xFF3E8E5A),
                       onTap: _responding ? null : _accept,
                     ),

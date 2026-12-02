@@ -111,7 +111,7 @@ class CallSummaryPage extends ConsumerWidget {
                 ),
                 Spacer(),
                 SecondaryButton(
-                  label: 'Back to Today',
+                  label: AppL10n.of(context).rewardBackToToday,
                   onPressed: () => context.go('/today'),
                 ),
               ],
@@ -133,7 +133,7 @@ class CallSummaryPage extends ConsumerWidget {
           child: Column(
             children: [
               Text(
-                'Call ended',
+                AppL10n.of(context).callEndedTitle,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,

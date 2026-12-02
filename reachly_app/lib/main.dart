@@ -63,7 +63,12 @@ Future<void> main() async {
   await store.connectCloud();
 
   // 通知模块：移动端走真实调度，Web 走 no-op（能力由 available 暴露给 UI）。
-  await NotificationService.bootstrap(createPlatformNotifier);
+  // 渠道名与提醒文案按**本地存储的语言**生成 —— 系统通知在 App 之外弹出，
+  // 不能等 UI 的语言上下文。
+  await NotificationService.bootstrap(
+    createPlatformNotifier,
+    localeCode: store.localeCode,
+  );
 
   // 音视频模块：Web 端依赖宿主页面引入的 vendor/AgoraRTC_N-4.24.8.js
   // （Agora Web SDK，挂 window.AgoraRTC），脚本缺失时 createRtcService

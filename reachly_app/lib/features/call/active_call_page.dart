@@ -19,6 +19,7 @@ import '../../core/services/rtc_service.dart';
 import '../../core/services/rtc_token_source.dart';
 import '../../core/services/rtc_video_surface.dart';
 import '../../core/utils/quest_judge.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 通话中（p32）。
 ///
@@ -516,10 +517,7 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
         // 话用户看到的是一通打不通的电话 / 全黑画面，而原因只躺在 debugPrint
         // 里 —— Android 首次出包正是踩了这个坑：包内 token 端点是相对路径，
         // Web 能靠页面 origin 补全、原生不能。这里把原因摆到界面上。
-        rtc.reportLocalFailure(
-          'Could not reach the call server. '
-          'Check your connection and try again.',
-        );
+        rtc.reportLocalFailure(AppL10n.of(context).callServerUnreachable);
         return;
       }
       await rtc.join(
@@ -779,12 +777,13 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
     // 被叫路径：信令还没读回来（或读失败）时不能进入通话 UI ——
     // 界面会显示一个「已接通」的假象，而实际什么都没连上。
     if (_rehydrated == false) {
-      return const Scaffold(
+      final AppL10n l10n = AppL10n.of(context);
+      return Scaffold(
         backgroundColor: ReachlyColors.ink,
         body: EmptyState(
           icon: Icons.phone_disabled_rounded,
-          title: 'Call ended',
-          subtitle: 'This call is no longer available.',
+          title: l10n.callEndedTitle,
+          subtitle: l10n.callEndedUnavailable,
         ),
       );
     }
@@ -801,12 +800,13 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
           ),
         );
       }
-      return const Scaffold(
+      final AppL10n l10n = AppL10n.of(context);
+      return Scaffold(
         backgroundColor: ReachlyColors.ink,
         body: EmptyState(
           icon: Icons.phone_disabled_rounded,
-          title: 'Call ended',
-          subtitle: 'Returning to your day.',
+          title: l10n.callEndedTitle,
+          subtitle: l10n.callEndedReturning,
         ),
       );
     }
@@ -925,8 +925,10 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                       ),
                       child: Text(
                         remaining > 0
-                            ? '${(remaining / 60).ceil()} min to go'
-                            : 'Quest reached — keep talking',
+                            ? AppL10n.of(context).callMinToGo(
+                                (remaining / 60).ceil(),
+                              )
+                            : AppL10n.of(context).callQuestReached,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -946,7 +948,11 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            quest.title,
+                            questTitleOf(
+                              AppL10n.of(context),
+                              quest.questId,
+                              quest.title,
+                            ),
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.85),
                               fontSize: 12,
@@ -1025,7 +1031,9 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                     children: [
                       _CallControl(
                         icon: _muted ? Icons.mic_off_rounded : Icons.mic_rounded,
-                        label: _muted ? 'Unmute' : 'Mute',
+                        label: _muted
+                            ? AppL10n.of(context).callUnmute
+                            : AppL10n.of(context).callMute,
                         active: _muted,
                         size: 64,
                         onTap: _toggleMute,
@@ -1035,21 +1043,23 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                           icon: _speakerOn
                               ? Icons.volume_up_rounded
                               : Icons.phone_in_talk_rounded,
-                          label: _speakerOn ? 'Speaker' : 'Earpiece',
+                          label: _speakerOn
+                              ? AppL10n.of(context).callSpeaker
+                              : AppL10n.of(context).callEarpiece,
                           active: _speakerOn,
                           size: 56,
                           onTap: _toggleSpeaker,
                         ),
                         _CallControl(
                           icon: Icons.cameraswitch_rounded,
-                          label: 'Flip',
+                          label: AppL10n.of(context).callFlip,
                           size: 56,
                           onTap: _flipCamera,
                         ),
                       ],
                       _CallControl(
                         icon: Icons.call_end_rounded,
-                        label: 'End',
+                        label: AppL10n.of(context).callEnd,
                         danger: true,
                         size: 64,
                         onTap: _hangUp,
@@ -1142,7 +1152,7 @@ class _RemotePlaceholder extends StatelessWidget {
             ReachlyAvatar(url: friend.avatarUrl, size: 96),
             const SizedBox(height: 14),
             Text(
-              'Waiting for video',
+              AppL10n.of(context).callWaitingVideo,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 13,
@@ -1171,9 +1181,9 @@ class _ConnectionBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!engineAvailable) {
-      return const _Banner(
+      return _Banner(
         icon: Icons.videocam_off_rounded,
-        text: 'Video calling is unavailable on this device',
+        text: AppL10n.of(context).callVideoUnavailable,
       );
     }
     final RtcVideoRenderable? r = renderable;
@@ -1199,9 +1209,9 @@ class _ConnectionBanner extends StatelessWidget {
                   valueListenable: r.qualityListenable,
                   builder: (_, RtcQualitySnapshot q, _) => q.hasData
                       ? const SizedBox.shrink()
-                      : const _Banner(
+                      : _Banner(
                           icon: Icons.autorenew_rounded,
-                          text: 'Connecting…',
+                          text: AppL10n.of(context).callConnecting,
                         ),
                 );
               },
@@ -1210,7 +1220,7 @@ class _ConnectionBanner extends StatelessWidget {
             return _Banner(
               icon: Icons.error_outline_rounded,
               text: r.errorListenable.value ??
-                  'Connection failed — check your network',
+                  AppL10n.of(context).callConnectionFailed,
             );
           case RtcConnectionState.joined:
           case RtcConnectionState.ended:

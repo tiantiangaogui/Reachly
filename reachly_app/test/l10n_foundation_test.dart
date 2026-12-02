@@ -40,9 +40,18 @@ void main() {
   test('新增语言时不要忘记 ARB（当前已接入的语种清单）', () {
     // 这是**白名单**：每接入一个语种就在这里加一行，避免"ARB 建了但忘了接"。
     // 11 个目标语种：en, zh_Hant, es_419, pt_BR, fr, de, it, ja, ko, vi, tr, hi
+    // 已接入：en, zh_Hant, es, pt, fr, de, it
     final List<String> codes =
         AppL10n.supportedLocales.map((Locale l) => l.languageCode).toList();
-    for (final String required in <String>['en', 'zh', 'es']) {
+    for (final String required in <String>[
+      'en',
+      'zh',
+      'es',
+      'pt',
+      'fr',
+      'de',
+      'it',
+    ]) {
       expect(codes, contains(required));
     }
   });

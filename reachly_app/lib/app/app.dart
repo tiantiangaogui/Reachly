@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/models/online_user.dart';
 import '../core/providers/reachly_providers.dart';
+import '../core/utils/app_locale.dart';
 import '../features/call/call_overlay.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -79,12 +80,7 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
   /// 把存储的语言标签（`zh_Hant` / `es_419` / `en`）解析成 [Locale]。
   ///
   /// 空串返回 null —— MaterialApp 会走系统语言，这是默认行为。
-  Locale? _localeOf(String code) {
-    if (code.isEmpty) return null;
-    final List<String> parts = code.split('_');
-    if (parts.length == 1) return Locale(parts.first);
-    return Locale(parts[0], parts[1]);
-  }
+  Locale? _localeOf(String code) => localeOrNull(code);
 
   @override
   Widget build(BuildContext context) {
@@ -109,24 +105,15 @@ class _ReachlyAppState extends ConsumerState<ReachlyApp> {
       locale: _localeOf(localeCode),
       localizationsDelegates: AppL10n.localizationsDelegates,
       supportedLocales: AppL10n.supportedLocales,
-      // 目前支持 en / 繁體中文 / Español 等：系统语言不在列表里就回落英文。
+      // 目前支持 en / 繁體中文 / Español / Deutsch / Italiano 等：
+      // 系统语言不在列表里就回落英文。
       //
       // ⚠️ 这个回调**在显式设置 locale 之后也会被调用**（第一个参数是我们
-      // 传进去的 locale，不是系统语言）。早先的写法无脑 `return en`，结果
-      // 「设置里选西语、界面还是英文」—— 手动选择必须优先于回落规则。
-      localeResolutionCallback: (Locale? requested, Iterable<Locale> supported) {
-        if (requested == null) return const Locale('en');
-        // 中文一律走繁体（本项目不提供简体）
-        if (requested.languageCode == 'zh') {
-          return const Locale('zh', 'Hant');
-        }
-        for (final Locale candidate in supported) {
-          if (candidate.languageCode == requested.languageCode) {
-            return candidate;
-          }
-        }
-        return const Locale('en');
-      },
+      // 传进去的 locale，不是系统语言）。回落规则统一放在
+      // [resolveAppLocale] 里，与系统通知取译文时用的是同一份逻辑 ——
+      // 两处各写一遍迟早会不一致（界面德语、通知英语）。
+      localeResolutionCallback: (Locale? requested, Iterable<Locale> supported) =>
+          resolveAppLocale(requested),
       routerConfig: createRouter(
         // 守卫要读会话状态；`ProviderScope.containerOf` 在这里可用
         // （ReachlyApp 挂在 ProviderScope 之下）。

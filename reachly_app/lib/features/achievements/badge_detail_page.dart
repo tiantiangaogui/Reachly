@@ -48,7 +48,7 @@ class BadgeDetailPage extends ConsumerWidget {
                   alignment: Alignment.centerLeft,
                   child: CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
                 ),
@@ -88,7 +88,7 @@ class BadgeDetailPage extends ConsumerWidget {
             children: [
               CircleIconButton(
                 icon: Icons.arrow_back,
-                semanticLabel: 'Back',
+                semanticLabel: AppL10n.of(context).commonBack,
                 onTap: () => context.pop(),
               ),
               SizedBox(height: 24),
@@ -153,7 +153,7 @@ class BadgeDetailPage extends ConsumerWidget {
                         }
                         if (unlocked) {
                           return _StatusChip(
-                            label: 'Unlocked',
+                            label: AppL10n.of(context).badgeUnlocked,
                             color: ReachlyColors.secondary,
                             filled: true,
                           );
@@ -178,7 +178,7 @@ class BadgeDetailPage extends ConsumerWidget {
                     SizedBox(height: 10),
                     Text(
                       a.hidden && !unlocked
-                          ? 'This is a hidden badge. Keep calling and you may unlock it without warning.'
+                          ? AppL10n.of(context).badgeHiddenHint
                           : badgeDescriptionOf(AppL10n.of(context), a.code, a.description),
                       style: TextStyle(
                         fontSize: 14,
@@ -219,7 +219,7 @@ class BadgeDetailPage extends ConsumerWidget {
                         SizedBox(height: 14),
                         Text(
                           luminescent
-                              ? 'You have doubled this badge — it glows now.'
+                              ? AppL10n.of(context).badgeLuminescentDoubled
                               : AppL10n.of(context).badgeGlowGoal(a.luminescentGoal ?? 0),
                           style: TextStyle(
                             fontSize: 12,

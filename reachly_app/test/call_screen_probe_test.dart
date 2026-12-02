@@ -42,12 +42,12 @@ void main() {
             '静音 / 外放·听筒 / 翻转镜头 / 挂断。'
             '数量再变说明有人加了别的控件（尤其不要加"关闭摄像头"）',
       );
-      expect(body.contains("label: 'End'"), isTrue,
-          reason: '必须有挂断按钮');
+      // 文案已本地化：认键而不是认那句英文（`callEnd` / `callMute` …）。
+      expect(body.contains('.callEnd'), isTrue, reason: '必须有挂断按钮');
       expect(
-        body.contains("label: _muted ? 'Unmute' : 'Mute'"),
+        body.contains('.callUnmute') && body.contains('.callMute'),
         isTrue,
-        reason: '必须有静音按钮',
+        reason: '必须有静音按钮（两态各一句文案）',
       );
       // 外放 / 翻转必须在 `if (!kIsWeb)` 分支里：Web 没有听筒之分，
       // 当初删掉扬声器按钮的理由（点了没有可观测效果）在 Web 端依然成立。
@@ -55,11 +55,11 @@ void main() {
       expect(nativeOnly, greaterThan(-1),
           reason: '外放/翻转必须用 `if (!kIsWeb)` 圈住，不能渲染到 Web');
       expect(
-        body.indexOf("label: _speakerOn ? 'Speaker' : 'Earpiece'"),
+        body.indexOf('.callSpeaker'),
         greaterThan(nativeOnly),
         reason: '外放按钮应在原生分支内',
       );
-      expect(body.indexOf("label: 'Flip'"), greaterThan(nativeOnly),
+      expect(body.indexOf('.callFlip'), greaterThan(nativeOnly),
           reason: '翻转镜头按钮应在原生分支内');
     });
 

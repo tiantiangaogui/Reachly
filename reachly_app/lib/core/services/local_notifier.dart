@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../l10n/app_localizations.dart';
 import '../models/quest.dart';
 import 'notification_service.dart';
 
@@ -19,6 +20,9 @@ import 'notification_service.dart';
 ///   每日固定时刻提醒要跟随用户本地时区与夏令时。`periodicallyShow` 用
 ///   的是「距今 N 小时」，夏令时切换后会漂移一小时；`zonedSchedule` 用
 ///   挂钟时间表达式，切换后仍是本地的 19:00。
+///
+/// 文案按**排程那一刻的存储语言**生成（见 [NotificationService] 的注释），
+/// 所以本类自己不留任何英文常量 —— 否则切开语言之后会露馅。
 class LocalNotifier implements Notifier {
   LocalNotifier();
 
@@ -40,9 +44,15 @@ class LocalNotifier implements Notifier {
   static const int _quietStartHour = 23;
   static const int _quietEndHour = 7;
 
+  static const String _channelId = 'reachly_reminders';
+
+  /// 最近一次排程用的译文：`showNow` 的渠道描述也要跟着语言走。
+  AppL10n? _l10n;
+
   @override
-  Future<bool> initialize() async {
+  Future<bool> initialize(AppL10n l10n) async {
     tzdata.initializeTimeZones();
+    _l10n = l10n;
 
     const AndroidInitializationSettings android =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -57,20 +67,26 @@ class LocalNotifier implements Notifier {
         ) ??
         false;
 
-    if (_ready) {
-      await _plugin
-          .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
-          ?.createNotificationChannel(
-            const AndroidNotificationChannel(
-              'reachly_reminders',
-              'Daily reminders',
-              description: 'Gentle nudges to call the people you care about.',
-              importance: Importance.defaultImportance,
-            ),
-          );
-    }
+    if (_ready) _ensureChannel(l10n);
     return _ready;
+  }
+
+  /// 创建（或按当前语言更新）通知渠道。
+  ///
+  /// 渠道名与描述会出现在系统设置的通知列表里，属于用户可见文案。
+  /// 同 id 重复创建等于更新，所以切语言后重新调一次即可。
+  Future<void> _ensureChannel(AppL10n l10n) async {
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(
+          AndroidNotificationChannel(
+            _channelId,
+            l10n.notifChannelName,
+            description: l10n.notifChannelDesc,
+            importance: Importance.defaultImportance,
+          ),
+        );
   }
 
   @override
@@ -99,11 +115,16 @@ class LocalNotifier implements Notifier {
     required bool enabled,
     required bool quietHours,
     required List<Quest> quests,
+    required AppL10n l10n,
   }) async {
     if (!_ready) return;
+    _l10n = l10n;
     await cancelAll();
 
     if (!enabled) return;
+
+    // 渠道名在切语言后要跟着变，所以每次排程都刷一次。
+    await _ensureChannel(l10n);
 
     final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
     final tz.TZDateTime daily = _atHour(now, _hourDailyQuest, _minuteDailyQuest);
@@ -117,17 +138,19 @@ class LocalNotifier implements Notifier {
     final tz.TZDateTime nudgeSafe =
         quietHours ? _outsideQuietWindow(nudge) : nudge;
 
-    final String? questTitle =
-        quests.isEmpty ? null : quests.first.title;
-    final String body = questTitle == null
-        ? 'Your daily quest is ready — one call is all it takes.'
-        : '$questTitle — one call is all it takes.';
+    // 任务标题按 quest_id 映射（见 `questTitleOf`），不拿英文标题去匹配：
+    // 配置里改文案时翻译不会失效。
+    final String body = quests.isEmpty
+        ? l10n.notifQuestBody
+        : l10n.notifQuestBodyNamed(
+            questTitleOf(l10n, quests.first.questId, quests.first.title),
+          );
 
-    await _schedule(_idDailyQuest, 'Today\'s quest', body, dailySafe);
+    await _schedule(_idDailyQuest, l10n.notifQuestTitle, body, dailySafe);
     await _schedule(
       _idFriendNudge,
-      'Someone is free right now',
-      'A quick call keeps the streak alive.',
+      l10n.notifNudgeTitle,
+      l10n.notifNudgeBody,
       nudgeSafe,
     );
   }
@@ -169,17 +192,21 @@ class LocalNotifier implements Notifier {
     );
   }
 
-  NotificationDetails _details() => const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'reachly_reminders',
-          'Daily reminders',
-          channelDescription:
-              'Gentle nudges to call the people you care about.',
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-        ),
-        iOS: DarwinNotificationDetails(),
-      );
+  NotificationDetails _details() {
+    final AppL10n? l10n = _l10n;
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        // 渠道已存在时这两个字段会被忽略，只作兜底：
+        // 系统要在渠道尚未创建时也能把通知弹出来。
+        l10n?.notifChannelName ?? 'Reachly',
+        channelDescription: l10n?.notifChannelDesc ?? '',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+  }
 
   /// 取「今天或明天」的目标时刻 —— 若今天该时刻已过，顺延到明天。
   ///

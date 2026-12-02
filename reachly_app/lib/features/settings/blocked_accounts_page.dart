@@ -40,7 +40,7 @@ class BlockedAccountsPage extends ConsumerWidget {
                 children: <Widget>[
                   CircleIconButton(
                     icon: Icons.arrow_back,
-                    semanticLabel: 'Back',
+                    semanticLabel: AppL10n.of(context).commonBack,
                     onTap: () => context.pop(),
                   ),
                   SizedBox(width: 12),

@@ -57,7 +57,7 @@ class WelcomePage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Made for real conversations,\nnot endless feeds.',
+                AppL10n.of(context).welcomeSubtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,

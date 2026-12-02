@@ -34,14 +34,14 @@ class FriendDetailPage extends ConsumerWidget {
           error: (_, _) => EmptyState(
             icon: Icons.cloud_off_rounded,
             title: AppL10n.of(context).friendLoadError,
-            subtitle: 'Try again in a moment.',
+            subtitle: AppL10n.of(context).commonTryAgain,
           ),
           data: (data) {
             final Friend? friend = data.friendById(friendId);
             if (friend == null) {
               return EmptyState(
                 icon: Icons.person_off_outlined,
-                title: 'This friend is no longer here',
+                title: AppL10n.of(context).friendGoneTitle,
                 subtitle: AppL10n.of(context).friendMaybeRemoved,
               );
             }
@@ -159,8 +159,8 @@ class _Body extends ConsumerWidget {
                 SizedBox(height: 10),
                 Text(
                   remaining == 0
-                      ? 'You have built the strongest kind of bond.'
-                      : '$remaining more calls to reach the next bond level.',
+                      ? AppL10n.of(context).friendMaxBond
+                      : AppL10n.of(context).friendNextBond(remaining),
                   style: TextStyle(
                     fontSize: 12,
                     color: ReachlyColors.inkSecondary,
@@ -184,7 +184,10 @@ class _Body extends ConsumerWidget {
                 child: _StatTile(
                   value: friend.lastCallAt == null
                       ? '—'
-                      : _daysLabel(friend.daysSinceLastCall(DateTime.now())),
+                      : _daysLabel(
+                          AppL10n.of(context),
+                          friend.daysSinceLastCall(DateTime.now()),
+                        ),
                   label: AppL10n.of(context).friendLastCall,
                   icon: Icons.schedule_rounded,
                 ),
@@ -258,11 +261,11 @@ class _Body extends ConsumerWidget {
     );
   }
 
-  static String _daysLabel(int? days) {
+  static String _daysLabel(AppL10n l10n, int? days) {
     if (days == null) return '—';
-    if (days == 0) return 'Today';
-    if (days == 1) return 'Yesterday';
-    return '${days}d ago';
+    if (days == 0) return l10n.friendToday;
+    if (days == 1) return l10n.friendYesterday;
+    return l10n.friendDaysAgo(days);
   }
 }
 

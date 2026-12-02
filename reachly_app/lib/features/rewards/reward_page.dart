@@ -317,7 +317,7 @@ class _StreakBonusCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Bonus applied to today\'s reward',
+                      AppL10n.of(context).rewardBonusApplied,
                       style: TextStyle(
                         fontSize: 13,
                         color: ReachlyColors.inkSecondary,
