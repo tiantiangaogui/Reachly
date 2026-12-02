@@ -106,9 +106,19 @@ class RewardOutcome {
   final int durationSec;
   final bool isDailyStreakEligible;
 
-  int get totalEmber => (baseEmber * streakMultiplier).round() * (luckyBonus ? 2 : 1);
+  /// 实发 = 基础 × 连击倍数（× 幸运加成），**先乘后向下取整**，最小 1。
+  ///
+  /// 为什么不是 round：规范要求「先乘后取整」且向下，避免 15×1.5 被算成 23。
+  /// 最小 1 是为了不让 1 Ember 的小额任务被乘成 0。
+  int get totalEmber => _applyMultiplier(baseEmber);
 
-  int get totalXp => (baseXp * streakMultiplier).round() * (luckyBonus ? 2 : 1);
+  int get totalXp => _applyMultiplier(baseXp);
+
+  int _applyMultiplier(int base) {
+    final int scaled = (base * streakMultiplier).floor();
+    final int lucky = luckyBonus ? scaled * 2 : scaled;
+    return lucky < 1 ? 1 : lucky;
+  }
 
   int get bonusEmber => totalEmber - baseEmber;
 

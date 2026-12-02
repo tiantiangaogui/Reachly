@@ -229,6 +229,10 @@ class QuestJudge {
     return rule.isDuration ? durationSec : 1;
   }
 
+  /// 展示用的奖励预览（不参与结算，只算数字）。
+  static RewardOutcome previewReward(Quest quest, int streakDays) =>
+      computeReward(quest: quest, durationSec: 0, streakDays: streakDays);
+
   /// 计算奖励：基础奖励 × 连击加成（× 幸运加成）。
   static RewardOutcome computeReward({
     required Quest quest,

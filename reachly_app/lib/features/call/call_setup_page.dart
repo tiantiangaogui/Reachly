@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/colors.dart';
 import '../../app/widgets/common.dart';
+import '../../core/utils/quest_judge.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/models/call_record.dart';
 import '../../core/models/friend.dart';
@@ -325,7 +326,7 @@ class _Body extends StatelessWidget {
                           size: 14, color: ReachlyColors.primary),
                       SizedBox(width: 6),
                       Text(
-                        '${questTitleOf(AppL10n.of(context), quest.questId, quest.title)} · ${quest.requiredMinutes} ${AppL10n.of(context).questMinUnit} · +${quest.rewardEmber} Ember',
+                        '${questTitleOf(AppL10n.of(context), quest.questId, quest.title)} · ${quest.requiredMinutes} ${AppL10n.of(context).questMinUnit} · +${QuestJudge.previewReward(quest, data.stats.streakDays).totalEmber} Ember',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -396,7 +397,8 @@ class _Body extends StatelessWidget {
                             .setupCompleteQuest(quest.requiredMinutes),
                       ),
                       TextSpan(
-                        text: '+${quest.rewardEmber} Ember',
+                        text:
+                            '+${QuestJudge.previewReward(quest, data.stats.streakDays).totalEmber} Ember',
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           color: ReachlyColors.amber,

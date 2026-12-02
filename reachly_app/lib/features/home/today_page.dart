@@ -8,7 +8,9 @@ import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/models/friend.dart';
+import '../../core/models/call_record.dart';
 import '../../core/models/quest.dart';
+import '../../core/utils/quest_judge.dart';
 import '../../core/models/talk_next_note.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/repository/reachly_store.dart';
@@ -573,6 +575,16 @@ class _GreetingRow extends StatelessWidget {
                         fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
+                    // 第 7 天起才有加成，把倍数直接写在连击条上（§13.5.2）
+                    if (QuestRules.multiplierForStreak(streak) > 1.0)
+                      Text(
+                        ' · ${QuestRules.multiplierForStreak(streak).toStringAsFixed(1)}×',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -599,6 +611,15 @@ class _GreetingRow extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 任务卡上的奖励：有加成时显示「+15 Ember · 1.5×」，否则「+10 Ember」。
+///
+/// 数值必须与结算一致（§13.5.2）：只对 daily 任务乘倍数，展示与实发同源。
+String _questRewardLabel(BuildContext context, Quest quest, int streakDays) {
+  final RewardOutcome r = QuestJudge.previewReward(quest, streakDays);
+  final String ember = '+${r.totalEmber} Ember';
+  return r.hasStreakBonus ? '$ember · ${r.streakBonusLabel}' : ember;
 }
 
 class _MainQuestCard extends StatelessWidget {
@@ -658,7 +679,7 @@ class _MainQuestCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '+${quest.rewardEmber} Ember',
+                      _questRewardLabel(context, quest, data.stats.streakDays),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
