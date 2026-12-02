@@ -552,5 +552,150 @@
   },
   "profileXpToLevel": "{xp} / {need} XP to Level {level}",
   "profileStreakDays": "{n} days",
-  "profileEmberUnit": "Ember"
+  "profileEmberUnit": "Ember",
+  "notifChannelName": "Daily reminders",
+  "notifChannelDesc": "Gentle nudges to call the people you care about.",
+  "notifQuestTitle": "Today’s quest",
+  "notifQuestBody": "Your daily quest is ready — one call is all it takes.",
+  "notifNudgeTitle": "Someone is free right now",
+  "notifNudgeBody": "A quick call keeps the streak alive.",
+  "notifQuestBodyNamed": "{title} — one call is all it takes.",
+  "@notifQuestBodyNamed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTryAgain": "Try again in a moment.",
+  "callMute": "Mute",
+  "callUnmute": "Unmute",
+  "callSpeaker": "Speaker",
+  "callEarpiece": "Earpiece",
+  "callFlip": "Flip",
+  "callEnd": "End",
+  "callRingAccept": "Accept",
+  "callRingDecline": "Decline",
+  "callEndedTitle": "Call ended",
+  "callEndedUnavailable": "This call is no longer available.",
+  "callEndedReturning": "Returning to your day.",
+  "callEndedNotActive": "This call is no longer active.",
+  "callQuestLine": "{media} · {quest} quest",
+  "@callQuestLine": {
+    "placeholders": {
+      "media": {
+        "type": "String"
+      },
+      "quest": {
+        "type": "String"
+      }
+    }
+  },
+  "setupVideo": "Video",
+  "setupVoice": "Voice",
+  "setupAudioOnly": "Audio only",
+  "setupNoOneTitle": "No one to call yet",
+  "setupNoOneBody": "Add a friend first, then start a call.",
+  "friendGoneTitle": "This friend is no longer here",
+  "notFoundTitle": "This page took a walk",
+  "notFoundBody": "The link you followed is not part of Reachly.",
+  "badgeUnlocked": "Unlocked",
+  "commonCancel": "Cancel",
+  "callConnecting": "Connecting…",
+  "callCalling": "Calling…",
+  "callServerUnreachable": "Could not reach the call server. Check your connection and try again.",
+  "callConnectionFailed": "Connection failed — check your network",
+  "callQuestReached": "Quest reached — keep talking",
+  "callWaitingVideo": "Waiting for video",
+  "callVideoUnavailable": "Video calling is unavailable on this device",
+  "callStartingVideo": "Starting video call",
+  "callStartingVoice": "Starting voice call",
+  "callIncomingVideo": "Incoming video call",
+  "callIncomingVoice": "Incoming voice call",
+  "callDeclinedTitle": "Declined",
+  "callDeclinedBody": "{name} can’t talk right now.",
+  "@callDeclinedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callEndedByPeer": "The call was ended.",
+  "callEndedOver": "The call is over.",
+  "setupCallFriend": "Call {name}",
+  "@setupCallFriend": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupSignInAgain": "Please sign in again to make calls.",
+  "setupCompleteQuest": "Complete a {minutes}-min call to earn ",
+  "@setupCompleteQuest": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "friendMaxBond": "You have built the strongest kind of bond.",
+  "friendToday": "Today",
+  "friendYesterday": "Yesterday",
+  "callMinToGo": "{n} min to go",
+  "@callMinToGo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "callNoAnswerTitle": "No answer",
+  "callNoAnswerBody": "{name} didn’t pick up.",
+  "@callNoAnswerBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupLoadErrorTitle": "Couldn’t open call setup",
+  "setupNoPeer": "That friend isn’t reachable yet.",
+  "setupBusy": "{name} is on another call.",
+  "@setupBusy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupStartFailed": "Couldn’t start the call. Check your connection and retry.",
+  "setupChooseHow": "Choose how you’d like to connect",
+  "setupOffline": "{name} is offline — they will see a missed call.",
+  "@setupOffline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeHiddenHint": "This is a hidden badge. Keep calling and you may unlock it without warning.",
+  "badgeLuminescentDoubled": "You have doubled this badge — it glows now.",
+  "friendNextBond": "{n} more calls to reach the next bond level.",
+  "@friendNextBond": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "friendDaysAgo": "{n}d ago",
+  "@friendDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1417,6 +1417,223 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get profileEmberUnit => 'Ember';
+
+  @override
+  String get notifChannelName => '每日提醒';
+
+  @override
+  String get notifChannelDesc => '温柔提醒你打给在乎的人。';
+
+  @override
+  String get notifQuestTitle => '今天的任务';
+
+  @override
+  String get notifQuestBody => '今天的任务已就绪，一通电话就够。';
+
+  @override
+  String get notifNudgeTitle => '现在有人在线';
+
+  @override
+  String get notifNudgeBody => '一通短电话，让连续纪录不断。';
+
+  @override
+  String notifQuestBodyNamed(String title) {
+    return '$title，一通电话就够。';
+  }
+
+  @override
+  String get commonTryAgain => '请稍后再试。';
+
+  @override
+  String get callMute => '静音';
+
+  @override
+  String get callUnmute => '取消静音';
+
+  @override
+  String get callSpeaker => '免提';
+
+  @override
+  String get callEarpiece => '听筒';
+
+  @override
+  String get callFlip => '翻转';
+
+  @override
+  String get callEnd => '挂断';
+
+  @override
+  String get callRingAccept => '接听';
+
+  @override
+  String get callRingDecline => '拒绝';
+
+  @override
+  String get callEndedTitle => '通话已结束';
+
+  @override
+  String get callEndedUnavailable => '这通通话已无法查看。';
+
+  @override
+  String get callEndedReturning => '回到你的一天。';
+
+  @override
+  String get callEndedNotActive => '这通通话已经结束。';
+
+  @override
+  String callQuestLine(String media, String quest) {
+    return '$media · $quest任务';
+  }
+
+  @override
+  String get setupVideo => '视频';
+
+  @override
+  String get setupVoice => '语音';
+
+  @override
+  String get setupAudioOnly => '仅语音';
+
+  @override
+  String get setupNoOneTitle => '还没有人可以打';
+
+  @override
+  String get setupNoOneBody => '先添加好友，再开始通话。';
+
+  @override
+  String get friendGoneTitle => '这位好友已不在这里';
+
+  @override
+  String get notFoundTitle => '这个页面不见了';
+
+  @override
+  String get notFoundBody => '你打开的链接不属于 Reachly。';
+
+  @override
+  String get badgeUnlocked => '已解锁';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get callConnecting => '正在连接…';
+
+  @override
+  String get callCalling => '正在拨号…';
+
+  @override
+  String get callServerUnreachable => '连不上通话服务器。请检查网络后再试一次。';
+
+  @override
+  String get callConnectionFailed => '连接失败，请检查网络';
+
+  @override
+  String get callQuestReached => '任务已达成，继续聊吧';
+
+  @override
+  String get callWaitingVideo => '等待视频画面';
+
+  @override
+  String get callVideoUnavailable => '这台设备无法使用视频通话';
+
+  @override
+  String get callStartingVideo => '正在开始视频通话';
+
+  @override
+  String get callStartingVoice => '正在开始语音通话';
+
+  @override
+  String get callIncomingVideo => '视频来电';
+
+  @override
+  String get callIncomingVoice => '语音来电';
+
+  @override
+  String get callDeclinedTitle => '已拒绝';
+
+  @override
+  String callDeclinedBody(String name) {
+    return '$name 现在不方便说话。';
+  }
+
+  @override
+  String get callEndedByPeer => '通话已被对方结束。';
+
+  @override
+  String get callEndedOver => '通话已经结束。';
+
+  @override
+  String setupCallFriend(String name) {
+    return '打给 $name';
+  }
+
+  @override
+  String get setupSignInAgain => '请重新登录后才能拨打电话。';
+
+  @override
+  String setupCompleteQuest(int minutes) {
+    return '完成 $minutes 分钟通话可获得 ';
+  }
+
+  @override
+  String get friendMaxBond => '你们已经建立起最牢固的连结。';
+
+  @override
+  String get friendToday => '今天';
+
+  @override
+  String get friendYesterday => '昨天';
+
+  @override
+  String callMinToGo(int n) {
+    return '还差 $n 分钟';
+  }
+
+  @override
+  String get callNoAnswerTitle => '无人接听';
+
+  @override
+  String callNoAnswerBody(String name) {
+    return '$name 没有接听。';
+  }
+
+  @override
+  String get setupLoadErrorTitle => '无法打开通话准备';
+
+  @override
+  String get setupNoPeer => '这位好友目前联系不上。';
+
+  @override
+  String setupBusy(String name) {
+    return '$name 正在通话中。';
+  }
+
+  @override
+  String get setupStartFailed => '无法开始通话。请检查网络后再试一次。';
+
+  @override
+  String get setupChooseHow => '选择你想怎么聊';
+
+  @override
+  String setupOffline(String name) {
+    return '$name 目前离线，会看到未接来电。';
+  }
+
+  @override
+  String get badgeHiddenHint => '这是隐藏徽章。继续通话，你或许会在毫无预警下解锁它。';
+
+  @override
+  String get badgeLuminescentDoubled => '你把这枚徽章翻倍了，它现在会发光。';
+
+  @override
+  String friendNextBond(int n) {
+    return '再 $n 通电话就能升到下一级连结。';
+  }
+
+  @override
+  String friendDaysAgo(int n) {
+    return '$n 天前';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2832,4 +3049,221 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get profileEmberUnit => 'Ember';
+
+  @override
+  String get notifChannelName => '每日提醒';
+
+  @override
+  String get notifChannelDesc => '溫柔提醒你打給在乎的人。';
+
+  @override
+  String get notifQuestTitle => '今天的任務';
+
+  @override
+  String get notifQuestBody => '今天的任務已就緒，一通電話就夠。';
+
+  @override
+  String get notifNudgeTitle => '現在有人在線';
+
+  @override
+  String get notifNudgeBody => '一通短電話，讓連續紀錄不斷。';
+
+  @override
+  String notifQuestBodyNamed(String title) {
+    return '$title，一通電話就夠。';
+  }
+
+  @override
+  String get commonTryAgain => '請稍後再試一次。';
+
+  @override
+  String get callMute => '靜音';
+
+  @override
+  String get callUnmute => '取消靜音';
+
+  @override
+  String get callSpeaker => '擴音';
+
+  @override
+  String get callEarpiece => '聽筒';
+
+  @override
+  String get callFlip => '翻轉';
+
+  @override
+  String get callEnd => '掛斷';
+
+  @override
+  String get callRingAccept => '接聽';
+
+  @override
+  String get callRingDecline => '拒絕';
+
+  @override
+  String get callEndedTitle => '通話已結束';
+
+  @override
+  String get callEndedUnavailable => '這通通話已無法查看。';
+
+  @override
+  String get callEndedReturning => '回到你的一天。';
+
+  @override
+  String get callEndedNotActive => '這通通話已經結束。';
+
+  @override
+  String callQuestLine(String media, String quest) {
+    return '$media · $quest任務';
+  }
+
+  @override
+  String get setupVideo => '視訊';
+
+  @override
+  String get setupVoice => '語音';
+
+  @override
+  String get setupAudioOnly => '只有語音';
+
+  @override
+  String get setupNoOneTitle => '還沒有人可以打';
+
+  @override
+  String get setupNoOneBody => '先加入好友，再開始通話。';
+
+  @override
+  String get friendGoneTitle => '這位好友已不在這裡';
+
+  @override
+  String get notFoundTitle => '這個頁面不見了';
+
+  @override
+  String get notFoundBody => '你打開的連結不屬於 Reachly。';
+
+  @override
+  String get badgeUnlocked => '已解鎖';
+
+  @override
+  String get commonCancel => '取消';
+
+  @override
+  String get callConnecting => '正在連線…';
+
+  @override
+  String get callCalling => '正在撥號…';
+
+  @override
+  String get callServerUnreachable => '連不上通話伺服器。請檢查網路後再試一次。';
+
+  @override
+  String get callConnectionFailed => '連線失敗，請檢查網路';
+
+  @override
+  String get callQuestReached => '任務已達成，繼續聊吧';
+
+  @override
+  String get callWaitingVideo => '等待視訊畫面';
+
+  @override
+  String get callVideoUnavailable => '這台裝置無法使用視訊通話';
+
+  @override
+  String get callStartingVideo => '正在開始視訊通話';
+
+  @override
+  String get callStartingVoice => '正在開始語音通話';
+
+  @override
+  String get callIncomingVideo => '視訊來電';
+
+  @override
+  String get callIncomingVoice => '語音來電';
+
+  @override
+  String get callDeclinedTitle => '已拒絕';
+
+  @override
+  String callDeclinedBody(String name) {
+    return '$name 現在不方便說話。';
+  }
+
+  @override
+  String get callEndedByPeer => '通話已被對方結束。';
+
+  @override
+  String get callEndedOver => '通話已經結束。';
+
+  @override
+  String setupCallFriend(String name) {
+    return '打給 $name';
+  }
+
+  @override
+  String get setupSignInAgain => '請重新登入才能撥打電話。';
+
+  @override
+  String setupCompleteQuest(int minutes) {
+    return '完成 $minutes 分鐘通話可獲得 ';
+  }
+
+  @override
+  String get friendMaxBond => '你們已經建立起最牢固的連結。';
+
+  @override
+  String get friendToday => '今天';
+
+  @override
+  String get friendYesterday => '昨天';
+
+  @override
+  String callMinToGo(int n) {
+    return '還差 $n 分鐘';
+  }
+
+  @override
+  String get callNoAnswerTitle => '無人接聽';
+
+  @override
+  String callNoAnswerBody(String name) {
+    return '$name 沒有接聽。';
+  }
+
+  @override
+  String get setupLoadErrorTitle => '無法開啟通話準備';
+
+  @override
+  String get setupNoPeer => '這位好友目前聯絡不上。';
+
+  @override
+  String setupBusy(String name) {
+    return '$name 正在通話中。';
+  }
+
+  @override
+  String get setupStartFailed => '無法開始通話。請檢查網路後再試一次。';
+
+  @override
+  String get setupChooseHow => '選擇你想怎麼聊';
+
+  @override
+  String setupOffline(String name) {
+    return '$name 目前離線，會看到未接來電。';
+  }
+
+  @override
+  String get badgeHiddenHint => '這是隱藏徽章。繼續通話，你或許會在毫無預警下解鎖它。';
+
+  @override
+  String get badgeLuminescentDoubled => '你把這枚徽章翻倍了，它現在會發光。';
+
+  @override
+  String friendNextBond(int n) {
+    return '再 $n 通電話就能升到下一級連結。';
+  }
+
+  @override
+  String friendDaysAgo(int n) {
+    return '$n 天前';
+  }
 }

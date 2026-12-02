@@ -1478,4 +1478,228 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get profileEmberUnit => 'Ember';
+
+  @override
+  String get notifChannelName => 'Daily reminders';
+
+  @override
+  String get notifChannelDesc =>
+      'Gentle nudges to call the people you care about.';
+
+  @override
+  String get notifQuestTitle => 'Today’s quest';
+
+  @override
+  String get notifQuestBody =>
+      'Your daily quest is ready — one call is all it takes.';
+
+  @override
+  String get notifNudgeTitle => 'Someone is free right now';
+
+  @override
+  String get notifNudgeBody => 'A quick call keeps the streak alive.';
+
+  @override
+  String notifQuestBodyNamed(String title) {
+    return '$title — one call is all it takes.';
+  }
+
+  @override
+  String get commonTryAgain => 'Try again in a moment.';
+
+  @override
+  String get callMute => 'Mute';
+
+  @override
+  String get callUnmute => 'Unmute';
+
+  @override
+  String get callSpeaker => 'Speaker';
+
+  @override
+  String get callEarpiece => 'Earpiece';
+
+  @override
+  String get callFlip => 'Flip';
+
+  @override
+  String get callEnd => 'End';
+
+  @override
+  String get callRingAccept => 'Accept';
+
+  @override
+  String get callRingDecline => 'Decline';
+
+  @override
+  String get callEndedTitle => 'Call ended';
+
+  @override
+  String get callEndedUnavailable => 'This call is no longer available.';
+
+  @override
+  String get callEndedReturning => 'Returning to your day.';
+
+  @override
+  String get callEndedNotActive => 'This call is no longer active.';
+
+  @override
+  String callQuestLine(String media, String quest) {
+    return '$media · $quest quest';
+  }
+
+  @override
+  String get setupVideo => 'Video';
+
+  @override
+  String get setupVoice => 'Voice';
+
+  @override
+  String get setupAudioOnly => 'Audio only';
+
+  @override
+  String get setupNoOneTitle => 'No one to call yet';
+
+  @override
+  String get setupNoOneBody => 'Add a friend first, then start a call.';
+
+  @override
+  String get friendGoneTitle => 'This friend is no longer here';
+
+  @override
+  String get notFoundTitle => 'This page took a walk';
+
+  @override
+  String get notFoundBody => 'The link you followed is not part of Reachly.';
+
+  @override
+  String get badgeUnlocked => 'Unlocked';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get callConnecting => 'Connecting…';
+
+  @override
+  String get callCalling => 'Calling…';
+
+  @override
+  String get callServerUnreachable =>
+      'Could not reach the call server. Check your connection and try again.';
+
+  @override
+  String get callConnectionFailed => 'Connection failed — check your network';
+
+  @override
+  String get callQuestReached => 'Quest reached — keep talking';
+
+  @override
+  String get callWaitingVideo => 'Waiting for video';
+
+  @override
+  String get callVideoUnavailable =>
+      'Video calling is unavailable on this device';
+
+  @override
+  String get callStartingVideo => 'Starting video call';
+
+  @override
+  String get callStartingVoice => 'Starting voice call';
+
+  @override
+  String get callIncomingVideo => 'Incoming video call';
+
+  @override
+  String get callIncomingVoice => 'Incoming voice call';
+
+  @override
+  String get callDeclinedTitle => 'Declined';
+
+  @override
+  String callDeclinedBody(String name) {
+    return '$name can’t talk right now.';
+  }
+
+  @override
+  String get callEndedByPeer => 'The call was ended.';
+
+  @override
+  String get callEndedOver => 'The call is over.';
+
+  @override
+  String setupCallFriend(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get setupSignInAgain => 'Please sign in again to make calls.';
+
+  @override
+  String setupCompleteQuest(int minutes) {
+    return 'Complete a $minutes-min call to earn ';
+  }
+
+  @override
+  String get friendMaxBond => 'You have built the strongest kind of bond.';
+
+  @override
+  String get friendToday => 'Today';
+
+  @override
+  String get friendYesterday => 'Yesterday';
+
+  @override
+  String callMinToGo(int n) {
+    return '$n min to go';
+  }
+
+  @override
+  String get callNoAnswerTitle => 'No answer';
+
+  @override
+  String callNoAnswerBody(String name) {
+    return '$name didn’t pick up.';
+  }
+
+  @override
+  String get setupLoadErrorTitle => 'Couldn’t open call setup';
+
+  @override
+  String get setupNoPeer => 'That friend isn’t reachable yet.';
+
+  @override
+  String setupBusy(String name) {
+    return '$name is on another call.';
+  }
+
+  @override
+  String get setupStartFailed =>
+      'Couldn’t start the call. Check your connection and retry.';
+
+  @override
+  String get setupChooseHow => 'Choose how you’d like to connect';
+
+  @override
+  String setupOffline(String name) {
+    return '$name is offline — they will see a missed call.';
+  }
+
+  @override
+  String get badgeHiddenHint =>
+      'This is a hidden badge. Keep calling and you may unlock it without warning.';
+
+  @override
+  String get badgeLuminescentDoubled =>
+      'You have doubled this badge — it glows now.';
+
+  @override
+  String friendNextBond(int n) {
+    return '$n more calls to reach the next bond level.';
+  }
+
+  @override
+  String friendDaysAgo(int n) {
+    return '${n}d ago';
+  }
 }

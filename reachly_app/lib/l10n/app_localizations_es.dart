@@ -1489,4 +1489,230 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get profileEmberUnit => 'Ember';
+
+  @override
+  String get notifChannelName => 'Recordatorios diarios';
+
+  @override
+  String get notifChannelDesc =>
+      'Avisos suaves para llamar a quienes te importan.';
+
+  @override
+  String get notifQuestTitle => 'La misión de hoy';
+
+  @override
+  String get notifQuestBody =>
+      'Tu misión diaria está lista: basta una llamada.';
+
+  @override
+  String get notifNudgeTitle => 'Alguien está libre ahora';
+
+  @override
+  String get notifNudgeBody => 'Una llamada corta mantiene la racha.';
+
+  @override
+  String notifQuestBodyNamed(String title) {
+    return '$title: basta una llamada.';
+  }
+
+  @override
+  String get commonTryAgain => 'Vuelve a intentarlo en un momento.';
+
+  @override
+  String get callMute => 'Silencio';
+
+  @override
+  String get callUnmute => 'Sonido';
+
+  @override
+  String get callSpeaker => 'Altavoz';
+
+  @override
+  String get callEarpiece => 'Auricular';
+
+  @override
+  String get callFlip => 'Girar';
+
+  @override
+  String get callEnd => 'Colgar';
+
+  @override
+  String get callRingAccept => 'Aceptar';
+
+  @override
+  String get callRingDecline => 'Rechazar';
+
+  @override
+  String get callEndedTitle => 'Llamada finalizada';
+
+  @override
+  String get callEndedUnavailable => 'Esta llamada ya no está disponible.';
+
+  @override
+  String get callEndedReturning => 'Volviendo a tu día.';
+
+  @override
+  String get callEndedNotActive => 'Esta llamada ya no está activa.';
+
+  @override
+  String callQuestLine(String media, String quest) {
+    return '$media · misión «$quest»';
+  }
+
+  @override
+  String get setupVideo => 'Video';
+
+  @override
+  String get setupVoice => 'Voz';
+
+  @override
+  String get setupAudioOnly => 'Solo audio';
+
+  @override
+  String get setupNoOneTitle => 'Aún no hay nadie a quien llamar';
+
+  @override
+  String get setupNoOneBody =>
+      'Agrega primero a un amigo y luego inicia la llamada.';
+
+  @override
+  String get friendGoneTitle => 'Este amigo ya no está aquí';
+
+  @override
+  String get notFoundTitle => 'Esta página se fue a caminar';
+
+  @override
+  String get notFoundBody =>
+      'El enlace que seguiste no forma parte de Reachly.';
+
+  @override
+  String get badgeUnlocked => 'Desbloqueado';
+
+  @override
+  String get commonCancel => 'Cancelar';
+
+  @override
+  String get callConnecting => 'Conectando…';
+
+  @override
+  String get callCalling => 'Llamando…';
+
+  @override
+  String get callServerUnreachable =>
+      'No se pudo contactar al servidor de llamadas. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get callConnectionFailed => 'Falló la conexión: revisa tu red';
+
+  @override
+  String get callQuestReached => 'Misión cumplida: sigue hablando';
+
+  @override
+  String get callWaitingVideo => 'Esperando el video';
+
+  @override
+  String get callVideoUnavailable =>
+      'Las videollamadas no están disponibles en este dispositivo';
+
+  @override
+  String get callStartingVideo => 'Iniciando videollamada';
+
+  @override
+  String get callStartingVoice => 'Iniciando llamada de voz';
+
+  @override
+  String get callIncomingVideo => 'Videollamada entrante';
+
+  @override
+  String get callIncomingVoice => 'Llamada de voz entrante';
+
+  @override
+  String get callDeclinedTitle => 'Rechazada';
+
+  @override
+  String callDeclinedBody(String name) {
+    return '$name no puede hablar ahora.';
+  }
+
+  @override
+  String get callEndedByPeer => 'La llamada terminó.';
+
+  @override
+  String get callEndedOver => 'La llamada ya pasó.';
+
+  @override
+  String setupCallFriend(String name) {
+    return 'Llamar a $name';
+  }
+
+  @override
+  String get setupSignInAgain => 'Vuelve a iniciar sesión para llamar.';
+
+  @override
+  String setupCompleteQuest(int minutes) {
+    return 'Haz una llamada de $minutes min para ganar ';
+  }
+
+  @override
+  String get friendMaxBond => 'Han construido el vínculo más fuerte.';
+
+  @override
+  String get friendToday => 'Hoy';
+
+  @override
+  String get friendYesterday => 'Ayer';
+
+  @override
+  String callMinToGo(int n) {
+    return '$n min restantes';
+  }
+
+  @override
+  String get callNoAnswerTitle => 'Sin respuesta';
+
+  @override
+  String callNoAnswerBody(String name) {
+    return '$name no contestó.';
+  }
+
+  @override
+  String get setupLoadErrorTitle => 'No se pudo abrir la llamada';
+
+  @override
+  String get setupNoPeer => 'Ese amigo aún no está disponible.';
+
+  @override
+  String setupBusy(String name) {
+    return '$name está en otra llamada.';
+  }
+
+  @override
+  String get setupStartFailed =>
+      'No se pudo iniciar la llamada. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get setupChooseHow => 'Elige cómo quieres conectar';
+
+  @override
+  String setupOffline(String name) {
+    return '$name está desconectado: verá una llamada perdida.';
+  }
+
+  @override
+  String get badgeHiddenHint =>
+      'Esta es una insignia oculta. Sigue llamando y puede que la desbloquees sin avisar.';
+
+  @override
+  String get badgeLuminescentDoubled =>
+      'Has duplicado esta insignia: ahora brilla.';
+
+  @override
+  String friendNextBond(int n) {
+    return '$n llamadas más para el siguiente nivel de vínculo.';
+  }
+
+  @override
+  String friendDaysAgo(int n) {
+    return 'hace $n d';
+  }
 }

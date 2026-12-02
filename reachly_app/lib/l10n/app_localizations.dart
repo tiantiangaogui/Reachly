@@ -5,9 +5,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_zh.dart';
 
@@ -96,9 +98,11 @@ abstract class AppL10n {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('it'),
     Locale('pt'),
     Locale('zh'),
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
@@ -2869,6 +2873,396 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Ember'**
   String get profileEmberUnit;
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminders'**
+  String get notifChannelName;
+
+  /// No description provided for @notifChannelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle nudges to call the people you care about.'**
+  String get notifChannelDesc;
+
+  /// No description provided for @notifQuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s quest'**
+  String get notifQuestTitle;
+
+  /// No description provided for @notifQuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily quest is ready — one call is all it takes.'**
+  String get notifQuestBody;
+
+  /// No description provided for @notifNudgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone is free right now'**
+  String get notifNudgeTitle;
+
+  /// No description provided for @notifNudgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick call keeps the streak alive.'**
+  String get notifNudgeBody;
+
+  /// No description provided for @notifQuestBodyNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} — one call is all it takes.'**
+  String notifQuestBodyNamed(String title);
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get commonTryAgain;
+
+  /// No description provided for @callMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get callMute;
+
+  /// No description provided for @callUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get callUnmute;
+
+  /// No description provided for @callSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker'**
+  String get callSpeaker;
+
+  /// No description provided for @callEarpiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Earpiece'**
+  String get callEarpiece;
+
+  /// No description provided for @callFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get callFlip;
+
+  /// No description provided for @callEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get callEnd;
+
+  /// No description provided for @callRingAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get callRingAccept;
+
+  /// No description provided for @callRingDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get callRingDecline;
+
+  /// No description provided for @callEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call ended'**
+  String get callEndedTitle;
+
+  /// No description provided for @callEndedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This call is no longer available.'**
+  String get callEndedUnavailable;
+
+  /// No description provided for @callEndedReturning.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning to your day.'**
+  String get callEndedReturning;
+
+  /// No description provided for @callEndedNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This call is no longer active.'**
+  String get callEndedNotActive;
+
+  /// No description provided for @callQuestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{media} · {quest} quest'**
+  String callQuestLine(String media, String quest);
+
+  /// No description provided for @setupVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get setupVideo;
+
+  /// No description provided for @setupVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get setupVoice;
+
+  /// No description provided for @setupAudioOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio only'**
+  String get setupAudioOnly;
+
+  /// No description provided for @setupNoOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No one to call yet'**
+  String get setupNoOneTitle;
+
+  /// No description provided for @setupNoOneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a friend first, then start a call.'**
+  String get setupNoOneBody;
+
+  /// No description provided for @friendGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This friend is no longer here'**
+  String get friendGoneTitle;
+
+  /// No description provided for @notFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This page took a walk'**
+  String get notFoundTitle;
+
+  /// No description provided for @notFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The link you followed is not part of Reachly.'**
+  String get notFoundBody;
+
+  /// No description provided for @badgeUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get badgeUnlocked;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @callConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get callConnecting;
+
+  /// No description provided for @callCalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Calling…'**
+  String get callCalling;
+
+  /// No description provided for @callServerUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the call server. Check your connection and try again.'**
+  String get callServerUnreachable;
+
+  /// No description provided for @callConnectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed — check your network'**
+  String get callConnectionFailed;
+
+  /// No description provided for @callQuestReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest reached — keep talking'**
+  String get callQuestReached;
+
+  /// No description provided for @callWaitingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for video'**
+  String get callWaitingVideo;
+
+  /// No description provided for @callVideoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Video calling is unavailable on this device'**
+  String get callVideoUnavailable;
+
+  /// No description provided for @callStartingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting video call'**
+  String get callStartingVideo;
+
+  /// No description provided for @callStartingVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting voice call'**
+  String get callStartingVoice;
+
+  /// No description provided for @callIncomingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming video call'**
+  String get callIncomingVideo;
+
+  /// No description provided for @callIncomingVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming voice call'**
+  String get callIncomingVoice;
+
+  /// No description provided for @callDeclinedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get callDeclinedTitle;
+
+  /// No description provided for @callDeclinedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can’t talk right now.'**
+  String callDeclinedBody(String name);
+
+  /// No description provided for @callEndedByPeer.
+  ///
+  /// In en, this message translates to:
+  /// **'The call was ended.'**
+  String get callEndedByPeer;
+
+  /// No description provided for @callEndedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The call is over.'**
+  String get callEndedOver;
+
+  /// No description provided for @setupCallFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String setupCallFriend(String name);
+
+  /// No description provided for @setupSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to make calls.'**
+  String get setupSignInAgain;
+
+  /// No description provided for @setupCompleteQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a {minutes}-min call to earn '**
+  String setupCompleteQuest(int minutes);
+
+  /// No description provided for @friendMaxBond.
+  ///
+  /// In en, this message translates to:
+  /// **'You have built the strongest kind of bond.'**
+  String get friendMaxBond;
+
+  /// No description provided for @friendToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get friendToday;
+
+  /// No description provided for @friendYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get friendYesterday;
+
+  /// No description provided for @callMinToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min to go'**
+  String callMinToGo(int n);
+
+  /// No description provided for @callNoAnswerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get callNoAnswerTitle;
+
+  /// No description provided for @callNoAnswerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} didn’t pick up.'**
+  String callNoAnswerBody(String name);
+
+  /// No description provided for @setupLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open call setup'**
+  String get setupLoadErrorTitle;
+
+  /// No description provided for @setupNoPeer.
+  ///
+  /// In en, this message translates to:
+  /// **'That friend isn’t reachable yet.'**
+  String get setupNoPeer;
+
+  /// No description provided for @setupBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on another call.'**
+  String setupBusy(String name);
+
+  /// No description provided for @setupStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t start the call. Check your connection and retry.'**
+  String get setupStartFailed;
+
+  /// No description provided for @setupChooseHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you’d like to connect'**
+  String get setupChooseHow;
+
+  /// No description provided for @setupOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is offline — they will see a missed call.'**
+  String setupOffline(String name);
+
+  /// No description provided for @badgeHiddenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a hidden badge. Keep calling and you may unlock it without warning.'**
+  String get badgeHiddenHint;
+
+  /// No description provided for @badgeLuminescentDoubled.
+  ///
+  /// In en, this message translates to:
+  /// **'You have doubled this badge — it glows now.'**
+  String get badgeLuminescentDoubled;
+
+  /// No description provided for @friendNextBond.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more calls to reach the next bond level.'**
+  String friendNextBond(int n);
+
+  /// No description provided for @friendDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d ago'**
+  String friendDaysAgo(int n);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
@@ -2880,8 +3274,15 @@ class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr', 'pt', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'pt',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppL10nDelegate old) => false;
@@ -2902,12 +3303,16 @@ AppL10n lookupAppL10n(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppL10nDe();
     case 'en':
       return AppL10nEn();
     case 'es':
       return AppL10nEs();
     case 'fr':
       return AppL10nFr();
+    case 'it':
+      return AppL10nIt();
     case 'pt':
       return AppL10nPt();
     case 'zh':
