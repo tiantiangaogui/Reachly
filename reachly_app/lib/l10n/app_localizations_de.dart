@@ -1443,7 +1443,7 @@ class AppL10nDe extends AppL10n {
   String get setupNewCall => 'Neuer Anruf';
 
   @override
-  String get setupFaceToFace => 'Von Angesicht zu Angesicht';
+  String get setupFaceToFace => 'Mit Kamera';
 
   @override
   String get summaryViewReward => 'Belohnung ansehen 🎉';

@@ -1687,11 +1687,22 @@ class _CallControl extends StatelessWidget {
             child: Icon(icon, size: size * 0.42, color: iconColor),
           ),
           const SizedBox(height: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.8),
-              fontSize: 11,
+          // 固定两行高度：文案长度随语言变化（德语 Lautsprecher 要折两行，
+          // 英语 Mute 只有一行）。不固定的话，折行那一个控件的整列变高，
+          // Row 居中之后它的圆形按钮会比邻居高出一截。
+          SizedBox(
+            height: 28,
+            child: Center(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: 11,
+                ),
+              ),
             ),
           ),
         ],
