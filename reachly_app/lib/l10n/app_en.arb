@@ -858,5 +858,20 @@
         "type": "int"
       }
     }
+  },
+  "appointCta": "Schedule a call",
+  "appointCreated": "Set for {time}",
+  "appointErrSoon": "Pick a time at least 30 minutes ahead",
+  "appointErrFar": "That is more than 30 days away",
+  "appointErrMany": "You already have 3 upcoming calls",
+  "appointErrSameDay": "You already have a call with them that day",
+  "appointUpcoming": "Upcoming call",
+  "appointPending": "Waiting for them to accept",
+  "@appointCreated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -3665,6 +3665,54 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Name Colors'**
   String get shopItemNameColorPack;
+
+  /// No description provided for @appointCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule a call'**
+  String get appointCta;
+
+  /// No description provided for @appointCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Set for {time}'**
+  String appointCreated(String time);
+
+  /// No description provided for @appointErrSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time at least 30 minutes ahead'**
+  String get appointErrSoon;
+
+  /// No description provided for @appointErrFar.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than 30 days away'**
+  String get appointErrFar;
+
+  /// No description provided for @appointErrMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have 3 upcoming calls'**
+  String get appointErrMany;
+
+  /// No description provided for @appointErrSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a call with them that day'**
+  String get appointErrSameDay;
+
+  /// No description provided for @appointUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming call'**
+  String get appointUpcoming;
+
+  /// No description provided for @appointPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for them to accept'**
+  String get appointPending;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

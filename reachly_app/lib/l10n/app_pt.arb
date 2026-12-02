@@ -592,5 +592,13 @@
   "shopItemAvatarRing": "Anel simples",
   "shopItemAvatarGlow": "Anel de luz",
   "shopItemAvatarHalo": "Anel de halo",
-  "shopItemNameColorPack": "Cores do nome"
+  "shopItemNameColorPack": "Cores do nome",
+  "appointCta": "Agendar uma ligação",
+  "appointCreated": "Marcado para {time}",
+  "appointErrSoon": "Escolha um horário com 30 minutos de antecedência",
+  "appointErrFar": "Faltam mais de 30 dias",
+  "appointErrMany": "Você já tem 3 ligações marcadas",
+  "appointErrSameDay": "Você já tem uma ligação com essa pessoa nesse dia",
+  "appointUpcoming": "Próxima ligação",
+  "appointPending": "Aguardando a resposta"
 }

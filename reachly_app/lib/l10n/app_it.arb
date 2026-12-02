@@ -592,5 +592,13 @@
   "shopItemAvatarRing": "Anello semplice",
   "shopItemAvatarGlow": "Anello luminoso",
   "shopItemAvatarHalo": "Anello alone",
-  "shopItemNameColorPack": "Colori del nome"
+  "shopItemNameColorPack": "Colori del nome",
+  "appointCta": "Pianifica una chiamata",
+  "appointCreated": "Fissato per {time}",
+  "appointErrSoon": "Scegli un orario con almeno 30 minuti di anticipo",
+  "appointErrFar": "Mancano più di 30 giorni",
+  "appointErrMany": "Hai già 3 chiamate in programma",
+  "appointErrSameDay": "Quel giorno hai già una chiamata",
+  "appointUpcoming": "Prossima chiamata",
+  "appointPending": "In attesa di risposta"
 }

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/achievement.dart';
 import '../models/active_slots.dart';
 import '../models/friend.dart';
+import '../models/appointment.dart';
 import '../models/quest.dart';
 import '../models/shop_item.dart';
 import '../models/weekly_challenge.dart';
@@ -89,6 +90,9 @@ class ReachlyStore {
 
   /// 已装备：slotKey → itemId（每个槽位一件）。
   static const String _kShopEquipped = 'reachly.shop_equipped';
+
+  /// 预约（§13.5.4）。本地权威，云端仅备份。
+  static const String _kAppointments = 'reachly.appointments';
   static const String _kUnlockedAchievements = 'reachly.unlocked_achievements';
   static const String _kRateLimits = 'reachly.rate_limits';
   static const String _kTodayQuests = 'reachly.today_quests';
@@ -285,6 +289,23 @@ class ReachlyStore {
 
   Future<void> saveEquipped(Map<String, String> equipped) async {
     await _prefs.setString(_kShopEquipped, jsonEncode(equipped));
+  }
+
+  List<Appointment> get appointments {
+    final String? raw = _prefs.getString(_kAppointments);
+    if (raw == null) return const <Appointment>[];
+    final List<dynamic> list = jsonDecode(raw) as List<dynamic>;
+    return list
+        .map((e) => Appointment.fromJson((e as Map).cast<String, dynamic>()))
+        .whereType<Appointment>()
+        .toList();
+  }
+
+  Future<void> saveAppointments(List<Appointment> items) async {
+    await _prefs.setString(
+      _kAppointments,
+      jsonEncode(items.map((a) => a.toJson()).toList()),
+    );
   }
 
   Future<List<Achievement>> loadAchievementTemplates() async {

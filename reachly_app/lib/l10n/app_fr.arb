@@ -592,5 +592,13 @@
   "shopItemAvatarRing": "Anneau sobre",
   "shopItemAvatarGlow": "Anneau lumineux",
   "shopItemAvatarHalo": "Anneau halo",
-  "shopItemNameColorPack": "Couleurs de nom"
+  "shopItemNameColorPack": "Couleurs de nom",
+  "appointCta": "Planifier un appel",
+  "appointCreated": "Prévu à {time}",
+  "appointErrSoon": "Choisissez au moins 30 minutes à l'avance",
+  "appointErrFar": "Cela dépasse 30 jours",
+  "appointErrMany": "Tu as déjà 3 appels prévus",
+  "appointErrSameDay": "Vous avez déjà un appel ce jour-là",
+  "appointUpcoming": "Appel à venir",
+  "appointPending": "En attente de sa réponse"
 }

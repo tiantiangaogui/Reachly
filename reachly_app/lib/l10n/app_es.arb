@@ -592,5 +592,13 @@
   "shopItemAvatarRing": "Anillo simple",
   "shopItemAvatarGlow": "Anillo de luz",
   "shopItemAvatarHalo": "Anillo de halo",
-  "shopItemNameColorPack": "Colores de nombre"
+  "shopItemNameColorPack": "Colores de nombre",
+  "appointCta": "Agendar una llamada",
+  "appointCreated": "Acordado para {time}",
+  "appointErrSoon": "Elige una hora con 30 minutos de margen",
+  "appointErrFar": "Falta más de 30 días",
+  "appointErrMany": "Ya tienes 3 llamadas pendientes",
+  "appointErrSameDay": "Ese día ya tienen una llamada",
+  "appointUpcoming": "Próxima llamada",
+  "appointPending": "Esperando su respuesta"
 }

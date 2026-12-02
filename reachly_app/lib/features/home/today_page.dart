@@ -9,6 +9,7 @@ import '../../app/widgets/common.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/models/friend.dart';
 import '../../core/models/call_record.dart';
+import '../../core/models/appointment.dart';
 import '../../core/models/quest.dart';
 import '../../core/models/weekly_challenge.dart';
 import '../../core/utils/quest_judge.dart';
@@ -91,6 +92,10 @@ class _TodayBody extends ConsumerWidget {
             _FriendsToCall(friends: friends),
             SizedBox(height: 24),
             _TalkAboutNext(friends: data.friends),
+            if (data.nextAppointment != null) ...[
+              SizedBox(height: 24),
+              _AppointmentStrip(appointment: data.nextAppointment!),
+            ],
             if (data.challenge != null) ...[
               SizedBox(height: 24),
               _WeeklyChallengeCard(data: data),
@@ -1225,6 +1230,64 @@ class _WeeklyChallengeCard extends ConsumerWidget {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// 最近一个预约（§13.5.4）。只在有未完成预约时出现。
+class _AppointmentStrip extends StatelessWidget {
+  const _AppointmentStrip({required this.appointment});
+
+  final Appointment appointment;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppL10n l10n = AppL10n.of(context);
+    final DateTime local = appointment.startAtLocal;
+    final DateTime now = DateTime.now();
+    final bool today =
+        local.year == now.year && local.month == now.month && local.day == now.day;
+    final String day = today ? l10n.questsToday : '${local.month}/${local.day}';
+    final String time = TimeOfDay.fromDateTime(local).format(context);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: ReachlyColors.primarySoft,
+        borderRadius: BorderRadius.circular(ReachlyRadius.lg),
+      ),
+      child: Row(
+        children: <Widget>[
+          const Icon(Icons.event_available_rounded,
+              size: 18, color: ReachlyColors.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '$day $time · ${appointment.inviteeName}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: ReachlyColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  appointment.status == AppointmentStatus.pending
+                      ? l10n.appointPending
+                      : l10n.appointUpcoming,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: ReachlyColors.inkSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

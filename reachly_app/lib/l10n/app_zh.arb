@@ -592,5 +592,13 @@
   "shopItemAvatarRing": "素圈",
   "shopItemAvatarGlow": "光晕圈",
   "shopItemAvatarHalo": "光环",
-  "shopItemNameColorPack": "名字颜色包"
+  "shopItemNameColorPack": "名字颜色包",
+  "appointCta": "约定通话",
+  "appointCreated": "已约好 {time}",
+  "appointErrSoon": "至少要提前 30 分钟",
+  "appointErrFar": "最多只能提前 30 天",
+  "appointErrMany": "同时最多 3 个预约",
+  "appointErrSameDay": "那天已经约过他了",
+  "appointUpcoming": "即将到来的通话",
+  "appointPending": "等待对方确认"
 }

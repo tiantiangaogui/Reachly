@@ -1946,4 +1946,32 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get shopItemNameColorPack => 'Cores do nome';
+
+  @override
+  String get appointCta => 'Agendar uma ligação';
+
+  @override
+  String appointCreated(String time) {
+    return 'Marcado para $time';
+  }
+
+  @override
+  String get appointErrSoon =>
+      'Escolha um horário com 30 minutos de antecedência';
+
+  @override
+  String get appointErrFar => 'Faltam mais de 30 dias';
+
+  @override
+  String get appointErrMany => 'Você já tem 3 ligações marcadas';
+
+  @override
+  String get appointErrSameDay =>
+      'Você já tem uma ligação com essa pessoa nesse dia';
+
+  @override
+  String get appointUpcoming => 'Próxima ligação';
+
+  @override
+  String get appointPending => 'Aguardando a resposta';
 }

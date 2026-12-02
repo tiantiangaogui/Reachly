@@ -1957,4 +1957,30 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get shopItemNameColorPack => 'Couleurs de nom';
+
+  @override
+  String get appointCta => 'Planifier un appel';
+
+  @override
+  String appointCreated(String time) {
+    return 'Prévu à $time';
+  }
+
+  @override
+  String get appointErrSoon => 'Choisissez au moins 30 minutes à l\'avance';
+
+  @override
+  String get appointErrFar => 'Cela dépasse 30 jours';
+
+  @override
+  String get appointErrMany => 'Tu as déjà 3 appels prévus';
+
+  @override
+  String get appointErrSameDay => 'Vous avez déjà un appel ce jour-là';
+
+  @override
+  String get appointUpcoming => 'Appel à venir';
+
+  @override
+  String get appointPending => 'En attente de sa réponse';
 }

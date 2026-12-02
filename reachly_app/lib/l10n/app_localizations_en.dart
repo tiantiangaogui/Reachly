@@ -1933,4 +1933,30 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get shopItemNameColorPack => 'Name Colors';
+
+  @override
+  String get appointCta => 'Schedule a call';
+
+  @override
+  String appointCreated(String time) {
+    return 'Set for $time';
+  }
+
+  @override
+  String get appointErrSoon => 'Pick a time at least 30 minutes ahead';
+
+  @override
+  String get appointErrFar => 'That is more than 30 days away';
+
+  @override
+  String get appointErrMany => 'You already have 3 upcoming calls';
+
+  @override
+  String get appointErrSameDay => 'You already have a call with them that day';
+
+  @override
+  String get appointUpcoming => 'Upcoming call';
+
+  @override
+  String get appointPending => 'Waiting for them to accept';
 }

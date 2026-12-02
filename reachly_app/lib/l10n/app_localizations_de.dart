@@ -1966,4 +1966,31 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get shopItemNameColorPack => 'Namensfarben';
+
+  @override
+  String get appointCta => 'Anruf planen';
+
+  @override
+  String appointCreated(String time) {
+    return 'Geplant für $time';
+  }
+
+  @override
+  String get appointErrSoon =>
+      'Wähle einen Termin mindestens 30 Minuten später';
+
+  @override
+  String get appointErrFar => 'Das liegt über 30 Tage entfernt';
+
+  @override
+  String get appointErrMany => 'Du hast schon 3 geplante Anrufe';
+
+  @override
+  String get appointErrSameDay => 'An dem Tag ist schon ein Anruf geplant';
+
+  @override
+  String get appointUpcoming => 'Nächster Anruf';
+
+  @override
+  String get appointPending => 'Wartet auf Antwort';
 }

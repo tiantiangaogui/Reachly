@@ -1861,6 +1861,32 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get shopItemNameColorPack => '名字颜色包';
+
+  @override
+  String get appointCta => '约定通话';
+
+  @override
+  String appointCreated(String time) {
+    return '已约好 $time';
+  }
+
+  @override
+  String get appointErrSoon => '至少要提前 30 分钟';
+
+  @override
+  String get appointErrFar => '最多只能提前 30 天';
+
+  @override
+  String get appointErrMany => '同时最多 3 个预约';
+
+  @override
+  String get appointErrSameDay => '那天已经约过他了';
+
+  @override
+  String get appointUpcoming => '即将到来的通话';
+
+  @override
+  String get appointPending => '等待对方确认';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3720,4 +3746,30 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get shopItemNameColorPack => '名字顏色包';
+
+  @override
+  String get appointCta => '約定通話';
+
+  @override
+  String appointCreated(String time) {
+    return '已約好 $time';
+  }
+
+  @override
+  String get appointErrSoon => '至少要提前 30 分鐘';
+
+  @override
+  String get appointErrFar => '最多只能提前 30 天';
+
+  @override
+  String get appointErrMany => '同時最多 3 個預約';
+
+  @override
+  String get appointErrSameDay => '那天已經約過他了';
+
+  @override
+  String get appointUpcoming => '即將到來的通話';
+
+  @override
+  String get appointPending => '等待對方確認';
 }

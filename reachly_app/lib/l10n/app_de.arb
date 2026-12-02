@@ -592,5 +592,13 @@
   "shopItemAvatarRing": "Schlichter Ring",
   "shopItemAvatarGlow": "Leuchtring",
   "shopItemAvatarHalo": "Heiligenschein",
-  "shopItemNameColorPack": "Namensfarben"
+  "shopItemNameColorPack": "Namensfarben",
+  "appointCta": "Anruf planen",
+  "appointCreated": "Geplant für {time}",
+  "appointErrSoon": "Wähle einen Termin mindestens 30 Minuten später",
+  "appointErrFar": "Das liegt über 30 Tage entfernt",
+  "appointErrMany": "Du hast schon 3 geplante Anrufe",
+  "appointErrSameDay": "An dem Tag ist schon ein Anruf geplant",
+  "appointUpcoming": "Nächster Anruf",
+  "appointPending": "Wartet auf Antwort"
 }

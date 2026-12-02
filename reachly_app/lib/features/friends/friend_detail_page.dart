@@ -7,6 +7,7 @@ import '../../app/theme/colors.dart';
 import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/models/appointment.dart';
 import '../../core/models/friend.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/repository/reachly_store.dart';
@@ -234,6 +235,11 @@ class _Body extends ConsumerWidget {
                 : null,
           ),
           SizedBox(height: 12),
+          SecondaryButton(
+            label: AppL10n.of(context).appointCta,
+            onPressed: () => _scheduleCall(context, ref, friend),
+          ),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -361,4 +367,53 @@ class _HistoryRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 约定一次通话（§13.5.4）。
+///
+/// 只做「发起」：真正的确认在对方设备上完成。这里给出发起失败的具体原因，
+/// 而不是一句「操作失败」——用户需要知道是太近、名额满，还是当天已约过。
+Future<void> _scheduleCall(
+  BuildContext context,
+  WidgetRef ref,
+  Friend friend,
+) async {
+  final AppL10n l10n = AppL10n.of(context);
+  final DateTime now = DateTime.now();
+  final DateTime? day = await showDatePicker(
+    context: context,
+    initialDate: now.add(const Duration(hours: 2)),
+    firstDate: now,
+    lastDate: now.add(const Duration(days: 30)),
+  );
+  if (day == null || !context.mounted) return;
+  final TimeOfDay? time = await showTimePicker(
+    context: context,
+    initialTime: TimeOfDay.fromDateTime(now.add(const Duration(hours: 2))),
+  );
+  if (time == null || !context.mounted) return;
+
+  final DateTime start =
+      DateTime(day.year, day.month, day.day, time.hour, time.minute);
+  final AppointmentIssue issue =
+      await ref.read(dataProvider.notifier).createAppointment(
+            friend: friend,
+            startAtUtc: start.toUtc(),
+            durationMin: 30,
+          );
+  if (!context.mounted) return;
+
+  final String message = switch (issue) {
+    AppointmentIssue.ok => l10n.appointCreated(
+        TimeOfDay.fromDateTime(start).format(context),
+      ),
+    AppointmentIssue.tooSoon => l10n.appointErrSoon,
+    AppointmentIssue.tooFar => l10n.appointErrFar,
+    AppointmentIssue.tooMany => l10n.appointErrMany,
+    AppointmentIssue.sameFriendToday => l10n.appointErrSameDay,
+    AppointmentIssue.invalidTime => l10n.appointErrSoon,
+  };
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
+  );
 }
