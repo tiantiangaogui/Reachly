@@ -559,5 +559,13 @@
   "bondSoulBond": "灵魂伴侣",
   "timeWeeksAgo": "{n} 周前",
   "todayTopicHint": "例如：问问搬家的事",
-  "blockedUnblocked": "已解除封锁 {name}"
+  "blockedUnblocked": "已解除封锁 {name}",
+  "wcTitle": "本周挑战",
+  "wcClaimCta": "领取奖励",
+  "wcClaimed": "奖励已领取",
+  "wcDaysLeft": "剩 {n} 天",
+  "wcThemeReconnect": "重新连上",
+  "wcThemeDeepTalk": "说点真的",
+  "wcThemeFamily": "家里那通电话",
+  "wcThemeNewPeople": "认识新的人"
 }

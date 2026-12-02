@@ -1861,4 +1861,30 @@ class AppL10nDe extends AppL10n {
   String blockedUnblocked(String name) {
     return '$name ist nicht mehr blockiert';
   }
+
+  @override
+  String get wcTitle => 'Wochen-Challenge';
+
+  @override
+  String get wcClaimCta => 'Bonus abholen';
+
+  @override
+  String get wcClaimed => 'Bonus abgeholt';
+
+  @override
+  String wcDaysLeft(int n) {
+    return 'Noch $n Tage';
+  }
+
+  @override
+  String get wcThemeReconnect => 'Wieder verbinden';
+
+  @override
+  String get wcThemeDeepTalk => 'Ehrlich reden';
+
+  @override
+  String get wcThemeFamily => 'Der Anruf nach Hause';
+
+  @override
+  String get wcThemeNewPeople => 'Neue Leute';
 }

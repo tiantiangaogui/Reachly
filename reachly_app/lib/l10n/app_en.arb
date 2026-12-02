@@ -804,5 +804,20 @@
         "type": "String"
       }
     }
+  },
+  "wcTitle": "This week's challenge",
+  "wcClaimCta": "Claim bonus",
+  "wcClaimed": "Bonus claimed",
+  "wcDaysLeft": "{n} days left",
+  "wcThemeReconnect": "Reconnect",
+  "wcThemeDeepTalk": "Say something real",
+  "wcThemeFamily": "The call home",
+  "wcThemeNewPeople": "Meet someone new",
+  "@wcDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

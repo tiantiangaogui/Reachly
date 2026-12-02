@@ -559,5 +559,13 @@
   "bondSoulBond": "靈魂伴侶",
   "timeWeeksAgo": "{n} 週前",
   "todayTopicHint": "例如：問問搬家的事",
-  "blockedUnblocked": "已解除封鎖 {name}"
+  "blockedUnblocked": "已解除封鎖 {name}",
+  "wcTitle": "本週挑戰",
+  "wcClaimCta": "領取獎勵",
+  "wcClaimed": "獎勵已領取",
+  "wcDaysLeft": "剩 {n} 天",
+  "wcThemeReconnect": "重新連上",
+  "wcThemeDeepTalk": "說點真的",
+  "wcThemeFamily": "家裡那通電話",
+  "wcThemeNewPeople": "認識新的人"
 }

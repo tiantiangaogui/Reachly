@@ -8,6 +8,7 @@ import '../models/achievement.dart';
 import '../models/active_slots.dart';
 import '../models/friend.dart';
 import '../models/quest.dart';
+import '../models/weekly_challenge.dart';
 import '../models/report_entry.dart';
 import '../models/talk_next_note.dart';
 import '../models/user.dart';
@@ -77,6 +78,10 @@ class ReachlyStore {
   /// 都不许数它（历史是被截断的窗口）—— 见 `Friend.totalCallCount`。
   static const int _kCallHistoryLimit = 200;
   static const String _kAchievementProgress = 'reachly.achievement_progress';
+
+  /// 已经发过「每周挑战完成奖励」的 weekKey（形如 `2026-W49`）。
+  /// 只记键、不记明细：完成度本身由 questProgress 派生，这里只防重复发奖。
+  static const String _kChallengeClaimed = 'reachly.challenge_claimed';
   static const String _kUnlockedAchievements = 'reachly.unlocked_achievements';
   static const String _kRateLimits = 'reachly.rate_limits';
   static const String _kTodayQuests = 'reachly.today_quests';
@@ -214,6 +219,29 @@ class ReachlyStore {
         .map((e) => Quest.fromJson(e as Map<String, dynamic>))
         .where((q) => q.enabled)
         .toList();
+  }
+
+  /// 本周挑战配置（`assets/config/weekly_challenges.json`）。
+  Future<WeeklyChallengeConfig> loadWeeklyChallengeConfig() async {
+    try {
+      final String raw =
+          await rootBundle.loadString('assets/config/weekly_challenges.json');
+      final Map<String, dynamic> json =
+          jsonDecode(raw) as Map<String, dynamic>;
+      return WeeklyChallengeConfig.fromJson(json);
+    } catch (_) {
+      // 配置缺失不该让首页挂掉：没有挑战就只是不显示这张卡。
+      return WeeklyChallengeConfig.empty;
+    }
+  }
+
+  /// 已发过完成奖励的周（幂等）。
+  Set<String> get challengeClaimedWeeks =>
+      (_prefs.getStringList(_kChallengeClaimed) ?? const <String>[]).toSet();
+
+  Future<void> markChallengeClaimed(String weekKey) async {
+    final Set<String> weeks = challengeClaimedWeeks..add(weekKey);
+    await _prefs.setStringList(_kChallengeClaimed, weeks.toList());
   }
 
   Future<List<Achievement>> loadAchievementTemplates() async {

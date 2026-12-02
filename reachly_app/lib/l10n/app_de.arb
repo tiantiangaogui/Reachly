@@ -559,5 +559,13 @@
   "bondSoulBond": "Seelenverwandt",
   "timeWeeksAgo": "vor {n} Wo.",
   "todayTopicHint": "z. B. Frag, wie der Umzug war",
-  "blockedUnblocked": "{name} ist nicht mehr blockiert"
+  "blockedUnblocked": "{name} ist nicht mehr blockiert",
+  "wcTitle": "Wochen-Challenge",
+  "wcClaimCta": "Bonus abholen",
+  "wcClaimed": "Bonus abgeholt",
+  "wcDaysLeft": "Noch {n} Tage",
+  "wcThemeReconnect": "Wieder verbinden",
+  "wcThemeDeepTalk": "Ehrlich reden",
+  "wcThemeFamily": "Der Anruf nach Hause",
+  "wcThemeNewPeople": "Neue Leute"
 }

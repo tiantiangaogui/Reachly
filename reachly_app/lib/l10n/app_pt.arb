@@ -559,5 +559,13 @@
   "bondSoulBond": "Laço de alma",
   "timeWeeksAgo": "há {n} sem.",
   "todayTopicHint": "ex.: Pergunte como foi a mudança",
-  "blockedUnblocked": "{name} não está mais bloqueado"
+  "blockedUnblocked": "{name} não está mais bloqueado",
+  "wcTitle": "Desafio da semana",
+  "wcClaimCta": "Resgatar bônus",
+  "wcClaimed": "Bônus resgatado",
+  "wcDaysLeft": "Faltam {n} dias",
+  "wcThemeReconnect": "Reconectar",
+  "wcThemeDeepTalk": "Conversa de verdade",
+  "wcThemeFamily": "A ligação de casa",
+  "wcThemeNewPeople": "Gente nova"
 }

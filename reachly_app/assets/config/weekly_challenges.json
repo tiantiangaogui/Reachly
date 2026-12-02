@@ -1,0 +1,28 @@
+{
+  "$schema": "../config/schemas/weekly-challenges.schema.json",
+  "version": "1.1.0",
+  "generated_at": "2026-12-02",
+  "note": "每周挑战：主题决定 3 个周任务的组合（替代普通周任务，不叠加）。按 ISO 周序轮换。",
+  "bonus": {
+    "ember": 80,
+    "xp": 120
+  },
+  "themes": [
+    {
+      "theme_id": "reconnect",
+      "quest_ids": ["weekly_reconnect", "weekly_icebreaker", "weekly_weekend"]
+    },
+    {
+      "theme_id": "deep_talk",
+      "quest_ids": ["weekly_weekend", "weekly_family", "weekly_reconnect"]
+    },
+    {
+      "theme_id": "family",
+      "quest_ids": ["weekly_family", "weekly_reconnect", "weekly_weekend"]
+    },
+    {
+      "theme_id": "new_people",
+      "quest_ids": ["weekly_icebreaker", "weekly_reconnect", "weekly_family"]
+    }
+  ]
+}

@@ -1756,6 +1756,32 @@ class AppL10nZh extends AppL10n {
   String blockedUnblocked(String name) {
     return '已解除封锁 $name';
   }
+
+  @override
+  String get wcTitle => '本周挑战';
+
+  @override
+  String get wcClaimCta => '领取奖励';
+
+  @override
+  String get wcClaimed => '奖励已领取';
+
+  @override
+  String wcDaysLeft(int n) {
+    return '剩 $n 天';
+  }
+
+  @override
+  String get wcThemeReconnect => '重新连上';
+
+  @override
+  String get wcThemeDeepTalk => '说点真的';
+
+  @override
+  String get wcThemeFamily => '家里那通电话';
+
+  @override
+  String get wcThemeNewPeople => '认识新的人';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3510,4 +3536,30 @@ class AppL10nZhHant extends AppL10nZh {
   String blockedUnblocked(String name) {
     return '已解除封鎖 $name';
   }
+
+  @override
+  String get wcTitle => '本週挑戰';
+
+  @override
+  String get wcClaimCta => '領取獎勵';
+
+  @override
+  String get wcClaimed => '獎勵已領取';
+
+  @override
+  String wcDaysLeft(int n) {
+    return '剩 $n 天';
+  }
+
+  @override
+  String get wcThemeReconnect => '重新連上';
+
+  @override
+  String get wcThemeDeepTalk => '說點真的';
+
+  @override
+  String get wcThemeFamily => '家裡那通電話';
+
+  @override
+  String get wcThemeNewPeople => '認識新的人';
 }

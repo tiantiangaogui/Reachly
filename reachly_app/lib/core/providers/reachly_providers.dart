@@ -15,6 +15,7 @@ import '../models/quest.dart';
 import '../models/report_entry.dart';
 import '../models/talk_next_note.dart';
 import '../models/user.dart';
+import '../models/weekly_challenge.dart';
 import '../repository/reachly_store.dart';
 import '../services/account_service.dart';
 import '../services/apple_auth.dart';
@@ -188,6 +189,8 @@ class ReachlyData {
     required this.achievementProgress,
     required this.counters,
     required this.callHistory,
+    this.challenge,
+    this.challengeClaimed = false,
   });
 
   final UserStats stats;
@@ -200,6 +203,30 @@ class ReachlyData {
   final Map<String, int> achievementProgress;
   final RateLimitCounters counters;
   final List<CallHistoryEntry> callHistory;
+
+  /// 本周挑战（配置缺失时为 null，首页不显示这张卡）。
+  final WeeklyChallenge? challenge;
+
+  /// 本周的完成奖励是否已经发过（幂等键在 store）。
+  final bool challengeClaimed;
+
+  /// 本周挑战已完成几个（完成度由 questProgress 派生，不单独落库）。
+  int get challengeCompletedCount {
+    final WeeklyChallenge? c = challenge;
+    if (c == null) return 0;
+    return c.questIds
+        .where((id) => (questProgress[id]?.completedCount ?? 0) > 0)
+        .length;
+  }
+
+  bool get challengeComplete {
+    final WeeklyChallenge? c = challenge;
+    return c != null && challengeCompletedCount >= c.questIds.length;
+  }
+
+  /// 3/3 且还没领 —— 首页显示「领取 +80 Ember」。
+  bool get challengeReadyToClaim =>
+      challengeComplete && !challengeClaimed;
 
   int get level => LevelSystem.levelForXp(stats.totalXp);
 
@@ -923,6 +950,9 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
     _store = ref.watch(storeProvider);
     final List<Quest> quests = await _store.loadQuestTemplates();
     final List<Achievement> achievements = await _store.loadAchievementTemplates();
+    final WeeklyChallengeConfig challengeConfig =
+        await _store.loadWeeklyChallengeConfig();
+    final WeeklyChallenge? challenge = challengeConfig.forDate(DateTime.now());
     return ReachlyData(
       stats: _store.stats,
       friends: _store.friends,
@@ -934,6 +964,9 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       achievementProgress: _store.achievementProgress,
       counters: _store.rateLimits,
       callHistory: _store.callHistory,
+      challenge: challenge,
+      challengeClaimed: challenge != null &&
+          _store.challengeClaimedWeeks.contains(challenge.weekKey),
     );
   }
 
@@ -1236,9 +1269,50 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       achievementProgress: achProgress,
       counters: counters,
       callHistory: _store.callHistory,
+      // 重建时带上：否则结算一结束，首页的挑战卡就"消失"到下次冷启动。
+      challenge: current.challenge,
+      challengeClaimed: current.challengeClaimed,
     ));
 
     return newly;
+  }
+
+  /// 领取本周挑战的完成奖励（§13.5.1）。
+  ///
+  /// 幂等靠 store 里的 weekKey 集合：重复点击、结算后的重建、换设备登录
+  /// 都不会二次发。返回本次是否真的发了。
+  Future<bool> claimChallengeBonus() async {
+    final ReachlyData current = state.requireValue;
+    final WeeklyChallenge? challenge = current.challenge;
+    if (challenge == null) return false;
+    if (current.challengeClaimed) return false;
+    if (!current.challengeComplete) return false;
+
+    final UserStats stats = current.stats.applyReward(
+      ember: challenge.bonusEmber,
+      xp: challenge.bonusXp,
+      additionalSeconds: 0,
+      distinctFriend: false,
+      streakAdvanced: false,
+    );
+    await _store.saveStats(stats);
+    await _store.markChallengeClaimed(challenge.weekKey);
+
+    state = AsyncData(ReachlyData(
+      stats: stats,
+      friends: current.friends,
+      quests: current.quests,
+      achievements: current.achievements,
+      progress: current.progress,
+      questProgress: current.questProgress,
+      unlocked: current.unlocked,
+      achievementProgress: current.achievementProgress,
+      counters: current.counters,
+      callHistory: current.callHistory,
+      challenge: challenge,
+      challengeClaimed: true,
+    ));
+    return true;
   }
 
   /// 记录一次未通过判定的通话（不计任务，但留下历史）。

@@ -3467,6 +3467,54 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{name} is unblocked'**
   String blockedUnblocked(String name);
+
+  /// No description provided for @wcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s challenge'**
+  String get wcTitle;
+
+  /// No description provided for @wcClaimCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim bonus'**
+  String get wcClaimCta;
+
+  /// No description provided for @wcClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus claimed'**
+  String get wcClaimed;
+
+  /// No description provided for @wcDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left'**
+  String wcDaysLeft(int n);
+
+  /// No description provided for @wcThemeReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get wcThemeReconnect;
+
+  /// No description provided for @wcThemeDeepTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Say something real'**
+  String get wcThemeDeepTalk;
+
+  /// No description provided for @wcThemeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'The call home'**
+  String get wcThemeFamily;
+
+  /// No description provided for @wcThemeNewPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet someone new'**
+  String get wcThemeNewPeople;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
