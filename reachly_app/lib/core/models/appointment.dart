@@ -56,6 +56,18 @@ class AppointmentRules {
 
   /// 可选时长（分钟）。
   static const List<int> durations = <int>[15, 30, 60];
+
+  /// 提醒时点：开始前 60 / 10 分钟，以及开始时刻。每次预约最多 3 条。
+  static const List<int> reminderOffsets = <int>[60, 10, 0];
+
+  /// 通知 id：必须稳定且互不冲突，否则取消时找不到自己排的那条。
+  ///
+  /// 用「预约 id + 提前分钟」哈希，而不是全局自增：自增值重启后会回退，
+  /// 旧通知就再也取消不掉了。
+  static int notificationIdFor(String appointmentId, int minutesBefore) {
+    final int h = Object.hash(appointmentId, minutesBefore) & 0x7fffffff;
+    return h == 0 ? 1 : h;
+  }
 }
 
 /// 一次约定好的通话。

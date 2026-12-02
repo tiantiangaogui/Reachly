@@ -600,5 +600,9 @@
   "appointErrMany": "Você já tem 3 ligações marcadas",
   "appointErrSameDay": "Você já tem uma ligação com essa pessoa nesse dia",
   "appointUpcoming": "Próxima ligação",
-  "appointPending": "Aguardando a resposta"
+  "appointPending": "Aguardando a resposta",
+  "appointNotifTitle": "Ligação com {name}",
+  "appointNotifHour": "Em uma hora",
+  "appointNotifTen": "Em 10 minutos",
+  "appointNotifNow": "Já pode começar"
 }

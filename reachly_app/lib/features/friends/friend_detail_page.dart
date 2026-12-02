@@ -8,6 +8,7 @@ import '../../app/widgets/animated_widgets.dart';
 import '../../app/widgets/common.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/models/appointment.dart';
+import '../../core/services/notification_service.dart' as notif;
 import '../../core/models/friend.dart';
 import '../../core/providers/reachly_providers.dart';
 import '../../core/repository/reachly_store.dart';
@@ -395,12 +396,13 @@ Future<void> _scheduleCall(
 
   final DateTime start =
       DateTime(day.year, day.month, day.day, time.hour, time.minute);
-  final AppointmentIssue issue =
+  final ({AppointmentIssue issue, Appointment? appointment}) result =
       await ref.read(dataProvider.notifier).createAppointment(
             friend: friend,
             startAtUtc: start.toUtc(),
             durationMin: 30,
           );
+  final AppointmentIssue issue = result.issue;
   if (!context.mounted) return;
 
   final String message = switch (issue) {
@@ -416,4 +418,22 @@ Future<void> _scheduleCall(
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(content: Text(message)),
   );
+
+  // 发起方自己的三个提醒（T-60 / T-10 / T0）。
+  // 对方的提醒要等跨设备同步（Firestore）到位后才能排 —— 见技术交接附录。
+  final Appointment? created = result.appointment;
+  if (created == null) return;
+  for (final int minutes in AppointmentRules.reminderOffsets) {
+    final String body = switch (minutes) {
+      60 => l10n.appointNotifHour,
+      10 => l10n.appointNotifTen,
+      _ => l10n.appointNotifNow,
+    };
+    await notif.NotificationService.instance.scheduleOnce(
+      id: AppointmentRules.notificationIdFor(created.id, minutes),
+      title: l10n.appointNotifTitle(friend.name),
+      body: body,
+      whenLocal: created.startAtLocal.subtract(Duration(minutes: minutes)),
+    );
+  }
 }

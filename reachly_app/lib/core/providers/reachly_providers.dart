@@ -9,6 +9,7 @@ import '../legal/legal_documents.dart';
 import '../models/achievement.dart';
 import '../models/active_slots.dart';
 import '../models/appointment.dart';
+import '../services/notification_service.dart' as notif;
 import '../models/call_record.dart';
 import '../models/friend.dart';
 import '../models/online_user.dart';
@@ -1334,7 +1335,7 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
   ///
   /// 返回的不是 bool 而是具体原因：UI 需要区分「太近」「名额满」
   /// 「今天已经约过他」，否则用户只会看到一句没用的「操作失败」。
-  Future<AppointmentIssue> createAppointment({
+  Future<({AppointmentIssue issue, Appointment? appointment})> createAppointment({
     required Friend friend,
     required DateTime startAtUtc,
     required int durationMin,
@@ -1348,7 +1349,7 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       friendId: friend.id,
       existing: current.appointments,
     );
-    if (!check.ok) return check.issue;
+    if (!check.ok) return (issue: check.issue, appointment: null);
 
     final Appointment appointment = Appointment(
       id: 'ap_${nowUtc.millisecondsSinceEpoch}',
@@ -1369,7 +1370,7 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
     ];
     await _store.saveAppointments(items);
     state = AsyncData(_withAppointments(current, items));
-    return AppointmentIssue.ok;
+    return (issue: AppointmentIssue.ok, appointment: appointment);
   }
 
   /// 取消一个预约（双方都可取消）。
@@ -1385,6 +1386,11 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       cancelledBy: _store.userId,
     );
     await _store.saveAppointments(items);
+    // 撤掉这条预约排过的提醒，否则取消了还会响。
+    for (final int minutes in AppointmentRules.reminderOffsets) {
+      await notif.NotificationService.instance
+          .cancel(AppointmentRules.notificationIdFor(a.id, minutes));
+    }
     state = AsyncData(_withAppointments(current, items));
     return true;
   }

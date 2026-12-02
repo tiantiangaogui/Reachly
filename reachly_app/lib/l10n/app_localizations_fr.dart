@@ -1983,4 +1983,18 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get appointPending => 'En attente de sa réponse';
+
+  @override
+  String appointNotifTitle(String name) {
+    return 'Appel avec $name';
+  }
+
+  @override
+  String get appointNotifHour => 'Dans une heure';
+
+  @override
+  String get appointNotifTen => 'Dans 10 minutes';
+
+  @override
+  String get appointNotifNow => 'Vous pouvez commencer';
 }

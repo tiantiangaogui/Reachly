@@ -600,5 +600,9 @@
   "appointErrMany": "同时最多 3 个预约",
   "appointErrSameDay": "那天已经约过他了",
   "appointUpcoming": "即将到来的通话",
-  "appointPending": "等待对方确认"
+  "appointPending": "等待对方确认",
+  "appointNotifTitle": "和 {name} 的通话",
+  "appointNotifHour": "一小时后",
+  "appointNotifTen": "10 分钟后",
+  "appointNotifNow": "现在可以开始了"
 }

@@ -1993,4 +1993,18 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get appointPending => 'Wartet auf Antwort';
+
+  @override
+  String appointNotifTitle(String name) {
+    return 'Anruf mit $name';
+  }
+
+  @override
+  String get appointNotifHour => 'In einer Stunde';
+
+  @override
+  String get appointNotifTen => 'In 10 Minuten';
+
+  @override
+  String get appointNotifNow => 'Du kannst jetzt starten';
 }

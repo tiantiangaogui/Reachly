@@ -1974,4 +1974,18 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get appointPending => 'Aguardando a resposta';
+
+  @override
+  String appointNotifTitle(String name) {
+    return 'Ligação com $name';
+  }
+
+  @override
+  String get appointNotifHour => 'Em uma hora';
+
+  @override
+  String get appointNotifTen => 'Em 10 minutos';
+
+  @override
+  String get appointNotifNow => 'Já pode começar';
 }

@@ -3713,6 +3713,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Waiting for them to accept'**
   String get appointPending;
+
+  /// No description provided for @appointNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call with {name}'**
+  String appointNotifTitle(String name);
+
+  /// No description provided for @appointNotifHour.
+  ///
+  /// In en, this message translates to:
+  /// **'In an hour'**
+  String get appointNotifHour;
+
+  /// No description provided for @appointNotifTen.
+  ///
+  /// In en, this message translates to:
+  /// **'In 10 minutes'**
+  String get appointNotifTen;
+
+  /// No description provided for @appointNotifNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start now'**
+  String get appointNotifNow;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

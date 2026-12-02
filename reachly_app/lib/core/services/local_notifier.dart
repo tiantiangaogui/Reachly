@@ -156,6 +156,34 @@ class LocalNotifier implements Notifier {
   }
 
   @override
+  Future<void> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime whenLocal,
+  }) async {
+    if (!_ready) return;
+    final tz.TZDateTime when = tz.TZDateTime.from(whenLocal, tz.local);
+    // 时间已过就不排：补发一条「20:00 的通话」在 20:40 弹出来，比不弹更糟。
+    if (!when.isAfter(tz.TZDateTime.now(tz.local))) return;
+    await _plugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: when,
+      notificationDetails: _details(),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      // 一次性：不传 matchDateTimeComponents，否则会变成每天同一时刻重复。
+    );
+  }
+
+  @override
+  Future<void> cancel(int id) async {
+    if (!_ready) return;
+    await _plugin.cancel(id: id);
+  }
+
+  @override
   Future<void> showNow({required String title, required String body}) async {
     if (!_ready) return;
     await _plugin.show(

@@ -600,5 +600,9 @@
   "appointErrMany": "Du hast schon 3 geplante Anrufe",
   "appointErrSameDay": "An dem Tag ist schon ein Anruf geplant",
   "appointUpcoming": "Nächster Anruf",
-  "appointPending": "Wartet auf Antwort"
+  "appointPending": "Wartet auf Antwort",
+  "appointNotifTitle": "Anruf mit {name}",
+  "appointNotifHour": "In einer Stunde",
+  "appointNotifTen": "In 10 Minuten",
+  "appointNotifNow": "Du kannst jetzt starten"
 }

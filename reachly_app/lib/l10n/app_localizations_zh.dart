@@ -1887,6 +1887,20 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get appointPending => '等待对方确认';
+
+  @override
+  String appointNotifTitle(String name) {
+    return '和 $name 的通话';
+  }
+
+  @override
+  String get appointNotifHour => '一小时后';
+
+  @override
+  String get appointNotifTen => '10 分钟后';
+
+  @override
+  String get appointNotifNow => '现在可以开始了';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3772,4 +3786,18 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get appointPending => '等待對方確認';
+
+  @override
+  String appointNotifTitle(String name) {
+    return '和 $name 的通話';
+  }
+
+  @override
+  String get appointNotifHour => '一小時後';
+
+  @override
+  String get appointNotifTen => '10 分鐘後';
+
+  @override
+  String get appointNotifNow => '現在可以開始了';
 }

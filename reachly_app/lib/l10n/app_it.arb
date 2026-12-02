@@ -600,5 +600,9 @@
   "appointErrMany": "Hai già 3 chiamate in programma",
   "appointErrSameDay": "Quel giorno hai già una chiamata",
   "appointUpcoming": "Prossima chiamata",
-  "appointPending": "In attesa di risposta"
+  "appointPending": "In attesa di risposta",
+  "appointNotifTitle": "Chiamata con {name}",
+  "appointNotifHour": "Tra un'ora",
+  "appointNotifTen": "Tra 10 minuti",
+  "appointNotifNow": "Puoi iniziare ora"
 }

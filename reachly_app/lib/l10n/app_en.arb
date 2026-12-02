@@ -873,5 +873,16 @@
         "type": "String"
       }
     }
+  },
+  "appointNotifTitle": "Call with {name}",
+  "appointNotifHour": "In an hour",
+  "appointNotifTen": "In 10 minutes",
+  "appointNotifNow": "You can start now",
+  "@appointNotifTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

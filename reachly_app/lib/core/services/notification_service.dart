@@ -39,6 +39,17 @@ abstract class Notifier {
   /// 立即展示一条通知（调试与「解锁徽章」即时反馈用）。
   Future<void> showNow({required String title, required String body});
 
+  /// 一次性提醒（预约用）。时间已过则静默跳过，不补发。
+  Future<void> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime whenLocal,
+  });
+
+  /// 取消单条提醒（按 id）。
+  Future<void> cancel(int id);
+
   Future<void> cancelAll();
 }
 
@@ -65,6 +76,17 @@ class NoopNotifier implements Notifier {
 
   @override
   Future<void> showNow({required String title, required String body}) async {}
+
+  @override
+  Future<void> scheduleOnce({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime whenLocal,
+  }) async {}
+
+  @override
+  Future<void> cancel(int id) async {}
 
   @override
   Future<void> cancelAll() async {}

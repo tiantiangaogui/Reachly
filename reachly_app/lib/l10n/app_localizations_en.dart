@@ -1959,4 +1959,18 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get appointPending => 'Waiting for them to accept';
+
+  @override
+  String appointNotifTitle(String name) {
+    return 'Call with $name';
+  }
+
+  @override
+  String get appointNotifHour => 'In an hour';
+
+  @override
+  String get appointNotifTen => 'In 10 minutes';
+
+  @override
+  String get appointNotifNow => 'You can start now';
 }
