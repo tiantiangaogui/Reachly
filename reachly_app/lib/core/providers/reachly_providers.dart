@@ -9,6 +9,7 @@ import '../legal/legal_documents.dart';
 import '../models/achievement.dart';
 import '../models/active_slots.dart';
 import '../models/appointment.dart';
+import '../models/bond_milestone.dart';
 import '../services/notification_service.dart' as notif;
 import '../models/call_record.dart';
 import '../models/friend.dart';
@@ -198,6 +199,7 @@ class ReachlyData {
     this.ownedItems = const <String>{},
     this.equipped = const <String, String>{},
     this.appointments = const <Appointment>[],
+    this.bondMilestones = const <String, List<String>>{},
   });
 
   final UserStats stats;
@@ -228,6 +230,12 @@ class ReachlyData {
 
   /// 预约列表（本地权威）。
   final List<Appointment> appointments;
+
+  /// 每对好友已解锁的里程碑 id。
+  final Map<String, List<String>> bondMilestones;
+
+  bool hasMilestone(String friendId, BondMilestoneId id) =>
+      (bondMilestones[friendId] ?? const <String>[]).contains(id.name);
 
   /// 下一个还没到点的预约（首页/好友页用）。
   Appointment? get nextAppointment {
@@ -999,6 +1007,7 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       ownedItems: _store.ownedItems,
       equipped: _store.equippedItems,
       appointments: _sweepAppointments(_store.appointments, DateTime.now().toUtc()),
+      bondMilestones: _store.bondMilestones,
     );
   }
 
@@ -1261,6 +1270,41 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       friendCallCount: newCallCount,
       now: now,
     );
+    // 5.5 关系里程碑：用刚更新的好友计数判一次，只补发「新解锁」的。
+    //
+    // 放在这里而不是 BondRules.advance 里：advance 是纯函数、只改计数；
+    // 发奖需要读写余额与幂等集合，属于 provider 的职责。
+    final Friend updatedFriend =
+        friends.firstWhere((Friend f) => f.id == friend.id, orElse: () => friend);
+    final Set<String> already =
+        (current.bondMilestones[friend.id] ?? const <String>[]).toSet();
+    final List<BondMilestone> justEarned = BondMilestones.earned(updatedFriend, now)
+        .where((BondMilestone m) => !already.contains(m.id.name))
+        .toList();
+    int milestoneEmber = 0;
+    if (justEarned.isNotEmpty) {
+      for (final BondMilestone m in justEarned) {
+        milestoneEmber += m.ember;
+      }
+    }
+    final Map<String, List<String>> milestones =
+        Map<String, List<String>>.from(current.bondMilestones);
+    if (justEarned.isNotEmpty) {
+      milestones[friend.id] = <String>[
+        ...already,
+        ...justEarned.map((BondMilestone m) => m.id.name),
+      ];
+    }
+    final UserStats finalStats = justEarned.isEmpty
+        ? stats
+        : stats.applyReward(
+            ember: milestoneEmber,
+            xp: 0,
+            additionalSeconds: 0,
+            distinctFriend: false,
+            streakAdvanced: false,
+          );
+
     final List<Achievement> newly = AchievementEngine.newlyUnlocked(
       achievements: current.achievements,
       progress: achProgress,
@@ -1272,7 +1316,10 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
 
     // 6. 持久化
     await _store.saveQuestProgress(progress);
-    await _store.saveStats(stats);
+    await _store.saveStats(finalStats);
+    if (justEarned.isNotEmpty) {
+      await _store.saveBondMilestones(milestones);
+    }
     await _store.saveFriends(friends);
     await _store.saveRateLimits(counters);
     await _store.saveAchievementProgress(achProgress);
@@ -1291,7 +1338,7 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
     if (streakAdvanced) await _store.setLastMainQuestDate(_dateKey(now));
 
     state = AsyncData(ReachlyData(
-      stats: stats,
+      stats: finalStats,
       friends: friends,
       quests: current.quests,
       achievements: current.achievements,
@@ -1307,6 +1354,8 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
       shopItems: current.shopItems,
       ownedItems: current.ownedItems,
       equipped: current.equipped,
+      appointments: current.appointments,
+      bondMilestones: milestones,
     ));
 
     return newly;

@@ -2007,4 +2007,42 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get appointNotifNow => 'Du kannst jetzt starten';
+
+  @override
+  String get mFirstCall => 'Erster Anruf';
+
+  @override
+  String get mCalls10 => 'Zehn Anrufe';
+
+  @override
+  String get mCalls50 => 'Fünfzig Anrufe';
+
+  @override
+  String get mCalls100 => 'Hundert Anrufe';
+
+  @override
+  String get mHours10 => 'Zehn Stunden';
+
+  @override
+  String get mHours50 => 'Fünfzig Stunden';
+
+  @override
+  String get mWeeks4 => 'Vier Wochen in Folge';
+
+  @override
+  String get mWeeks12 => 'Zwölf Wochen in Folge';
+
+  @override
+  String get mAnniversary => 'Ein Jahr';
+
+  @override
+  String get mSoulBond => 'Seelenband';
+
+  @override
+  String get bondMilestones => 'Meilensteine';
+
+  @override
+  String bondMilestonesCount(int done) {
+    return '$done/10 freigeschaltet';
+  }
 }

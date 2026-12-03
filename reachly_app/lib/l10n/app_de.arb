@@ -604,5 +604,17 @@
   "appointNotifTitle": "Anruf mit {name}",
   "appointNotifHour": "In einer Stunde",
   "appointNotifTen": "In 10 Minuten",
-  "appointNotifNow": "Du kannst jetzt starten"
+  "appointNotifNow": "Du kannst jetzt starten",
+  "mFirstCall": "Erster Anruf",
+  "mCalls10": "Zehn Anrufe",
+  "mCalls50": "Fünfzig Anrufe",
+  "mCalls100": "Hundert Anrufe",
+  "mHours10": "Zehn Stunden",
+  "mHours50": "Fünfzig Stunden",
+  "mWeeks4": "Vier Wochen in Folge",
+  "mWeeks12": "Zwölf Wochen in Folge",
+  "mAnniversary": "Ein Jahr",
+  "mSoulBond": "Seelenband",
+  "bondMilestones": "Meilensteine",
+  "bondMilestonesCount": "{done}/10 freigeschaltet"
 }

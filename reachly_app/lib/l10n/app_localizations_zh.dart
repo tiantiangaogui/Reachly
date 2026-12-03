@@ -1901,6 +1901,44 @@ class AppL10nZh extends AppL10n {
 
   @override
   String get appointNotifNow => '现在可以开始了';
+
+  @override
+  String get mFirstCall => '初次通话';
+
+  @override
+  String get mCalls10 => '十次陪伴';
+
+  @override
+  String get mCalls50 => '五十次';
+
+  @override
+  String get mCalls100 => '一百次';
+
+  @override
+  String get mHours10 => '十小时';
+
+  @override
+  String get mHours50 => '五十小时';
+
+  @override
+  String get mWeeks4 => '连续四周';
+
+  @override
+  String get mWeeks12 => '连续十二周';
+
+  @override
+  String get mAnniversary => '一周年';
+
+  @override
+  String get mSoulBond => '灵魂纽带';
+
+  @override
+  String get bondMilestones => '里程碑';
+
+  @override
+  String bondMilestonesCount(int done) {
+    return '已解锁 $done/10';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3800,4 +3838,42 @@ class AppL10nZhHant extends AppL10nZh {
 
   @override
   String get appointNotifNow => '現在可以開始了';
+
+  @override
+  String get mFirstCall => '初次通話';
+
+  @override
+  String get mCalls10 => '十次陪伴';
+
+  @override
+  String get mCalls50 => '五十次';
+
+  @override
+  String get mCalls100 => '一百次';
+
+  @override
+  String get mHours10 => '十小時';
+
+  @override
+  String get mHours50 => '五十小時';
+
+  @override
+  String get mWeeks4 => '連續四週';
+
+  @override
+  String get mWeeks12 => '連續十二週';
+
+  @override
+  String get mAnniversary => '一週年';
+
+  @override
+  String get mSoulBond => '靈魂紐帶';
+
+  @override
+  String get bondMilestones => '里程碑';
+
+  @override
+  String bondMilestonesCount(int done) {
+    return '已解鎖 $done/10';
+  }
 }

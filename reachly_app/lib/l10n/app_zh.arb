@@ -604,5 +604,17 @@
   "appointNotifTitle": "和 {name} 的通话",
   "appointNotifHour": "一小时后",
   "appointNotifTen": "10 分钟后",
-  "appointNotifNow": "现在可以开始了"
+  "appointNotifNow": "现在可以开始了",
+  "mFirstCall": "初次通话",
+  "mCalls10": "十次陪伴",
+  "mCalls50": "五十次",
+  "mCalls100": "一百次",
+  "mHours10": "十小时",
+  "mHours50": "五十小时",
+  "mWeeks4": "连续四周",
+  "mWeeks12": "连续十二周",
+  "mAnniversary": "一周年",
+  "mSoulBond": "灵魂纽带",
+  "bondMilestones": "里程碑",
+  "bondMilestonesCount": "已解锁 {done}/10"
 }

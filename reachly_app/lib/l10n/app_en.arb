@@ -884,5 +884,24 @@
         "type": "String"
       }
     }
+  },
+  "mFirstCall": "First call",
+  "mCalls10": "Ten calls",
+  "mCalls50": "Fifty calls",
+  "mCalls100": "A hundred calls",
+  "mHours10": "Ten hours",
+  "mHours50": "Fifty hours",
+  "mWeeks4": "Four weeks in a row",
+  "mWeeks12": "Twelve weeks in a row",
+  "mAnniversary": "One year",
+  "mSoulBond": "Soul bond",
+  "bondMilestones": "Milestones",
+  "bondMilestonesCount": "{done}/10 unlocked",
+  "@bondMilestonesCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
   }
 }

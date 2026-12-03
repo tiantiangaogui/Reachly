@@ -93,6 +93,9 @@ class ReachlyStore {
 
   /// 预约（§13.5.4）。本地权威，云端仅备份。
   static const String _kAppointments = 'reachly.appointments';
+
+  /// 关系里程碑：friendId → [{id, at}]（幂等键是 (friendId, milestoneId)）。
+  static const String _kBondMilestones = 'reachly.bond_milestones';
   static const String _kUnlockedAchievements = 'reachly.unlocked_achievements';
   static const String _kRateLimits = 'reachly.rate_limits';
   static const String _kTodayQuests = 'reachly.today_quests';
@@ -289,6 +292,21 @@ class ReachlyStore {
 
   Future<void> saveEquipped(Map<String, String> equipped) async {
     await _prefs.setString(_kShopEquipped, jsonEncode(equipped));
+  }
+
+  /// 已解锁的里程碑：friendId → 里程碑 id 列表。
+  Map<String, List<String>> get bondMilestones {
+    final String? raw = _prefs.getString(_kBondMilestones);
+    if (raw == null) return <String, List<String>>{};
+    final Map<String, dynamic> json =
+        (jsonDecode(raw) as Map).cast<String, dynamic>();
+    return json.map(
+      (k, v) => MapEntry(k, (v as List).map((e) => e.toString()).toList()),
+    );
+  }
+
+  Future<void> saveBondMilestones(Map<String, List<String>> data) async {
+    await _prefs.setString(_kBondMilestones, jsonEncode(data));
   }
 
   List<Appointment> get appointments {
@@ -686,6 +704,10 @@ class ReachlyStore {
         'availableHint': f.availableHint,
         'isFamily': f.isFamily,
         'totalCallCount': f.totalCallCount,
+        'totalTalkSec': f.totalTalkSec,
+        'firstCallAt': f.firstCallAt?.millisecondsSinceEpoch,
+        'weekStreak': f.weekStreak,
+        'lastCallWeekIndex': f.lastCallWeekIndex,
         'activeSlots': ActiveSlots.encode(f.activeSlots),
       };
 
@@ -724,6 +746,14 @@ class ReachlyStore {
       availableHint: m['availableHint'] as String? ?? '',
       isFamily: m['isFamily'] as bool? ?? false,
       totalCallCount: total,
+      totalTalkSec: (m['totalTalkSec'] as num?)?.toInt() ?? 0,
+      firstCallAt: m['firstCallAt'] == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(
+              (m['firstCallAt'] as num).toInt(),
+            ),
+      weekStreak: (m['weekStreak'] as num?)?.toInt() ?? 0,
+      lastCallWeekIndex: (m['lastCallWeekIndex'] as num?)?.toInt() ?? -1,
       // 本地缓存一份：冷启动时立刻能画出「Usually evenings」，
       // 不用等云端同步回来才从「No calls yet」跳变成真实文案。
       activeSlots: ActiveSlots.parse(m['activeSlots'] as String? ?? ''),

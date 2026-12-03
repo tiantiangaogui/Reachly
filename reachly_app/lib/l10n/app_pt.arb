@@ -604,5 +604,17 @@
   "appointNotifTitle": "Ligação com {name}",
   "appointNotifHour": "Em uma hora",
   "appointNotifTen": "Em 10 minutos",
-  "appointNotifNow": "Já pode começar"
+  "appointNotifNow": "Já pode começar",
+  "mFirstCall": "Primeira ligação",
+  "mCalls10": "Dez ligações",
+  "mCalls50": "Cinquenta ligações",
+  "mCalls100": "Cem ligações",
+  "mHours10": "Dez horas",
+  "mHours50": "Cinquenta horas",
+  "mWeeks4": "Quatro semanas seguidas",
+  "mWeeks12": "Doze semanas seguidas",
+  "mAnniversary": "Um ano",
+  "mSoulBond": "Vínculo de alma",
+  "bondMilestones": "Marcos",
+  "bondMilestonesCount": "{done}/10 desbloqueados"
 }

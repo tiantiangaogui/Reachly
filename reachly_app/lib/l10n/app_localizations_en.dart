@@ -1973,4 +1973,42 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get appointNotifNow => 'You can start now';
+
+  @override
+  String get mFirstCall => 'First call';
+
+  @override
+  String get mCalls10 => 'Ten calls';
+
+  @override
+  String get mCalls50 => 'Fifty calls';
+
+  @override
+  String get mCalls100 => 'A hundred calls';
+
+  @override
+  String get mHours10 => 'Ten hours';
+
+  @override
+  String get mHours50 => 'Fifty hours';
+
+  @override
+  String get mWeeks4 => 'Four weeks in a row';
+
+  @override
+  String get mWeeks12 => 'Twelve weeks in a row';
+
+  @override
+  String get mAnniversary => 'One year';
+
+  @override
+  String get mSoulBond => 'Soul bond';
+
+  @override
+  String get bondMilestones => 'Milestones';
+
+  @override
+  String bondMilestonesCount(int done) {
+    return '$done/10 unlocked';
+  }
 }

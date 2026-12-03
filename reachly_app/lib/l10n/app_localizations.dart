@@ -3737,6 +3737,78 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'You can start now'**
   String get appointNotifNow;
+
+  /// No description provided for @mFirstCall.
+  ///
+  /// In en, this message translates to:
+  /// **'First call'**
+  String get mFirstCall;
+
+  /// No description provided for @mCalls10.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten calls'**
+  String get mCalls10;
+
+  /// No description provided for @mCalls50.
+  ///
+  /// In en, this message translates to:
+  /// **'Fifty calls'**
+  String get mCalls50;
+
+  /// No description provided for @mCalls100.
+  ///
+  /// In en, this message translates to:
+  /// **'A hundred calls'**
+  String get mCalls100;
+
+  /// No description provided for @mHours10.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten hours'**
+  String get mHours10;
+
+  /// No description provided for @mHours50.
+  ///
+  /// In en, this message translates to:
+  /// **'Fifty hours'**
+  String get mHours50;
+
+  /// No description provided for @mWeeks4.
+  ///
+  /// In en, this message translates to:
+  /// **'Four weeks in a row'**
+  String get mWeeks4;
+
+  /// No description provided for @mWeeks12.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve weeks in a row'**
+  String get mWeeks12;
+
+  /// No description provided for @mAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'One year'**
+  String get mAnniversary;
+
+  /// No description provided for @mSoulBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Soul bond'**
+  String get mSoulBond;
+
+  /// No description provided for @bondMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get bondMilestones;
+
+  /// No description provided for @bondMilestonesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/10 unlocked'**
+  String bondMilestonesCount(int done);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
