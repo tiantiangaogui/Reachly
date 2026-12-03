@@ -319,7 +319,7 @@ Reachly/
 ├── .github/workflows/ci.yml         # CI：analyze + test（手动触发含变异测试）
 ├── reachly_app/                     # ★ 可运行的 Flutter 应用
 │   ├── lib/                         #   源码（features/ 按页面域划分，core/ 放模型与服务）
-│   ├── test/                        #   50+ 个文件 / 555 条测试（多为源码契约探针）
+│   ├── test/                        #   47 个文件 / 555 条测试（多为源码契约探针）
 │   ├── tool/                        #   构建后处理（cachebust、Web 插件校验、法律文本导出）
 │   ├── web/                         #   宿主页面 + 两个 vendor 脚本（缺了通话不可用）
 │   └── DEPLOY_WEB.md                #   Web 发布流程 + 历次踩坑
