@@ -319,7 +319,7 @@ Reachly/
 ├── .github/workflows/ci.yml         # CI：analyze + test（手动触发含变异测试）
 ├── reachly_app/                     # ★ 可运行的 Flutter 应用
 │   ├── lib/                         #   源码（features/ 按页面域划分，core/ 放模型与服务）
-│   ├── test/                        #   33 个文件 / 424 条测试（多为源码契约探针）
+│   ├── test/                        #   50+ 个文件 / 555 条测试（多为源码契约探针）
 │   ├── tool/                        #   构建后处理（cachebust、Web 插件校验、法律文本导出）
 │   ├── web/                         #   宿主页面 + 两个 vendor 脚本（缺了通话不可用）
 │   └── DEPLOY_WEB.md                #   Web 发布流程 + 历次踩坑
@@ -392,7 +392,7 @@ Reachly/
 - [x] **路由守卫**（未登录 / 年龄门 / 权限页不可被深链绕过）
 - [x] **Friends ▸ Online**（在线列表 + 心跳 + 「可被发现」开关，默认开）
 - [x] 通话外放/听筒、前后摄像头切换（仅原生端渲染）
-- [x] 测试 **459** 条、`flutter analyze` 无告警
+- [x] 测试 **555** 条、`flutter analyze` 无告警
 - [x] 测试登录入口改为构建期开关（生产包默认关；测试包由 `build_apk.py` 注入）
 - [x] 已同步 1.0.0 的生产环境与 iOS 工程（见顶部「1.1.0 迭代状态」）
 - [ ] **token 服务恢复 + release 证书**（当前通话不可用，见第 3 节警告）
