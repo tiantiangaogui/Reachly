@@ -17,9 +17,15 @@ import 'apple_auth.dart';
 /// 文案，属于提审风险；`test/email_login_pool_test.dart` 现在断言它为
 /// false，需要临时开回来做双设备测试时必须显式改动（测试会红，提醒改回去）。
 ///
-/// ## ⚠️ 共享用户池带来的坑（实测踩过）
+/// ## ⚠️ 共享用户池带来的坑（实测踩过，现已迁出）
 ///
-/// 本项目复用 `emouse-b2ee7`，它同时承载 FuelTrack / BuckLog / ThingLog /
+/// **现状（2026-12-03 核对）**：运行时用的是专属项目 `reachly-8c81f`
+/// （见 `Env.firebaseProjectId` 与 iOS `GoogleService-Info.plist`）。
+///
+/// 下面这段是**迁移前**的经历，保留是因为"换回共享池"这个动作随时可能被
+/// 重新提议，而它的代价不看这段就想不到：
+///
+/// 早期本项目复用 `emouse-b2ee7`，它同时承载 FuelTrack / BuckLog / ThingLog /
 /// Bibliomancy / Reachly 等多个 App，**它们共用一个 Firebase Auth 用户池**
 /// （`authDomain` 都是 `emouse-b2ee7.firebaseapp.com`）。
 ///

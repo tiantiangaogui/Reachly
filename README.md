@@ -80,6 +80,44 @@
 
 ---
 
+## 需要技术人员接着做的事（2026-12-03 交接）
+
+> 这一节回答三个问题：**哪些账号是"借的"要切回自己名下、还差哪些技术动作、交接文档在哪。**
+> 结论都基于当前代码与配置实测（`Env` 默认值 / iOS plist / 构建脚本），不是凭文档推测。
+
+### A. 账号与配置：现状与是否需要切换
+
+| 项 | 现在实际用的 | 要切吗 | 怎么切 | 不切的后果 |
+|---|---|---|---|---|
+| **Firebase 项目** | `reachly-8c81f`（iOS `GoogleService-Info.plist` 与 `Env` 默认值一致） | 项目本身是**专属**的，不用换；但 **Android / Web 没有独立注册 App** | 控制台分别注册 Android / Web App，拿新 `appId`，用 `--dart-define=FIREBASE_APP_ID=` 注入 | 目前 Android/Web 借用的是 **iOS 的 appId**（`1:…:ios:…`）。能跑，但排查推送/埋点/Firestore 权限时会互相干扰 |
+| **Firebase 用户池** | 代码注释仍写"复用 `emouse-b2ee7`"，与运行时 `reachly-8c81f` **不一致** | 必须先确认以哪个为准 | 以 `Env.firebaseProjectId` + plist 为准；若确定要回共享池，改 `Env` 六项并重测注册 | 若真是共享池：用户邮箱被别的 App 占用 → 注册报 `EMAIL_EXISTS`，表现为"怎么都注册不了" |
+| **Agora App ID** | 源码里存在 **三套**：debug `60b7e8…`、release `8145f0…`、APK 构建脚本又传 `c83e644f…` | **必须收敛成一套**自己账号下的正式项目 | 确认正式 App ID → 写入 `Env` 默认值（`_agoraAppIdDebug/Release`）→ 用**同一项目**的 Certificate 配 token 服务 | 三套 ID 会"这个包能通、那个包不能通"；token 与 App ID 不匹配时报 `CAN_NOT_GET_GATEWAY_SERVER` |
+| **Agora token 服务域名** | `reachly-live.app.workbuddy.host`（**临时托管域名**，且当前 `api/agora/*` 已不可用） | **必须迁到自有域名** | 部署 `_deploy/` → 配自有域名 + HTTPS → `--dart-define=AGORA_TOKEN_ENDPOINT=` 指向它 | 域名一旦回收，所有通话立刻失败（登录、好友、任务都还正常，只有通话挂） |
+| **Cloudinary（头像）** | 共享 cloud（见配置清单 §4） | 建议独立 | 新建 cloud_name + 无签名 upload preset | 配额与图片混在一起，无法单独统计与限流 |
+| **代码里的 Firebase API Key** | 硬编码在 `lib/core/config/env.dart` | 建议移出 | 用 `--dart-define=FIREBASE_API_KEY=` 注入 | Firebase 客户端 key 不算机密（安全靠规则），但硬编码会让"换项目"变成改代码而不是改配置 |
+
+### B. 必须由技术完成的动作（按阻塞顺序）
+
+1. **token 服务恢复 + 换 `AGORA_APP_CERTIFICATE`** —— 当前通话不可用，这是第一阻塞项
+2. **Firestore 规则部署** —— 含新增 `apps/reachly/appointments`（字段与规则要求见 `docs/1.1.0_技术交接.md` 附录）
+3. **Android 出包确认** —— 仓库里没有 `google-services.json`，当前靠 `Env` 显式 `FirebaseOptions` 初始化；换机 / 换项目时要复测
+4. **远程推送（FCM + Functions）** —— 预约的「对方提醒」依赖它；在此之前只有发起方本机提醒
+5. **剩余 5 个语种**（ja / ko / vi / tr / hi）—— 纯翻译，代码与流程已就绪（见 `i18n-交接.md`）
+
+### C. 交接文档在哪
+
+| 文档 | 内容 | 什么时候看 |
+|---|---|---|
+| [`docs/1.1.0_技术交接.md`](docs/1.1.0_技术交接.md) | 1.1.0 人工合并清单、必须由技术执行的部署项、**预约 Firestore 附录** | 接手第一站 |
+| [本文件「技术人员配置清单」](#技术人员配置清单上线前必读) | 上线前 8 项配置：Apple / Firebase / Agora / Cloudinary / Web / iOS / Android | 准备出包时 |
+| [`docs/product-design-spec.md`](docs/product-design-spec.md) §13.5 | v1.1 四项功能的完整需求：规则、状态机、数据模型、边界、验收 | 要改功能口径时 |
+| [`docs/history/DEVELOPMENT_PLAN.md`](docs/history/DEVELOPMENT_PLAN.md) | 阶段 0–4 的开发计划与 8 条技术决策 | 想知道"为什么这么定" |
+| [`DEPLOY_LOG.md`](DEPLOY_LOG.md) | 部署流水与踩过的坑 | 部署排障 |
+| [`i18n-交接.md`](i18n-交接.md) | 多语言现状、加语种三步、语言解析的坑 | 做多语言时 |
+| [`reachly_app/DEPLOY_WEB.md`](reachly_app/DEPLOY_WEB.md) | Web 构建与发布流程 | 发 Web 预览 |
+
+---
+
 ## 技术人员配置清单（上线前必读）
 
 代码已经能跑，但下面几项**必须由人在控制台侧配置**，代码里改不了。
