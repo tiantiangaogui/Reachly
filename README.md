@@ -67,7 +67,7 @@ Stitch 生成的是 Material 3 自动调色板：主色被算成深焦橙 `#A73A
 - 路由 `friendDetail` / `chat` / `callSetup` 增加可选 `name` / `avatar`，把非好友的资料带过去
 - 非好友通话**不会**自动变成好友（`BondRules.advance` 只更新已有好友）；通话记录仍会写入，可在通话中心重拨
 
-### 本轮修掉的真实缺陷
+### 本轮修掉的 8 个真实缺陷
 
 1. **任务完成状态跨天不重置** —— `QuestProgress.periodStart` 从 1.1.0 起只写不读，`completedCount`
    实际是历史累计：昨天做完的日任务今天仍算完成，首页于是误显示「今天都完成了」。
