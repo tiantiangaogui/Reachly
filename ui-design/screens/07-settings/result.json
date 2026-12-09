@@ -1,0 +1,13 @@
+{
+  "projectId": "9397658670605651494",
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "dc299cf099694f7aa3a7c5a6e3084440",
+      "type": "DESIGN",
+      "title": "Reachly Profile & Settings",
+      "html": "C:\\project\\Reachly\\ui-design\\screens\\07-settings/screen-01.html",
+      "image": "C:\\project\\Reachly\\ui-design\\screens\\07-settings/screen-01.jpg"
+    }
+  ]
+}

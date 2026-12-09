@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>Reachly 1.2.0 · 界面验收总览</title>
+<style>
+  :root{--bg:#F5F2EE;--ink:#2B2622;--sub:#6B645E;--line:#E6E0D8;--accent:#FF7A45}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 28px 56px;background:var(--bg);color:var(--ink);
+    font:14px/1.6 -apple-system,"SF Pro Text","Segoe UI","PingFang SC",sans-serif}
+  header{max-width:1200px;margin:0 auto 24px}
+  h1{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+  .lede{margin:0;color:var(--sub);font-size:13px}
+  .grid{max-width:1200px;margin:0 auto;display:grid;gap:20px;
+    grid-template-columns:repeat(4,minmax(0,1fr))}
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;box-shadow:0 8px 24px rgba(43,38,34,.10)}
+  figure>a{display:block;background:var(--bg)}
+  img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 12px;font-size:11px;color:var(--sub);border-top:1px solid var(--line)}
+  figcaption b{display:block;color:var(--ink);font-size:12.5px;font-weight:600;margin-bottom:2px}
+  footer{max-width:1200px;margin:28px auto 0;color:var(--sub);font-size:12px}
+  code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+</style></head>
+<body>
+<header>
+  <h1>Reachly 1.2.0 · 界面验收总览</h1>
+  <p class="lede">7 屏 · 393×852 · 全部色值来自 design-tokens.json · 点击任意图查看原尺寸</p>
+</header>
+<div class="grid">
+  <figure>
+    <a href="clean/01-home.png" target="_blank"><img src="clean/01-home.png" alt="用户首页"></a>
+    <figcaption><b>01 · 用户首页</b>问候 + 连击/等级 → 今日任务 → 副任务 → 想聊的人 → 私信单行入口</figcaption>
+  </figure>
+  <figure>
+    <a href="clean/02-people.png" target="_blank"><img src="clean/02-people.png" alt="用户列表"></a>
+    <figcaption><b>02 · 用户列表</b>搜索 + All/Online/Close/Family，卡片带 Bond 徽标与消息、通话双入口</figcaption>
+  </figure>
+  <figure>
+    <a href="clean/03-profile.png" target="_blank"><img src="clean/03-profile.png" alt="用户个人页"></a>
+    <figcaption><b>03 · 用户个人页</b>封面 / 标签 / Bond 统计 / Message 与 Call</figcaption>
+  </figure>
+  <figure>
+    <a href="clean/04-chats.png" target="_blank"><img src="clean/04-chats.png" alt="会话列表"></a>
+    <figcaption><b>04 · 会话列表</b>未读徽标 / 置顶 / All·Unread·Pinned</figcaption>
+  </figure>
+  <figure>
+    <a href="clean/05-chat.png" target="_blank"><img src="clean/05-chat.png" alt="聊天窗口"></a>
+    <figcaption><b>05 · 聊天窗口</b>文本与图片气泡 / 输入栏 / 已读回执</figcaption>
+  </figure>
+  <figure>
+    <a href="clean/06-call.png" target="_blank"><img src="clean/06-call.png" alt="通话页"></a>
+    <figcaption><b>06 · 1v1 通话</b>全屏远端 / 本地小窗 / 五项控制，无收益文案</figcaption>
+  </figure>
+  <figure>
+    <a href="clean/07-settings.png" target="_blank"><img src="clean/07-settings.png" alt="个人资料与设置"></a>
+    <figcaption><b>07 · 个人资料与设置</b>资料卡 / 设置分组 / 在线开关 / 退出</figcaption>
+  </figure>
+</div>
+<footer>
+  色板全部取自 <code>design-tokens.json</code>；底部导航为「纯图标 + 中键 54pt 圆形通话键」，与 <code>home_shell.dart</code> 一致。
+</footer>
+</body></html>

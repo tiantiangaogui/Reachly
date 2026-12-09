@@ -13,6 +13,7 @@ import '../features/call/call_center_page.dart';
 import '../features/call/call_setup_page.dart';
 import '../features/call/call_summary_page.dart';
 import '../features/call/caller_waiting_page.dart';
+import '../features/chat/chat_page.dart';
 import '../features/friends/add_friend_page.dart';
 import '../features/friends/friend_detail_page.dart';
 import '../features/friends/friends_page.dart';
@@ -53,7 +54,8 @@ import '../features/shell/splash_page.dart';
 ///
 /// 用 `navigatorKey` 挂在 `MaterialApp.router` 上，就能从任何地方
 /// （包括覆盖层、Service、通知回调）安全地驱动导航。
-final GlobalKey<NavigatorState> reachlyNavigatorKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> reachlyNavigatorKey =
+    GlobalKey<NavigatorState>();
 
 /// 当前生效的 `GoRouter` 实例。
 ///
@@ -110,8 +112,9 @@ String? resolveRouteGuard(SessionState session, String path) {
   final int allowed = stages.indexOf(landing);
   // 不在四段式里的页面（设置、好友详情、通话摘要等）一律按「全部就绪」要求：
   // 这正是 P0-1 的关键 —— 未登录不能靠 URL 直达任何二级页。
-  final int target =
-      stages.contains(path) ? stages.indexOf(path) : stages.length - 1;
+  final int target = stages.contains(path)
+      ? stages.indexOf(path)
+      : stages.length - 1;
 
   return target <= allowed ? null : landing;
 }
@@ -128,18 +131,12 @@ GoRouter createRouter({ProviderContainer? container}) {
       return resolveRouteGuard(c.read(sessionProvider), state.matchedLocation);
     },
     routes: <RouteBase>[
-      GoRoute(
-        path: '/splash',
-        builder: (context, state) => const SplashPage(),
-      ),
+      GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
       GoRoute(
         path: '/welcome',
         builder: (context, state) => const WelcomePage(),
       ),
-      GoRoute(
-        path: '/signin',
-        builder: (context, state) => const SignInPage(),
-      ),
+      GoRoute(path: '/signin', builder: (context, state) => const SignInPage()),
       GoRoute(
         path: '/age-gate',
         builder: (context, state) => const AgeGatePage(),
@@ -156,10 +153,7 @@ GoRouter createRouter({ProviderContainer? container}) {
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
-              GoRoute(
-                path: '/today',
-                builder: (context, state) => TodayPage(),
-              ),
+              GoRoute(path: '/today', builder: (context, state) => TodayPage()),
             ],
           ),
           StatefulShellBranch(
@@ -209,24 +203,32 @@ GoRouter createRouter({ProviderContainer? container}) {
         // 「friend not found」，而地址栏里明明写着是谁。见 `AppRoutes`。
         builder: (context, state) => FriendDetailPage(
           friendId: state.uri.queryParameters[AppRoutes.kFriendId] ?? '',
+          knownName: state.uri.queryParameters[AppRoutes.kDisplayName] ?? '',
+          knownAvatar: state.uri.queryParameters[AppRoutes.kAvatar] ?? '',
+        ),
+      ),
+
+      // 私聊。1.2.0 没有会话列表，一律从「人」进来。
+      GoRoute(
+        path: '/chat',
+        builder: (context, state) => ChatPage(
+          friendId: state.uri.queryParameters[AppRoutes.kFriendId] ?? '',
+          knownName: state.uri.queryParameters[AppRoutes.kDisplayName] ?? '',
+          knownAvatar: state.uri.queryParameters[AppRoutes.kAvatar] ?? '',
         ),
       ),
 
       // 任务
-      GoRoute(
-        path: '/shop',
-        builder: (context, state) => const ShopPage(),
-      ),
-      GoRoute(
-        path: '/quests',
-        builder: (context, state) => QuestBoardPage(),
-      ),
+      GoRoute(path: '/shop', builder: (context, state) => const ShopPage()),
+      GoRoute(path: '/quests', builder: (context, state) => QuestBoardPage()),
 
       // 通话
       GoRoute(
         path: '/call/setup',
         builder: (context, state) => CallSetupPage(
           args: state.uri.queryParameters[AppRoutes.kTarget] ?? '',
+          knownName: state.uri.queryParameters[AppRoutes.kDisplayName] ?? '',
+          knownAvatar: state.uri.queryParameters[AppRoutes.kAvatar] ?? '',
         ),
       ),
       // 呼出中（主叫）。订阅 calls/{callId} 等待对方接听。
@@ -245,9 +247,8 @@ GoRouter createRouter({ProviderContainer? container}) {
       // 主叫不带，直接用自己发起时建好的会话。
       GoRoute(
         path: '/call/active',
-        builder: (context, state) => ActiveCallPage(
-          callId: state.uri.queryParameters['callId'] ?? '',
-        ),
+        builder: (context, state) =>
+            ActiveCallPage(callId: state.uri.queryParameters['callId'] ?? ''),
       ),
       GoRoute(
         path: '/call/summary',
@@ -255,15 +256,11 @@ GoRouter createRouter({ProviderContainer? container}) {
       ),
 
       // 奖励
-      GoRoute(
-        path: '/reward',
-        builder: (context, state) => const RewardPage(),
-      ),
+      GoRoute(path: '/reward', builder: (context, state) => const RewardPage()),
       GoRoute(
         path: '/unlock',
-        builder: (context, state) => UnlockPage(
-          code: state.uri.queryParameters[AppRoutes.kCode],
-        ),
+        builder: (context, state) =>
+            UnlockPage(code: state.uri.queryParameters[AppRoutes.kCode]),
       ),
       GoRoute(
         path: '/badge',

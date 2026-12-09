@@ -1939,6 +1939,89 @@ class AppL10nZh extends AppL10n {
   String bondMilestonesCount(int done) {
     return '已解锁 $done/10';
   }
+
+  @override
+  String get peopleSearchHint => '搜索用户';
+
+  @override
+  String peopleOnlineCount(int count) {
+    return '$count 人在线';
+  }
+
+  @override
+  String get actionMessage => '发消息';
+
+  @override
+  String get actionCall => '通话';
+
+  @override
+  String get actionSeeAll => '查看全部';
+
+  @override
+  String inboxNewMessages(int count) {
+    return '$count 条新消息';
+  }
+
+  @override
+  String get chatInputHint => '发消息…';
+
+  @override
+  String get chatDateToday => '今天';
+
+  @override
+  String get chatEmptyTitle => '还没有消息';
+
+  @override
+  String get chatEmptySub => '打个招呼吧，一句话就够';
+
+  @override
+  String get chatNotSent => '未发送';
+
+  @override
+  String get chatRetry => '重试';
+
+  @override
+  String get statBond => '连结';
+
+  @override
+  String get statDays => '天';
+
+  @override
+  String get friendFreeNow => '现在有空';
+
+  @override
+  String get chatImageLabel => '图片';
+
+  @override
+  String get chatClear => '清空聊天记录';
+
+  @override
+  String get todayMainQuestLabel => '今日任务';
+
+  @override
+  String todayProgressMinutes(int done, int total) {
+    return '$done / $total 分钟';
+  }
+
+  @override
+  String get identitySetupTitle => '最后一步';
+
+  @override
+  String get identitySetupBody => '选择性别，我们会据此生成你的 Reachly ID。生成后不可修改。';
+
+  @override
+  String get identityFemale => '女性';
+
+  @override
+  String get identityMale => '男性';
+
+  @override
+  String get identityYourId => '我的 ID';
+
+  @override
+  String identityCreated(String id) {
+    return '你的 ID 是 $id';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3875,5 +3958,88 @@ class AppL10nZhHant extends AppL10nZh {
   @override
   String bondMilestonesCount(int done) {
     return '已解鎖 $done/10';
+  }
+
+  @override
+  String get peopleSearchHint => '搜尋使用者';
+
+  @override
+  String peopleOnlineCount(int count) {
+    return '$count 人在線';
+  }
+
+  @override
+  String get actionMessage => '傳訊息';
+
+  @override
+  String get actionCall => '通話';
+
+  @override
+  String get actionSeeAll => '查看全部';
+
+  @override
+  String inboxNewMessages(int count) {
+    return '$count 則新訊息';
+  }
+
+  @override
+  String get chatInputHint => '傳訊息…';
+
+  @override
+  String get chatDateToday => '今天';
+
+  @override
+  String get chatEmptyTitle => '還沒有訊息';
+
+  @override
+  String get chatEmptySub => '打個招呼吧，一句話就夠';
+
+  @override
+  String get chatNotSent => '未傳送';
+
+  @override
+  String get chatRetry => '重試';
+
+  @override
+  String get statBond => '連結';
+
+  @override
+  String get statDays => '天';
+
+  @override
+  String get friendFreeNow => '現在有空';
+
+  @override
+  String get chatImageLabel => '圖片';
+
+  @override
+  String get chatClear => '清空聊天紀錄';
+
+  @override
+  String get todayMainQuestLabel => '今日任務';
+
+  @override
+  String todayProgressMinutes(int done, int total) {
+    return '$done / $total 分鐘';
+  }
+
+  @override
+  String get identitySetupTitle => '最後一步';
+
+  @override
+  String get identitySetupBody => '選擇性別，我們會據此生成你的 Reachly ID。生成後不可修改。';
+
+  @override
+  String get identityFemale => '女性';
+
+  @override
+  String get identityMale => '男性';
+
+  @override
+  String get identityYourId => '我的 ID';
+
+  @override
+  String identityCreated(String id) {
+    return '你的 ID 是 $id';
   }
 }

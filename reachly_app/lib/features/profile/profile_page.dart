@@ -141,6 +141,21 @@ class _Body extends ConsumerWidget {
                           color: ReachlyColors.ink,
                         ),
                       ),
+                      // 对外 ID：给用户互相报的号码，生成后不可修改，
+                      // 所以只展示、不给编辑入口。
+                      if (ref.watch(sessionProvider).publicId.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Text(
+                          ref.watch(sessionProvider).publicId,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: ReachlyColors.inkTertiary,
+                            letterSpacing: 0.6,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
                       SizedBox(height: 6),
                       Row(
                         children: [

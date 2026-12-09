@@ -1,0 +1,13 @@
+{
+  "projectId": "9397658670605651494",
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "77a75946217342c18bba27f4e1e58e3f",
+      "type": "DESIGN",
+      "title": "Reachly Profile Detail - Maya Lin",
+      "html": "C:\\project\\Reachly\\ui-design\\screens\\03-profile/screen-01.html",
+      "image": "C:\\project\\Reachly\\ui-design\\screens\\03-profile/screen-01.jpg"
+    }
+  ]
+}

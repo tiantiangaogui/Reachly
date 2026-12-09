@@ -104,6 +104,12 @@ class ReachlyStore {
   static const String _kDoNotDisturb = 'reachly.do_not_disturb';
   static const String _kDiscoverable = 'reachly.discoverable';
   static const String _kLocaleCode = 'reachly.locale';
+
+  /// 性别：`female` / `male` / 空（还没选）。
+  static const String _kGender = 'reachly.gender';
+
+  /// 对外展示的用户 ID（`L1234567` / `M1234567`）。生成后不可修改。
+  static const String _kPublicId = 'reachly.public_id';
   static const String _kShowCallDiagnostics = 'reachly.show_call_diagnostics';
   static const String _kActiveSlots = 'reachly.active_slots';
   static const String _kReports = 'reachly.reports';
@@ -179,6 +185,18 @@ class ReachlyStore {
   /// 界面语言：空串表示跟随系统，其余存 `zh_Hant` / `es_419` 这类标签。
   String get localeCode => _prefs.getString(_kLocaleCode) ?? '';
   Future<void> setLocaleCode(String value) => _prefs.setString(_kLocaleCode, value);
+
+  /// 性别：`female` / `male`，空串表示还没选过。
+  ///
+  /// 只用来决定对外 ID 的前缀（L / M），选定后随档案一起写云端，
+  /// 本地这份是冷启动立刻能画出 ID 的缓存。
+  String get gender => _prefs.getString(_kGender) ?? '';
+  Future<void> setGender(String value) => _prefs.setString(_kGender, value);
+
+  /// 对外展示的用户 ID。空串表示尚未生成。
+  String get publicId => _prefs.getString(_kPublicId) ?? '';
+  Future<void> setPublicId(String value) =>
+      _prefs.setString(_kPublicId, value);
 
   /// 通话页左下角那块文字诊断面板是否显示。
   ///

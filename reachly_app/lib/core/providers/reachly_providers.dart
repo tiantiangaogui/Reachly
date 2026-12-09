@@ -29,6 +29,7 @@ import '../services/rtc_factory.dart';
 import '../services/rtc_service.dart';
 import '../utils/achievement_engine.dart';
 import '../utils/friend_sync_rules.dart';
+import '../utils/public_id.dart';
 import '../utils/quest_generator.dart';
 import '../utils/quest_judge.dart';
 
@@ -52,6 +53,8 @@ class SessionState {
     this.termsVersion = '',
     this.termsAcceptedAtMs = 0,
     this.reports = const <ReportEntry>[],
+    this.gender = '',
+    this.publicId = '',
   });
 
   final bool ready;
@@ -65,6 +68,15 @@ class SessionState {
 
   /// 我的邀请码（云端分配，登录后写入）。空串表示尚未取到。
   final String inviteCode;
+
+  /// 性别：`female` / `male`，空串表示还没选过。
+  final String gender;
+
+  /// 对外展示的用户 ID（`L1234567` / `M1234567`），生成后不可修改。
+  ///
+  /// 与 Firebase uid 是两回事：uid 是内部主键（不可展示、会暴露账号量），
+  /// 这个是给用户互相报的号码。前缀由性别决定，后 7 位为随机数字。
+  final String publicId;
 
   /// 我的头像地址（Cloudinary）。空串表示没设过 —— 界面走占位人像。
   ///
@@ -157,6 +169,8 @@ class SessionState {
     String? termsVersion,
     int? termsAcceptedAtMs,
     List<ReportEntry>? reports,
+    String? gender,
+    String? publicId,
   }) {
     return SessionState(
       ready: ready ?? this.ready,
@@ -176,6 +190,8 @@ class SessionState {
       termsVersion: termsVersion ?? this.termsVersion,
       termsAcceptedAtMs: termsAcceptedAtMs ?? this.termsAcceptedAtMs,
       reports: reports ?? this.reports,
+      gender: gender ?? this.gender,
+      publicId: publicId ?? this.publicId,
     );
   }
 }
@@ -249,9 +265,11 @@ class ReachlyData {
   int get challengeCompletedCount {
     final WeeklyChallenge? c = challenge;
     if (c == null) return 0;
-    return c.questIds
-        .where((id) => (questProgress[id]?.completedCount ?? 0) > 0)
-        .length;
+    return c.questIds.where((String id) {
+      final Quest? q = questById(id);
+      if (q == null) return false;
+      return completedCount(q) > 0;
+    }).length;
   }
 
   bool get challengeComplete {
@@ -353,11 +371,42 @@ class ReachlyData {
 
   QuestProgress? progressFor(String questId) => questProgress[questId];
 
-  int completedCount(Quest quest) =>
-      questProgress[quest.questId]?.completedCount ?? 0;
+  /// 按 id 取任务模板（周挑战要用它换算周期）。
+  Quest? questById(String id) {
+    for (final Quest q in quests) {
+      if (q.questId == id) return q;
+    }
+    return null;
+  }
 
-  int accumulatedFor(Quest quest) =>
-      questProgress[quest.questId]?.accumulatedValue ?? 0;
+  /// 进度记录是否还属于**当前周期**。
+  ///
+  /// ## 这一条修的是一个会让首页整体失真的缺陷
+  ///
+  /// `QuestProgress.periodStart` 从 1.1.0 起就在写，但**没有任何地方读它**。
+  /// 于是 `completedCount` 实际是「历史累计」而不是「本周期」：
+  /// 昨天做完的日任务，今天依然算完成 → `openTodayQuests` 把今天所有日任务
+  /// 都过滤掉 → 首页显示「今天都完成了」，而用户今天一通电话都没打。
+  ///
+  /// 日任务的 questId 是按时间窗挑出来的**稳定 id**（不是每天新生成），
+  /// 所以这个错误一旦发生就永久成立，不会自愈。
+  bool _inCurrentPeriod(Quest quest, QuestProgress progress, DateTime now) {
+    final DateTime start = QuestGenerator.periodStart(quest.period, now);
+    return !progress.periodStart.isBefore(start);
+  }
+
+  /// 当前周期内的进度；跨周期了就当没有。
+  QuestProgress? _liveProgress(Quest quest, [DateTime? at]) {
+    final QuestProgress? p = questProgress[quest.questId];
+    if (p == null) return null;
+    return _inCurrentPeriod(quest, p, at ?? DateTime.now()) ? p : null;
+  }
+
+  /// 本周期内该任务完成了多少次。跨周期自动归零。
+  int completedCount(Quest quest) => _liveProgress(quest)?.completedCount ?? 0;
+
+  /// 本周期内该任务的累计值（秒数或次数）。跨周期自动归零。
+  int accumulatedFor(Quest quest) => _liveProgress(quest)?.accumulatedValue ?? 0;
 
   /// 周进度（完成数 / 总数）。
   int get weeklyCompleted {
@@ -431,7 +480,28 @@ class SessionNotifier extends Notifier<SessionState> {
       termsVersion: _store.termsVersion,
       termsAcceptedAtMs: _store.termsAcceptedAt,
       reports: _store.reports,
+      gender: _store.gender,
+      publicId: _store.publicId,
     );
+  }
+
+  /// 选性别并生成对外 ID（一次性）。
+  ///
+  /// 幂等：已经生成过就直接返回既有 ID，不会因为重复调用换号 ——
+  /// 换号会让已经报给别人的号码失效。
+  Future<String> setGenderAndIssuePublicId(String gender) async {
+    if (state.publicId.isNotEmpty) return state.publicId;
+    final String id = PublicId.generate(gender);
+    await _store.setGender(gender);
+    await _store.setPublicId(id);
+    state = state.copyWith(gender: gender, publicId: id);
+    // 云端档案是权威副本；写失败不影响本地可用，下次登录 `ensureProfile`
+    // 会带上本地的 publicId 再写一次。
+    unawaited(AccountService.savePublicIdentity(
+      gender: gender,
+      publicId: id,
+    ));
+    return id;
   }
 
   /// 确保云端档案与邀请码就绪。
@@ -1170,7 +1240,9 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
     // 1. 任务进度（这次通话是为它打的）
     final Map<String, QuestProgress> progress =
         Map<String, QuestProgress>.from(current.questProgress);
-    final QuestProgress? prev = progress[quest.questId];
+    // 跨周期的旧进度不能累加：昨天的 1 次 + 今天的 1 次会变成 2 次，
+    // 而今天的任务其实只完成了一次。
+    final QuestProgress? prev = current._liveProgress(quest, now);
     final int newAccumulated =
         (prev?.accumulatedValue ?? 0) + QuestJudge.accumulateStep(quest, judgement.durationSec);
     progress[quest.questId] = QuestProgress(
@@ -1196,7 +1268,7 @@ class ReachlyDataNotifier extends AsyncNotifier<ReachlyData> {
     // `QuestJudge.alsoSatisfies` 的注释。
     for (final Quest other in current.activeQuests) {
       if (other.questId == quest.questId) continue;
-      final QuestProgress? otherPrev = progress[other.questId];
+      final QuestProgress? otherPrev = current._liveProgress(other, now);
       final bool matched = QuestJudge.alsoSatisfies(
         quest: other,
         friend: friend,

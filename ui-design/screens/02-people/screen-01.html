@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reachly - People</title>
+<script src="../../assets/asset-36d3755f.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="../../assets/css2-f9e1264e.css" rel="stylesheet"/>
+<link href="../../assets/css2-1be63c35.css" rel="stylesheet"/>
+<link href="../../assets/css2-1be63c35.css" rel="stylesheet"/>
+<link href="../../assets/plus-jakarta.css" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#FF7A45",
+            "on-primary": "#FFFFFF",
+            "primary-container": "#FF7A45",
+            "on-primary-container": "#FFFFFF",
+            "primary-fixed": "#FFE3D4",
+            "primary-fixed-dim": "#FFCDB0",
+            "on-primary-fixed": "#2B2622",
+            "on-primary-fixed-variant": "#E85A1F",
+            "inverse-primary": "#FFE3D4",
+            "surface-tint": "#FF7A45",
+            "secondary": "#6B645E",
+            "on-secondary": "#FFFFFF",
+            "secondary-container": "#EFEBE4",
+            "on-secondary-container": "#6B645E",
+            "secondary-fixed": "#EFEBE4",
+            "secondary-fixed-dim": "#E6E0D8",
+            "on-secondary-fixed": "#2B2622",
+            "on-secondary-fixed-variant": "#6B645E",
+            "tertiary": "#7BA05B",
+            "on-tertiary": "#FFFFFF",
+            "tertiary-container": "#3E8E5A",
+            "on-tertiary-container": "#FFFFFF",
+            "tertiary-fixed": "#E4EDDD",
+            "tertiary-fixed-dim": "#7BA05B",
+            "on-tertiary-fixed": "#2B2622",
+            "on-tertiary-fixed-variant": "#6B645E",
+            "background": "#F5F2EE",
+            "on-background": "#2B2622",
+            "surface": "#FFFFFF",
+            "on-surface": "#2B2622",
+            "surface-bright": "#FFFFFF",
+            "surface-dim": "#E6E0D8",
+            "surface-variant": "#E6E0D8",
+            "on-surface-variant": "#6B645E",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#FFFFFF",
+            "surface-container": "#EFEBE4",
+            "surface-container-high": "#EFEBE4",
+            "surface-container-highest": "#E6E0D8",
+            "inverse-surface": "#2B2622",
+            "inverse-on-surface": "#F2EDE8",
+            "outline": "#E6E0D8",
+            "outline-variant": "#E6E0D8",
+            "error": "#D64545",
+            "on-error": "#FFFFFF",
+            "error-container": "#FBE9E9",
+            "on-error-container": "#D64545"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .ios-card-shadow {
+      box-shadow: 0 8px 24px rgba(43, 38, 34, 0.10);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(852px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="max-w-[393px] mx-auto min-h-screen bg-background relative pb-24 flex flex-col">
+<!-- iOS Status Bar -->
+<div class="flex justify-between items-center px-6 pt-3 pb-1 text-on-surface select-none">
+<span class="font-title-md text-title-md tracking-tight">9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- Main Content -->
+<main class="px-margin flex-1 flex flex-col gap-space-md pt-3">
+<!-- Page Title & Subtitle -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">People</h1>
+<button aria-label="Add person" class="w-9 h-9 rounded-full flex items-center justify-center active:scale-95 transition-all duration-200" style="background:#FFE3D4">
+<span class="material-symbols-outlined text-[18px]" style="color:#FF7A45">person_add</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span>
+          128 online now
+        </p>
+</div>
+<!-- Search Field -->
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] pointer-events-none">search</span>
+<input class="w-full h-11 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md border border-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent ios-card-shadow transition-all" id="people-search" placeholder="Search people" type="text"/>
+</div>
+<!-- Horizontal Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="filter-chips">
+<button class="filter-chip px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg whitespace-nowrap active:scale-95 transition-all duration-200" data-filter="all">
+          All
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low active:scale-95 transition-all duration-200" data-filter="online">
+          Online
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low active:scale-95 transition-all duration-200" data-filter="close">
+          Close
+        </button>
+<button class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low active:scale-95 transition-all duration-200" data-filter="family">
+          Family
+        </button>
+</div>
+<!-- Vertical List of 5 User Cards -->
+<div class="flex flex-col gap-3" id="people-list">
+<!-- Card 1 -->
+<div class="person-card bg-surface-container-lowest rounded-[20px] p-space-md ios-card-shadow flex items-center justify-between gap-3 transition-all duration-200" data-name="maya lin" data-status="online nearby">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img alt="Maya Lin" class="w-12 h-12 rounded-full object-cover" data-alt="Warm natural portrait of a young East Asian woman smiling gently in a sunlit cafe, wearing a soft cream linen shirt. High-key modern lifestyle photography with warm cream and terracotta accents, shallow depth of field, and approachable friendly energy." src="../../assets/AB6AXuDw1SfwZEKGEXd4A3C8f87RLoJjLQIs4DuU0Y3ZLDiX-d8d54424.jpg"/>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest absolute bottom-0 right-0"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 min-w-0"><h2 class="font-title-md text-title-md text-on-surface truncate">Maya Lin</h2><span class="shrink-0 px-1.5 py-0.5 rounded-full font-label-sm text-label-sm" style="background:#E4EDDD;color:#7BA05B">Close</span></div>
+<div class="flex items-center gap-1.5 mt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Product Design</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Coffee</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary mt-1">Active now</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Message Maya Lin" class="w-10 h-10 rounded-full bg-secondary-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">chat</span>
+</button>
+<button aria-label="Call Maya Lin" class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="person-card bg-surface-container-lowest rounded-[20px] p-space-md ios-card-shadow flex items-center justify-between gap-3 transition-all duration-200" data-name="lucas bennett" data-status="online">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img alt="Lucas Bennett" class="w-12 h-12 rounded-full object-cover" data-alt="Casual outdoor portrait of a smiling man with short wavy brown hair in golden hour sunlight, wearing an olive casual jacket. Clean modern iOS lifestyle aesthetic with warm cream and soft orange tones, crisp focus, and authentic friendly expression." src="../../assets/AB6AXuDfXZjQcnJ6-LifbapMV1KZr0iH7zqHNxi7dX6p5M2g-b7988be0.jpg"/>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest absolute bottom-0 right-0"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 min-w-0"><h2 class="font-title-md text-title-md text-on-surface truncate">Lucas Bennett</h2><span class="shrink-0 px-1.5 py-0.5 rounded-full font-label-sm text-label-sm" style="background:#FFE3D4;color:#E85A1F">Friend</span></div>
+<div class="flex items-center gap-1.5 mt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Photography</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Hiking</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary mt-1">Active now</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Message Lucas Bennett" class="w-10 h-10 rounded-full bg-secondary-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">chat</span>
+</button>
+<button aria-label="Call Lucas Bennett" class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="person-card bg-surface-container-lowest rounded-[20px] p-space-md ios-card-shadow flex items-center justify-between gap-3 transition-all duration-200" data-name="chloe rivera" data-status="nearby">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img alt="Chloe Rivera" class="w-12 h-12 rounded-full object-cover" data-alt="Bright, warm portrait of a Latina woman with curly dark hair laughing softly in a cozy modern apartment. Soft diffused daylight, warm cream and muted coral palette, natural skin texture, and relaxed social calling app aesthetic." src="../../assets/AB6AXuBalFhzssptK98VreEiBa8JdpmnBW06hSRqxEdXKrBH-b9983aa1.jpg"/>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest absolute bottom-0 right-0"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 min-w-0"><h2 class="font-title-md text-title-md text-on-surface truncate">Chloe Rivera</h2><span class="shrink-0 px-1.5 py-0.5 rounded-full font-label-sm text-label-sm" style="background:#FFE3D4;color:#E85A1F">Friend</span></div>
+<div class="flex items-center gap-1.5 mt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Music</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Podcasts</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">2m ago</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Message Chloe Rivera" class="w-10 h-10 rounded-full bg-secondary-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">chat</span>
+</button>
+<button aria-label="Call Chloe Rivera" class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="person-card bg-surface-container-lowest rounded-[20px] p-space-md ios-card-shadow flex items-center justify-between gap-3 transition-all duration-200" data-name="ethan park" data-status="online nearby">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img alt="Ethan Park" class="w-12 h-12 rounded-full object-cover" data-alt="Modern editorial portrait of a young man wearing minimalist round glasses and a warm beige crewneck sweater. Soft studio daylight, clean cream background, warm inviting mood, and crisp iOS contact avatar styling." src="../../assets/AB6AXuB5OUvNvj1rYkG15BR0dH1340doNCg1kwM7s2ixnFgv-ec13447a.jpg"/>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest absolute bottom-0 right-0"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 min-w-0"><h2 class="font-title-md text-title-md text-on-surface truncate">Ethan Park</h2><span class="shrink-0 px-1.5 py-0.5 rounded-full font-label-sm text-label-sm" style="background:#EFEBE4;color:#6B645E">New</span></div>
+<div class="flex items-center gap-1.5 mt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">iOS Dev</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Running</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary mt-1">Active now</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Message Ethan Park" class="w-10 h-10 rounded-full bg-secondary-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">chat</span>
+</button>
+<button aria-label="Call Ethan Park" class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="person-card bg-surface-container-lowest rounded-[20px] p-space-md ios-card-shadow flex items-center justify-between gap-3 transition-all duration-200" data-name="sofia patel" data-status="nearby">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img alt="Sofia Patel" class="w-12 h-12 rounded-full object-cover" data-alt="Candid, sunlit portrait of a South Asian woman with a warm smile, wearing a soft terracotta top in a bright airy room. Natural light, warm cream and orange color palette, friendly and approachable modern lifestyle photography." src="../../assets/AB6AXuAj35M22omfZij33mCMjDSpAy1eWXtzkRs7ZyQQxtUW-1773d08e.jpg"/>
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest absolute bottom-0 right-0"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 min-w-0"><h2 class="font-title-md text-title-md text-on-surface truncate">Sofia Patel</h2><span class="shrink-0 px-1.5 py-0.5 rounded-full font-label-sm text-label-sm" style="background:#FFE9E9;color:#FF6B6B">Best</span></div>
+<div class="flex items-center gap-1.5 mt-1 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Travel</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Cooking</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">5m ago</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Message Sofia Patel" class="w-10 h-10 rounded-full bg-secondary-container text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">chat</span>
+</button>
+<button aria-label="Call Sofia Patel" class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-screen max-w-[393px] z-50 bg-surface-container-lowest border-t border-outline-variant">
+  <div class="flex items-stretch h-[66px]">
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="Today"><span class="material-symbols-outlined text-[26px]" style="color:#9A928A;font-variation-settings:'FILL' 0;">home</span></div>
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="People"><span class="material-symbols-outlined text-[26px]" style="color:#FF7A45;font-variation-settings:'FILL' 1;">group</span></div>
+    <div class="flex-1 flex items-center justify-center"><div class="w-[54px] h-[54px] rounded-full flex items-center justify-center" style="background:#FF7A45;box-shadow:0 16px 32px rgba(43,38,34,0.14)"><span class="material-symbols-outlined text-[26px] text-white" style="font-variation-settings:'FILL' 1;">videocam</span></div></div>
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="Chats"><span class="material-symbols-outlined text-[26px]" style="color:#9A928A;font-variation-settings:'FILL' 0;">chat_bubble</span></div>
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="Profile"><span class="material-symbols-outlined text-[26px]" style="color:#9A928A;font-variation-settings:'FILL' 0;">person</span></div>
+  </div>
+  <div class="flex justify-center pb-2 pt-0.5"><div class="w-[120px] h-1 rounded-full" style="background:rgba(43,38,34,0.20)"></div></div>
+</nav>
+</div>
+<script>
+    const searchInput = document.getElementById('people-search');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const personCards = document.querySelectorAll('.person-card');
+    let currentFilter = 'all';
+
+    function updateList() {
+      const query = searchInput.value.toLowerCase().trim();
+      personCards.forEach(card => {
+        const name = card.dataset.name || '';
+        const status = card.dataset.status || '';
+        const matchesSearch = name.includes(query);
+        const matchesFilter = currentFilter === 'all' || status.includes(currentFilter);
+        card.style.display = (matchesSearch && matchesFilter) ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', updateList);
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.dataset.filter;
+        filterChips.forEach(c => {
+          c.className = 'filter-chip px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-container-low active:scale-95 transition-all duration-200';
+        });
+        chip.className = 'filter-chip px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg whitespace-nowrap active:scale-95 transition-all duration-200';
+        updateList();
+      });
+    });
+  </script>
+</body></html>

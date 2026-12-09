@@ -28,7 +28,39 @@ class Friend {
     this.firstCallAt,
     this.weekStreak = 0,
     this.lastCallWeekIndex = -1,
+    this.isGuest = false,
   });
+
+  /// 一个**还不是好友**的人（来自在线目录或一条带名字的链接）。
+  ///
+  /// 用 [Friend] 承载它，是为了让个人页、聊天页、通话页共用同一条展示与
+  /// 呼叫链路 —— 否则「点非好友的头像」就得另写一套页面。
+  ///
+  /// 但关系字段全是零值，页面必须用 `isGuest`（或「在好友列表里查不到」）
+  /// 把 Bond 进度、通话次数、里程碑这些区块藏起来：否则会显示
+  /// 「Bond 0 · 0 calls · 从没聊过」，读起来像认识很久却毫无往来。
+  factory Friend.guest({
+    required String id,
+    required String name,
+    String avatarUrl = '',
+    PresenceStatus status = PresenceStatus.online,
+  }) {
+    return Friend(
+      id: id,
+      name: name,
+      bondLevel: BondLevel.acquaintance,
+      bondScore: 0,
+      status: status,
+      avatarUrl: avatarUrl,
+      isGuest: true,
+    );
+  }
+
+  /// 这一份资料是否来自「非好友」的临时构造。
+  ///
+  /// 只有 [Friend.guest] 会把它置为 true —— 好友即使 Bond 为 0 也是好友，
+  /// 所以不能拿 Bond 值去反推关系。
+  final bool isGuest;
 
   final String id;
   final String name;
@@ -90,18 +122,18 @@ class Friend {
 
   /// 连结等级名（好友卡片 / 详情页上的那颗小标签）。
   String bondLabelOf(AppL10n l10n) => switch (bondLevel) {
-        BondLevel.acquaintance => l10n.bondAcquaintance,
-        BondLevel.friend => l10n.bondFriend,
-        BondLevel.closeFriend => l10n.bondCloseFriend,
-        BondLevel.bestFriend => l10n.bondBestFriend,
-        BondLevel.soulBond => l10n.bondSoulBond,
-      };
+    BondLevel.acquaintance => l10n.bondAcquaintance,
+    BondLevel.friend => l10n.bondFriend,
+    BondLevel.closeFriend => l10n.bondCloseFriend,
+    BondLevel.bestFriend => l10n.bondBestFriend,
+    BondLevel.soulBond => l10n.bondSoulBond,
+  };
 
   String statusLabelOf(AppL10n l10n) => switch (status) {
-        PresenceStatus.online => l10n.onlineNow,
-        PresenceStatus.available => _availableLabel(l10n),
-        PresenceStatus.offline => _lastSeenLabel(l10n),
-      };
+    PresenceStatus.online => l10n.onlineNow,
+    PresenceStatus.available => _availableLabel(l10n),
+    PresenceStatus.offline => _lastSeenLabel(l10n),
+  };
 
   /// 「现在能不能打」这一行的文案 —— **全部来自真实数据**。
   ///
@@ -188,6 +220,7 @@ class Friend {
       weekStreak: weekStreak ?? this.weekStreak,
       lastCallWeekIndex: lastCallWeekIndex ?? this.lastCallWeekIndex,
       activeSlots: activeSlots ?? this.activeSlots,
+      isGuest: isGuest,
     );
   }
 }
@@ -267,8 +300,9 @@ class BondRules {
   /// 距 1970-01-05（第一个周一）的周数。
   static int _weekIndex(DateTime date) {
     final DateTime day = DateTime(date.year, date.month, date.day);
-    final DateTime monday =
-        day.subtract(Duration(days: day.weekday - DateTime.monday));
+    final DateTime monday = day.subtract(
+      Duration(days: day.weekday - DateTime.monday),
+    );
     return monday.difference(DateTime(1970, 1, 5)).inDays ~/ 7;
   }
 
@@ -289,12 +323,12 @@ class BondRules {
   /// 宁可给一个偏保守的下限，也不去猜一个更大的数：下限能保证等级不变，
   /// 猜大了会凭空多送几次通话。
   static int minCallsFor(BondLevel level) => switch (level) {
-        BondLevel.acquaintance => 0,
-        BondLevel.friend => friendCalls,
-        BondLevel.closeFriend => closeFriendCalls,
-        BondLevel.bestFriend => bestFriendCalls,
-        BondLevel.soulBond => soulBondCalls,
-      };
+    BondLevel.acquaintance => 0,
+    BondLevel.friend => friendCalls,
+    BondLevel.closeFriend => closeFriendCalls,
+    BondLevel.bestFriend => bestFriendCalls,
+    BondLevel.soulBond => soulBondCalls,
+  };
 
   /// 升到下一档还需要几次；已满级返回 0。
   ///
@@ -311,10 +345,10 @@ class BondRules {
 
   /// 等级色（与原型 bondColor 一致）。
   static int colorFor(BondLevel level) => switch (level) {
-        BondLevel.acquaintance => 0xFF8A827A,
-        BondLevel.friend => 0xFF7BA05B,
-        BondLevel.closeFriend => 0xFFF5A623,
-        BondLevel.bestFriend => 0xFFFF6B6B,
-        BondLevel.soulBond => 0xFFA56BFF,
-      };
+    BondLevel.acquaintance => 0xFF8A827A,
+    BondLevel.friend => 0xFF7BA05B,
+    BondLevel.closeFriend => 0xFFF5A623,
+    BondLevel.bestFriend => 0xFFFF6B6B,
+    BondLevel.soulBond => 0xFFA56BFF,
+  };
 }

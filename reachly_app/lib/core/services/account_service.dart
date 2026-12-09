@@ -83,6 +83,33 @@ class AccountService {
   static String get currentUid =>
       FirebaseAuth.instance.currentUser?.uid ?? '';
 
+  /// 把对外 ID 与性别写进自己的档案。
+  ///
+  /// 只 merge 这两个字段：`users/{uid}` 里还有昵称、邀请码、条款同意时间，
+  /// 整文档覆盖会把它们抹掉（这个坑在 `updateAvatarUrl` 上踩过）。
+  ///
+  /// 失败不抛：ID 已经在本地生效，下次登录 `ensureProfile` 会带着本地这份
+  /// 再写一次，属于「晚到但会到」。
+  static Future<void> savePublicIdentity({
+    required String gender,
+    required String publicId,
+  }) async {
+    final String? uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
+    try {
+      await _profiles.doc(uid).set(
+        <String, dynamic>{
+          'gender': gender,
+          'publicId': publicId,
+          'publicIdIssuedAt': FieldValue.serverTimestamp(),
+        },
+        SetOptions(merge: true),
+      );
+    } on Object catch (e) {
+      debugPrint('写入对外 ID 失败：$e');
+    }
+  }
+
   /// 读取自己的云端档案；不存在返回 null。
   static Future<UserProfile?> fetchMyProfile() async {
     final String? uid = FirebaseAuth.instance.currentUser?.uid;

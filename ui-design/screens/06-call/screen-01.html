@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Reachly — Video Call with Maya Lin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="../../assets/css2-5da9ce4c.css" rel="stylesheet"/>
+<link href="../../assets/css2-1be63c35.css" rel="stylesheet"/>
+<link href="../../assets/css2-1be63c35.css" rel="stylesheet"/>
+<script src="../../assets/asset-36d3755f.js"></script>
+<link href="../../assets/plus-jakarta.css" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#FF7A45",
+            "on-primary": "#FFFFFF",
+            "primary-container": "#FF7A45",
+            "on-primary-container": "#FFFFFF",
+            "primary-fixed": "#FFE3D4",
+            "primary-fixed-dim": "#FFCDB0",
+            "on-primary-fixed": "#2B2622",
+            "on-primary-fixed-variant": "#E85A1F",
+            "inverse-primary": "#FFE3D4",
+            "surface-tint": "#FF7A45",
+            "secondary": "#6B645E",
+            "on-secondary": "#FFFFFF",
+            "secondary-container": "#EFEBE4",
+            "on-secondary-container": "#6B645E",
+            "secondary-fixed": "#EFEBE4",
+            "secondary-fixed-dim": "#E6E0D8",
+            "on-secondary-fixed": "#2B2622",
+            "on-secondary-fixed-variant": "#6B645E",
+            "tertiary": "#7BA05B",
+            "on-tertiary": "#FFFFFF",
+            "tertiary-container": "#3E8E5A",
+            "on-tertiary-container": "#FFFFFF",
+            "tertiary-fixed": "#E4EDDD",
+            "tertiary-fixed-dim": "#7BA05B",
+            "on-tertiary-fixed": "#2B2622",
+            "on-tertiary-fixed-variant": "#6B645E",
+            "background": "#F5F2EE",
+            "on-background": "#2B2622",
+            "surface": "#FFFFFF",
+            "on-surface": "#2B2622",
+            "surface-bright": "#FFFFFF",
+            "surface-dim": "#E6E0D8",
+            "surface-variant": "#E6E0D8",
+            "on-surface-variant": "#6B645E",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#FFFFFF",
+            "surface-container": "#EFEBE4",
+            "surface-container-high": "#EFEBE4",
+            "surface-container-highest": "#E6E0D8",
+            "inverse-surface": "#2B2622",
+            "inverse-on-surface": "#F2EDE8",
+            "outline": "#E6E0D8",
+            "outline-variant": "#E6E0D8",
+            "error": "#D64545",
+            "on-error": "#FFFFFF",
+            "error-container": "#FBE9E9",
+            "on-error-container": "#D64545"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(18px, -24px) scale(1.06); }
+      66% { transform: translate(-14px, 16px) scale(0.96); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-22px, -18px) scale(1.08); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 18s ease-in-out infinite;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(852px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-inverse-surface text-on-primary antialiased overflow-hidden select-none">
+<!-- Full-Screen Video Call Canvas (390x844 mobile viewport) -->
+<main class="relative w-full h-[852px] max-w-[393px] mx-auto overflow-hidden bg-gradient-to-br from-primary-fixed via-primary-fixed-dim to-primary-container">
+<!-- Remote Video: Soft Warm Abstract Gradient & Blurred Organic Shapes -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<!-- Base warm cream to coral wash -->
+<div class="absolute inset-0 bg-gradient-to-b from-background/60 via-primary-fixed/40 to-primary-container/70"></div>
+<!-- Organic blurred shape 1: Warm Coral -->
+<div class="animate-float-slow absolute -top-16 -left-16 w-80 h-80 rounded-full bg-primary-container/75 blur-3xl"></div>
+<!-- Organic blurred shape 2: Soft Peach / Amber -->
+<div class="animate-float-reverse absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-primary-fixed-dim/80 blur-3xl"></div>
+<!-- Organic blurred shape 3: Warm Cream Glow -->
+<div class="animate-float-slow absolute bottom-12 left-8 w-72 h-72 rounded-full bg-background/70 blur-3xl"></div>
+<!-- Organic blurred shape 4: Deep Amber Accent -->
+<div class="animate-float-reverse absolute -bottom-20 right-4 w-64 h-64 rounded-full bg-primary/40 blur-3xl"></div>
+<!-- Subtle top & bottom vignette for overlay legibility -->
+<div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-on-surface/40 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-on-surface/50 to-transparent"></div>
+</div>
+<!-- Top Overlay: Minimize Button, Caller Info & HD Badge -->
+<header class="relative z-20 flex items-center justify-between px-margin pt-12 pb-3">
+<!-- Left: Minimize / Chevron Down -->
+<button aria-label="Minimize call" class="w-10 h-10 rounded-full bg-inverse-surface/55 backdrop-blur-md flex items-center justify-center text-on-primary shadow-sm active:scale-95 transition-transform duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">keyboard_arrow_down</span>
+</button>
+<!-- Center: Caller Name & Live Timer -->
+<div class="flex flex-col items-center justify-center text-center px-4 py-1.5 rounded-full bg-inverse-surface/50 backdrop-blur-md shadow-sm">
+<span class="font-title-lg text-title-lg text-on-primary tracking-tight leading-tight">Maya Lin</span>
+<span class="font-label-sm text-label-sm text-on-primary/85 tabular-nums" id="call-timer">04:32</span>
+</div>
+<!-- Right: HD Badge -->
+<div class="w-10 flex justify-end">
+<span class="px-2 py-0.5 rounded-full bg-inverse-surface/55 backdrop-blur-md text-on-primary font-label-sm text-label-sm tracking-wide border border-on-primary/15">
+          HD
+        </span>
+</div>
+</header>
+<!-- Top Right (below top bar): Local Camera Preview (PiP) -->
+<div class="relative z-20 flex justify-end px-margin mt-2">
+<div aria-label="Local camera preview" class="relative w-[104px] h-[144px] rounded-xl overflow-hidden shadow-xl border border-on-primary/25 bg-gradient-to-tr from-primary-container via-primary-fixed-dim to-background">
+<!-- Abstract warm gradient inside PiP -->
+<div class="absolute -top-6 -left-6 w-24 h-24 rounded-full bg-primary-container/70 blur-xl"></div>
+<div class="absolute -bottom-6 -right-4 w-24 h-24 rounded-full bg-primary-fixed/80 blur-xl"></div>
+<!-- Camera Off State Overlay (hidden by default) -->
+<div class="hidden absolute inset-0 bg-inverse-surface/80 backdrop-blur-md flex flex-col items-center justify-center gap-1 text-on-primary/80" id="pip-camera-off">
+<span class="material-symbols-outlined text-[24px]">videocam_off</span>
+<span class="font-label-sm text-label-sm">You</span>
+</div>
+</div>
+</div>
+<!-- Bottom Control Bar: Dark Translucent Floating Pill -->
+<footer class="absolute inset-x-0 bottom-8 z-20 flex justify-center px-margin">
+<div class="flex items-center justify-between gap-3 px-4 py-3 rounded-full bg-inverse-surface/75 backdrop-blur-xl shadow-2xl border border-on-primary/10">
+<!-- 1. Mute Microphone -->
+<button aria-label="Mute microphone" aria-pressed="false" class="w-12 h-12 rounded-full bg-on-primary/15 hover:bg-on-primary/25 text-on-primary flex items-center justify-center active:scale-95 transition-all duration-150" id="btn-mic" type="button">
+<span class="material-symbols-outlined text-[22px]" id="icon-mic">mic</span>
+</button>
+<!-- 2. Camera Off -->
+<button aria-label="Turn camera off" aria-pressed="false" class="w-12 h-12 rounded-full bg-on-primary/15 hover:bg-on-primary/25 text-on-primary flex items-center justify-center active:scale-95 transition-all duration-150" id="btn-cam" type="button">
+<span class="material-symbols-outlined text-[22px]" id="icon-cam">videocam</span>
+</button>
+<!-- 3. Switch Camera -->
+<button aria-label="Switch camera" class="w-12 h-12 rounded-full bg-on-primary/15 hover:bg-on-primary/25 text-on-primary flex items-center justify-center active:scale-95 transition-all duration-150" id="btn-flip" type="button">
+<span class="material-symbols-outlined text-[22px]">flip_camera_ios</span>
+</button>
+<!-- 4. Speaker -->
+<button aria-label="Toggle speaker" aria-pressed="true" class="w-12 h-12 rounded-full bg-on-primary text-inverse-surface flex items-center justify-center active:scale-95 transition-all duration-150" id="btn-speaker" type="button">
+<span class="material-symbols-outlined material-symbols-filled text-[22px]" id="icon-speaker">volume_up</span>
+</button>
+<!-- 5. End Call (Red) -->
+<button aria-label="End call" class="w-12 h-12 rounded-full bg-error hover:bg-error/90 text-on-error flex items-center justify-center shadow-md active:scale-95 transition-all duration-150" id="btn-end" type="button">
+<span class="material-symbols-outlined material-symbols-filled text-[22px]">call_end</span>
+</button>
+</div>
+</footer>
+</main>
+<script>
+    // Live Call Timer starting at 04:32
+    let totalSeconds = 4 * 60 + 32;
+    const timerEl = document.getElementById('call-timer');
+    setInterval(() => {
+      totalSeconds++;
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      timerEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    // Toggle Microphone
+    const btnMic = document.getElementById('btn-mic');
+    const iconMic = document.getElementById('icon-mic');
+    btnMic.addEventListener('click', () => {
+      const isMuted = btnMic.getAttribute('aria-pressed') === 'true';
+      btnMic.setAttribute('aria-pressed', String(!isMuted));
+      if (!isMuted) {
+        iconMic.textContent = 'mic_off';
+        btnMic.classList.remove('bg-on-primary/15', 'text-on-primary');
+        btnMic.classList.add('bg-on-primary', 'text-inverse-surface');
+      } else {
+        iconMic.textContent = 'mic';
+        btnMic.classList.add('bg-on-primary/15', 'text-on-primary');
+        btnMic.classList.remove('bg-on-primary', 'text-inverse-surface');
+      }
+    });
+
+    // Toggle Camera
+    const btnCam = document.getElementById('btn-cam');
+    const iconCam = document.getElementById('icon-cam');
+    const pipCameraOff = document.getElementById('pip-camera-off');
+    btnCam.addEventListener('click', () => {
+      const isOff = btnCam.getAttribute('aria-pressed') === 'true';
+      btnCam.setAttribute('aria-pressed', String(!isOff));
+      if (!isOff) {
+        iconCam.textContent = 'videocam_off';
+        btnCam.classList.remove('bg-on-primary/15', 'text-on-primary');
+        btnCam.classList.add('bg-on-primary', 'text-inverse-surface');
+        pipCameraOff.classList.remove('hidden');
+      } else {
+        iconCam.textContent = 'videocam';
+        btnCam.classList.add('bg-on-primary/15', 'text-on-primary');
+        btnCam.classList.remove('bg-on-primary', 'text-inverse-surface');
+        pipCameraOff.classList.add('hidden');
+      }
+    });
+
+    // Toggle Speaker
+    const btnSpeaker = document.getElementById('btn-speaker');
+    const iconSpeaker = document.getElementById('icon-speaker');
+    btnSpeaker.addEventListener('click', () => {
+      const isOn = btnSpeaker.getAttribute('aria-pressed') === 'true';
+      btnSpeaker.setAttribute('aria-pressed', String(!isOn));
+      if (isOn) {
+        iconSpeaker.classList.remove('material-symbols-filled');
+        btnSpeaker.classList.remove('bg-on-primary', 'text-inverse-surface');
+        btnSpeaker.classList.add('bg-on-primary/15', 'text-on-primary');
+      } else {
+        iconSpeaker.classList.add('material-symbols-filled');
+        btnSpeaker.classList.add('bg-on-primary', 'text-inverse-surface');
+        btnSpeaker.classList.remove('bg-on-primary/15', 'text-on-primary');
+      }
+    });
+  </script>
+</body></html>

@@ -206,18 +206,28 @@ void main() {
           reason: '开关必须出现在渲染条件里，而不是别处');
     });
 
-    test('★ 底部操作栏不得再有不透明底色', () {
+    test('★ 底部操作栏不得再铺满整屏的黑带（贴着按钮的胶囊可以）', () {
       final String page =
           _stripComments(_read('lib/features/call/active_call_page.dart'));
       final int idx = page.indexOf('_CallControl(');
       expect(idx, isNonNegative);
-      // 操作栏那一块：从它往前找容器，不该再有黑底。
+      // 操作栏那一块：从它往前找容器。
       final String before = page.substring(0, idx);
       final int bar = before.lastIndexOf('Container(');
       final String chunk = page.substring(bar, idx);
-      expect(chunk.contains('Colors.black'), isFalse,
-          reason: '★ 底部那条黑带横贯屏幕，把视频最下面一截压暗了');
-      expect(chunk.contains('Colors.transparent'), isTrue);
+
+      // 外层容器必须仍是透明 —— 它横贯整屏，一旦有底色就把视频压暗。
+      expect(chunk.contains('Colors.transparent'), isTrue,
+          reason: '整宽的外层容器不能有底色');
+
+      // 允许的是「只包住按钮」的胶囊：必须被 Center 居中、且 Row 是 min。
+      // 没有这两条，黑色底会重新变成一条横贯屏幕的带子。
+      if (chunk.contains('Colors.black')) {
+        expect(chunk.contains('Center('), isTrue,
+            reason: '★ 深色底必须贴按钮居中，不能铺满整行');
+        expect(chunk.contains('MainAxisSize.min'), isTrue,
+            reason: '★ 胶囊内的 Row 必须 min，否则又变回整宽黑带');
+      }
     });
 
     test('活跃档位必须同步到关系文档（否则好友永远读不到）', () {

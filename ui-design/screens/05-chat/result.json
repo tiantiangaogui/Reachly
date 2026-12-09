@@ -1,0 +1,13 @@
+{
+  "projectId": "9397658670605651494",
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "c6a9f34eeac64a02895bfa68fa7cfdd7",
+      "type": "DESIGN",
+      "title": "Reachly Private Chat - Maya Lin",
+      "html": "C:\\project\\Reachly\\ui-design\\screens\\05-chat/screen-01.html",
+      "image": "C:\\project\\Reachly\\ui-design\\screens\\05-chat/screen-01.jpg"
+    }
+  ]
+}

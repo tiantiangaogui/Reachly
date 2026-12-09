@@ -1,0 +1,128 @@
+{
+  "01-home": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ],
+  "02-people": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ],
+  "03-profile": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ],
+  "04-chats": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ],
+  "05-chat": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ],
+  "06-call": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ],
+  "07-settings": [
+    {
+      "selector": ".status-bar",
+      "missing": true
+    },
+    {
+      "selector": ".nav-bar",
+      "missing": true
+    },
+    {
+      "selector": ".tab-bar",
+      "missing": true
+    },
+    {
+      "selector": ".dynamic-island",
+      "missing": true
+    }
+  ]
+}

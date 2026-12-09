@@ -893,14 +893,32 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              _timerLabel,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                fontFeatures: [FontFeature.tabularFigures()],
-                              ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // 姓名要一直在：通话中用户最常确认的就是
+                                // 「对面是不是我以为的那个人」。
+                                Text(
+                                  friend.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.85),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Text(
+                                  _timerLabel,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    fontFeatures: [FontFeature.tabularFigures()],
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -1015,56 +1033,74 @@ class _ActiveCallPageState extends ConsumerState<ActiveCallPage> {
                   // 横贯整个屏幕底部，把视频最下面一截压暗了 ——
                   // 而通话画面本来就是这一屏唯一要看的东西。
                   //
-                  // 去掉底带之后按钮自己仍带着深色圆底（见 `_CallControl`），
-                  // 所以白色图标在亮画面上依旧可读，不需要再垫一层。
+                  // 现在改成**只包住按钮的胶囊**（见下面那层 DecoratedBox）：
+                  // 亮画面上白图标依旧可读，但不再压暗整条底边。
                   color: Colors.transparent,
-                  child: Row(
-                    // 控件说明：
-                    //   - 静音 / 挂断：两端都有。
-                    //   - 外放·听筒、翻转镜头：**仅原生端**。Web 没有听筒之分，
-                    //     也没有"哪颗镜头"的控制（当初删掉扬声器按钮正是因为
-                    //     "点了没有可观测效果"）；现在验收只走 Android，
-                    //     手机上前者是真实需求、后者是可用的拍摄能力。
-                    //   - "关闭摄像头"仍然**没有**：需求明确要求摄像头全程开启，
-                    //     留着开关会让人以为关掉后对方还看得见。
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _CallControl(
-                        icon: _muted ? Icons.mic_off_rounded : Icons.mic_rounded,
-                        label: _muted
-                            ? AppL10n.of(context).callUnmute
-                            : AppL10n.of(context).callMute,
-                        active: _muted,
-                        size: 64,
-                        onTap: _toggleMute,
+                  child: Center(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.34),
+                        borderRadius:
+                            BorderRadius.circular(ReachlyRadius.full),
                       ),
-                      if (!kIsWeb) ...<Widget>[
-                        _CallControl(
-                          icon: _speakerOn
-                              ? Icons.volume_up_rounded
-                              : Icons.phone_in_talk_rounded,
-                          label: _speakerOn
-                              ? AppL10n.of(context).callSpeaker
-                              : AppL10n.of(context).callEarpiece,
-                          active: _speakerOn,
-                          size: 56,
-                          onTap: _toggleSpeaker,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
+                        child: Row(
+                          // 控件说明：
+                          //   - 静音 / 挂断：两端都有。
+                          //   - 外放·听筒、翻转镜头：**仅原生端**。Web 没有听筒之分，
+                          //     也没有"哪颗镜头"的控制（当初删掉扬声器按钮正是因为
+                          //     "点了没有可观测效果"）；现在验收只走 Android，
+                          //     手机上前者是真实需求、后者是可用的拍摄能力。
+                          //   - "关闭摄像头"仍然**没有**：需求明确要求摄像头全程开启，
+                          //     留着开关会让人以为关掉后对方还看得见。
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _CallControl(
+                              icon: _muted
+                                  ? Icons.mic_off_rounded
+                                  : Icons.mic_rounded,
+                              label: _muted
+                                  ? AppL10n.of(context).callUnmute
+                                  : AppL10n.of(context).callMute,
+                              active: _muted,
+                              size: 56,
+                              onTap: _toggleMute,
+                            ),
+                            if (!kIsWeb) ...<Widget>[
+                              const SizedBox(width: 6),
+                              _CallControl(
+                                icon: _speakerOn
+                                    ? Icons.volume_up_rounded
+                                    : Icons.phone_in_talk_rounded,
+                                label: _speakerOn
+                                    ? AppL10n.of(context).callSpeaker
+                                    : AppL10n.of(context).callEarpiece,
+                                active: _speakerOn,
+                                size: 56,
+                                onTap: _toggleSpeaker,
+                              ),
+                              const SizedBox(width: 6),
+                              _CallControl(
+                                icon: Icons.cameraswitch_rounded,
+                                label: AppL10n.of(context).callFlip,
+                                size: 56,
+                                onTap: _flipCamera,
+                              ),
+                            ],
+                            const SizedBox(width: 6),
+                            _CallControl(
+                              icon: Icons.call_end_rounded,
+                              label: AppL10n.of(context).callEnd,
+                              danger: true,
+                              size: 64,
+                              onTap: _hangUp,
+                            ),
+                          ],
                         ),
-                        _CallControl(
-                          icon: Icons.cameraswitch_rounded,
-                          label: AppL10n.of(context).callFlip,
-                          size: 56,
-                          onTap: _flipCamera,
-                        ),
-                      ],
-                      _CallControl(
-                        icon: Icons.call_end_rounded,
-                        label: AppL10n.of(context).callEnd,
-                        danger: true,
-                        size: 64,
-                        onTap: _hangUp,
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],

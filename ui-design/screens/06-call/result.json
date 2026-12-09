@@ -1,0 +1,13 @@
+{
+  "projectId": "9397658670605651494",
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "852957354553440f8185043c3f9cae4f",
+      "type": "DESIGN",
+      "title": "Reachly Video Call - Maya Lin",
+      "html": "C:\\project\\Reachly\\ui-design\\screens\\06-call/screen-01.html",
+      "image": "C:\\project\\Reachly\\ui-design\\screens\\06-call/screen-01.jpg"
+    }
+  ]
+}

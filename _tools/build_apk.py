@@ -85,9 +85,13 @@ ENV.update({
 # 真实事故（2026-09-23）：APK 第一次出包没注入这个值 → Web 端一直正常、
 # 一和 APK 通话就两端全黑。所以这里把它做成**构建脚本的默认行为**，
 # 并在自检里硬性要求它是绝对 http(s) 地址。
+# WorkBuddy 托管的应用链接现在要求带 sharecode 才放行；不带时所有路径（含
+# /api/agora/token）都会被网关挡回 403「链接不完整」。客户端 token 层会保留
+# endpoint 自带的查询参数（见 rtc_token_source.dart 的 _resolve），所以把
+# sharecode 放在这里即可，调用方追加的 channelName/uid/role 不会冲掉它。
 TOKEN_ENDPOINT = os.environ.get(
     "AGORA_TOKEN_ENDPOINT",
-    "https://reachly-live.app.workbuddy.host/api/agora/token",
+    "https://reachly-live.app.workbuddy.host/api/agora/token?sharecode=SA7I5463WH",
 )
 
 
@@ -224,8 +228,9 @@ def main() -> None:
     parser.add_argument("--no-verify", action="store_true", help="跳过产物校验")
     parser.add_argument("--production", action="store_true",
                         help="生产包：不注入测试登录开关、登录页只有 Apple")
-    parser.add_argument("--agora-app-id", default="",
-                        help="覆盖 Agora App ID（与 Web 端做互通验证时两端必须一致）")
+    parser.add_argument("--agora-app-id",
+                        default="60b7e8993ee0494694c845735d7c8ccf",
+                        help="覆盖 Agora App ID（默认与 Env 中统一后的 ID 一致）")
     args = parser.parse_args()
 
     preflight()

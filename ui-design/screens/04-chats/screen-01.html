@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reachly - Messages</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="../../assets/css2-f9e1264e.css" rel="stylesheet"/>
+<link href="../../assets/css2-1be63c35.css" rel="stylesheet"/>
+<link href="../../assets/css2-1be63c35.css" rel="stylesheet"/>
+<script src="../../assets/asset-36d3755f.js"></script>
+<link href="../../assets/plus-jakarta.css" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#FF7A45",
+            "on-primary": "#FFFFFF",
+            "primary-container": "#FF7A45",
+            "on-primary-container": "#FFFFFF",
+            "primary-fixed": "#FFE3D4",
+            "primary-fixed-dim": "#FFCDB0",
+            "on-primary-fixed": "#2B2622",
+            "on-primary-fixed-variant": "#E85A1F",
+            "inverse-primary": "#FFE3D4",
+            "surface-tint": "#FF7A45",
+            "secondary": "#6B645E",
+            "on-secondary": "#FFFFFF",
+            "secondary-container": "#EFEBE4",
+            "on-secondary-container": "#6B645E",
+            "secondary-fixed": "#EFEBE4",
+            "secondary-fixed-dim": "#E6E0D8",
+            "on-secondary-fixed": "#2B2622",
+            "on-secondary-fixed-variant": "#6B645E",
+            "tertiary": "#7BA05B",
+            "on-tertiary": "#FFFFFF",
+            "tertiary-container": "#3E8E5A",
+            "on-tertiary-container": "#FFFFFF",
+            "tertiary-fixed": "#E4EDDD",
+            "tertiary-fixed-dim": "#7BA05B",
+            "on-tertiary-fixed": "#2B2622",
+            "on-tertiary-fixed-variant": "#6B645E",
+            "background": "#F5F2EE",
+            "on-background": "#2B2622",
+            "surface": "#FFFFFF",
+            "on-surface": "#2B2622",
+            "surface-bright": "#FFFFFF",
+            "surface-dim": "#E6E0D8",
+            "surface-variant": "#E6E0D8",
+            "on-surface-variant": "#6B645E",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container-low": "#FFFFFF",
+            "surface-container": "#EFEBE4",
+            "surface-container-high": "#EFEBE4",
+            "surface-container-highest": "#E6E0D8",
+            "inverse-surface": "#2B2622",
+            "inverse-on-surface": "#F2EDE8",
+            "outline": "#E6E0D8",
+            "outline-variant": "#E6E0D8",
+            "error": "#D64545",
+            "on-error": "#FFFFFF",
+            "error-container": "#FBE9E9",
+            "on-error-container": "#D64545"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-card {
+      box-shadow: 0 8px 24px rgba(43, 38, 34, 0.10);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(852px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="min-h-screen w-full max-w-md mx-auto bg-background flex flex-col relative pb-24">
+<!-- iOS Status Bar -->
+<header class="w-full px-5 pt-3 pb-1 flex items-center justify-between text-on-surface select-none">
+<span class="font-label-lg text-label-lg tracking-tight">9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-base" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-lg" data-icon="battery_full">battery_full</span>
+</div>
+</header>
+<!-- Page Header -->
+<div class="px-5 pt-3 pb-4 flex items-center justify-between">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Messages</h1>
+<button aria-label="New message" class="w-10 h-10 rounded-full bg-surface-container-lowest ambient-card flex items-center justify-center text-primary active:scale-95 transition-all duration-200 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-xl" data-icon="edit_square">edit_square</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="px-5 pb-4">
+<div class="relative flex items-center w-full h-11 rounded-xl bg-surface-container-lowest ambient-card px-3.5 focus-within:ring-2 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-xl mr-2.5" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none p-0 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none" placeholder="Search messages" type="text"/>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="px-5 pb-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg active:scale-95 transition-all duration-200 whitespace-nowrap">
+        All
+      </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-lg text-label-lg ambient-card active:scale-95 transition-all duration-200 hover:bg-surface-container-low whitespace-nowrap">
+        Unread
+      </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-lg text-label-lg ambient-card active:scale-95 transition-all duration-200 hover:bg-surface-container-low whitespace-nowrap">
+        Pinned
+      </button>
+</div>
+<!-- Conversation Cards List -->
+<main class="px-5 flex flex-col gap-3 flex-1">
+<!-- Card 1: Pinned + Unread -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-card flex items-center gap-3.5 active:scale-95 transition-all duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A warm, sunlit portrait of a smiling young woman with curly brown hair wearing a cozy cream knit sweater, soft natural daylight, warm cream and terracotta background tones, modern minimalist iOS social app avatar aesthetic." src="../../assets/AB6AXuCtrFwqx4__ZMqZl8abIFth3F0Q06oR1-gaXAECskAh-47b33fd1.jpg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<div class="flex items-center gap-1.5 min-w-0">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Maya Lin</h2>
+<span class="material-symbols-outlined text-primary-container text-sm shrink-0" data-icon="push_pin" data-weight="fill" style="font-variation-settings: 'FILL' 1;">push_pin</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold shrink-0">2m</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Are we still on for coffee at 3?</p>
+<span class="min-w-5 h-5 px-1.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center shrink-0">2</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Unread -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-card flex items-center gap-3.5 active:scale-95 transition-all duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A candid, friendly portrait of a young man with short dark hair and glasses wearing an olive overshirt, soft warm indoor lighting, clean minimal background in warm beige tones, approachable modern social calling app profile photo." src="../../assets/AB6AXuCMwMn_77Gg6nKk1pEqduo03UwIGvNj45eQfGQtkbOD-d91ac1d9.jpg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Liam Vance</h2>
+<span class="font-label-sm text-label-sm text-primary font-semibold shrink-0">18m</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Just sent over the playlist link!</p>
+<span class="min-w-5 h-5 px-1.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center shrink-0">1</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Read, Online -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-card flex items-center gap-3.5 active:scale-95 transition-all duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A natural, joyful portrait of a woman with braided hair and gold hoop earrings smiling warmly, soft golden hour sunlight, warm neutral cream backdrop, modern minimalist lifestyle photography for an iOS social app." src="../../assets/AB6AXuDnYn_cL856uyGtOP9MrRKqtIbB-_EySv09xPVsZaej-01d599d1.jpg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Chloe Rivera</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">1h</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Haha that voice note made my day</p>
+</div>
+</div>
+<!-- Card 4: Read, Offline -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-card flex items-center gap-3.5 active:scale-95 transition-all duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A relaxed portrait of a man in his late twenties with a neat beard wearing a casual heather gray crewneck, soft diffused window light, warm minimalist aesthetic with subtle sand and cream tones." src="../../assets/AB6AXuALgM1IrH7O7JCZmWY2I6BY468KY58gj8zDK_0LT617-d9b47691.jpg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-surface-container-highest ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Noah Sterling</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">3h</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Let's hop on a quick call tonight</p>
+</div>
+</div>
+<!-- Card 5: Read, Online -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-card flex items-center gap-3.5 active:scale-95 transition-all duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A bright, approachable portrait of a young East Asian woman with a sleek bob haircut wearing a warm terracotta cardigan, soft natural lighting, clean cream background, modern iOS social app aesthetic." src="../../assets/AB6AXuB015ViBYuLIgbPRVTO2ex7rkP66P5zv5JmnryUGKMd-0e0ea37c.jpg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary-container ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Sora Takahashi</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Yesterday</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Thanks for helping me out earlier!</p>
+</div>
+</div>
+<!-- Card 6: Read, Offline -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-card flex items-center gap-3.5 active:scale-95 transition-all duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A warm, authentic portrait of a smiling man with curly hair wearing a crisp white t-shirt, soft afternoon sunlight, warm beige and cream background tones, clean minimalist mobile app profile picture." src="../../assets/AB6AXuAUix_IxRg1sTmrnm1LE_MU3Lqr9HobnFzKUli7zLH--3dcc95c2.jpg"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-surface-container-highest ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h2 class="font-title-md text-title-md text-on-surface truncate">Marcus Thorne</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Tue</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">See you at the studio tomorrow</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-screen max-w-[393px] z-50 bg-surface-container-lowest border-t border-outline-variant">
+  <div class="flex items-stretch h-[66px]">
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="Today"><span class="material-symbols-outlined text-[26px]" style="color:#9A928A;font-variation-settings:'FILL' 0;">home</span></div>
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="People"><span class="material-symbols-outlined text-[26px]" style="color:#9A928A;font-variation-settings:'FILL' 0;">group</span></div>
+    <div class="flex-1 flex items-center justify-center"><div class="w-[54px] h-[54px] rounded-full flex items-center justify-center" style="background:#FF7A45;box-shadow:0 16px 32px rgba(43,38,34,0.14)"><span class="material-symbols-outlined text-[26px] text-white" style="font-variation-settings:'FILL' 1;">videocam</span></div></div>
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="Chats"><span class="material-symbols-outlined text-[26px]" style="color:#FF7A45;font-variation-settings:'FILL' 1;">chat_bubble</span></div>
+    <div class="flex-1 flex items-center justify-center" role="tab" aria-label="Profile"><span class="material-symbols-outlined text-[26px]" style="color:#9A928A;font-variation-settings:'FILL' 0;">person</span></div>
+  </div>
+  <div class="flex justify-center pb-2 pt-0.5"><div class="w-[120px] h-1 rounded-full" style="background:rgba(43,38,34,0.20)"></div></div>
+</nav>
+</div>
+</body></html>

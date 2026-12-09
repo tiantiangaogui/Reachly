@@ -1,0 +1,359 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Reachly",
+                "styleGuidelines": "## Brand & Style\n\nThis design system powers a social calling iOS application built around spontaneous, human-centric connection. The brand personality is warm, approachable, and effortlessly energetic—evoking the comfort of a casual catch-up with close friends rather than the sterile utility of a traditional dialer.\n\nThe target audience consists of everyday mobile users, friends, and close-knit social circles who value quick, joyful voice and video interactions. The UI should feel inviting, calm, and immediately familiar to iOS users.\n\nThe design style blends **Corporate / Modern** (inspired by iOS Human Interface Guidelines for clarity, native navigation, and intuitive touch targets) with **Minimalism** (generous breathing room and a restrained, warm palette). Pure white cards float gently over a warm cream canvas, creating a tactile, lightweight hierarchy that keeps focus on people and active conversations.\n\n## Layout & Spacing\n\nThis design system uses a **fluid grid** tailored to iOS mobile proportions:\n\n- **Mobile (iPhone, < 768px):** A 4-column fluid grid with `1.25rem` (20px) outer margins and `0.75rem` (12px) gutters. Cards typically span all 4 columns, while quick-action tiles or favorite contact avatars can span 2 columns or sit in a 4-column horizontal row.\n- **Tablet (iPad, ≥ 768px):** Expands to an 8-column fluid grid with `2rem` (32px) outer margins, allowing a split-view layout with recent calls on the left and active call or contact details on the right.\n- **Vertical Rhythm:** Maintain `space-md` (16px) padding inside pure white cards and `space-sm` (8px) to `space-md` (16px) vertical gaps between stacked cards. Respect iOS safe areas at the top (Dynamic Island / status bar) and bottom (home indicator).\n\n## Elevation & Depth\n\nHierarchy is achieved through a combination of **tonal layers** and **ambient shadows**:\n\n- **Base Layer (`#F5F2EE`):** The warm cream canvas sits at the lowest elevation, framing the entire experience.\n- **Card Layer (`#FFFFFF`):** Pure white cards sit one level above the canvas. They use extra-diffused, low-opacity shadows tinted with the warm ink color (`0 4px 16px rgba(43, 38, 34, 0.06)`) rather than harsh gray shadows.\n- **Floating & Active Layer:** Floating call bars, bottom sheets, and primary action buttons use a slightly deeper ambient shadow (`0 8px 24px rgba(43, 38, 34, 0.10)`) to feel tactile and liftable. Avoid heavy borders; rely on surface contrast and soft shadows.\n\n## Components\n\n- **Buttons:**\n  - *Primary CTA:* Full-pill shape, `#FF7A45` fill, `#FFFFFF` `label-lg` text, minimum height `48px` for comfortable thumb reach. Subtle scale-down (`0.97`) on press.\n  - *Secondary:* Full-pill shape, `#F5F2EE` fill with `#2B2622` text, or `#FFFFFF` fill with `#FF7A45` text on the cream canvas.\n  - *Call Action Icon Buttons:* `44px` or `56px` circular buttons; `#FF7A45` for starting a call, `#E5484D` for ending a call, and `#F5F2EE` for mute/speaker toggles.\n- **Chips:**\n  - Full-pill status and filter chips (e.g., \"All\", \"Missed\", \"Online Now\"). Inactive chips use `#FFFFFF` with `#7A736D` text; active chips use `#2B2622` fill with `#FFFFFF` text or a soft `#FF7A45` tint (`rgba(255, 122, 69, 0.12)`) with `#FF7A45` text.\n- **Cards:**\n  - Pure white (`#FFFFFF`) background, `1rem` (`16px`) corner radius, `1rem` (`16px`) internal padding, and the subtle warm ambient shadow. Used for pinned favorites, recent call summaries, and active room invites.\n- **Lists:**\n  - Contact and recent call rows sit inside grouped `#FFFFFF` cards. Each row includes a `44px` circular avatar, `title-md` contact name in `#2B2622`, `body-md` timestamp/status in `#7A736D`, and a trailing quick-call icon button. Separate rows with `1px` `#E6E0D8` hairlines inset to align with the text.\n- **Input Fields:**\n  - Search bars and invite inputs use `#FFFFFF` fill (or `#EAE5DF` when placed inside a white sheet), `1rem` (`16px`) corner radius, `44px` height, `#7A736D` placeholder text, and a `#FF7A45` focus ring.\n- **Checkboxes & Radio Buttons:**\n  - Circular `22px` controls with `1.5px` `#D4CEC7` borders when unselected. When selected, fill with `#FF7A45` and a crisp `#FFFFFF` checkmark or inner dot.\n- **Social Calling Specifics:**\n  - *Live Avatar Ring:* Avatars of online or currently calling friends feature a `2px` `#2E9E6B` or `#FF7A45` outer ring separated by a `2px` `#FFFFFF` gap.\n  - *Floating Call Bar:* When a call is minimized, a compact `#2B2622` pill bar floats above the bottom tab bar with `#FFFFFF` caller name, live timer, and quick mute/end controls.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#ff7a45",
+                  "font": "PLUS_JAKARTA_SANS",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "headlineFontFamily": "Plus Jakarta Sans",
+                  "labelFont": "INTER",
+                  "labelFontFamily": "Inter",
+                  "namedColors": {
+                    "background": "#fcf9f5",
+                    "error": "#ba1a1a",
+                    "error_container": "#ffdad6",
+                    "inverse_on_surface": "#f3f0ec",
+                    "inverse_primary": "#ffb59a",
+                    "inverse_surface": "#31302e",
+                    "on_background": "#1c1c1a",
+                    "on_error": "#ffffff",
+                    "on_error_container": "#93000a",
+                    "on_primary": "#ffffff",
+                    "on_primary_container": "#672000",
+                    "on_primary_fixed": "#380d00",
+                    "on_primary_fixed_variant": "#802900",
+                    "on_secondary": "#ffffff",
+                    "on_secondary_container": "#6a635e",
+                    "on_secondary_fixed": "#1f1b17",
+                    "on_secondary_fixed_variant": "#4c4641",
+                    "on_surface": "#1c1c1a",
+                    "on_surface_variant": "#58423a",
+                    "on_tertiary": "#ffffff",
+                    "on_tertiary_container": "#003f45",
+                    "on_tertiary_fixed": "#001f23",
+                    "on_tertiary_fixed_variant": "#004f56",
+                    "outline": "#8b7168",
+                    "outline_variant": "#dfc0b5",
+                    "primary": "#a73a05",
+                    "primary_container": "#ff7a45",
+                    "primary_fixed": "#ffdbcf",
+                    "primary_fixed_dim": "#ffb59a",
+                    "secondary": "#645d58",
+                    "secondary_container": "#ebe1da",
+                    "secondary_fixed": "#ebe1da",
+                    "secondary_fixed_dim": "#cec5bf",
+                    "surface": "#fcf9f5",
+                    "surface_bright": "#fcf9f5",
+                    "surface_container": "#f0ede9",
+                    "surface_container_high": "#ebe8e4",
+                    "surface_container_highest": "#e5e2de",
+                    "surface_container_low": "#f6f3ef",
+                    "surface_container_lowest": "#ffffff",
+                    "surface_dim": "#dcdad6",
+                    "surface_tint": "#a73a05",
+                    "surface_variant": "#e5e2de",
+                    "tertiary": "#006972",
+                    "tertiary_container": "#00b2c2",
+                    "tertiary_fixed": "#8ff1ff",
+                    "tertiary_fixed_dim": "#4fd8e9"
+                  },
+                  "overrideNeutralColor": "#f5f2ee",
+                  "overridePrimaryColor": "#ff7a45",
+                  "overrideSecondaryColor": "#2b2622",
+                  "roundness": "ROUND_EIGHT",
+                  "spacing": {
+                    "gutter": "0.75rem",
+                    "margin": "1.25rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "20px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "36px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "44px"
+                    },
+                    "display-lg-mobile": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "28px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "36px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "24px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "20px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "28px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": "18px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "24px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "13px",
+                      "fontWeight": "600",
+                      "letterSpacing": "0.01em",
+                      "lineHeight": "18px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "11px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "16px"
+                    },
+                    "title-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "17px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "22px"
+                    },
+                    "title-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "15px",
+                      "fontWeight": "600",
+                      "lineHeight": "20px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/9578ef2732d241e1b151813653655614",
+              "version": "1"
+            },
+            "deviceType": "MOBILE",
+            "generatedBy": "figaro_agent",
+            "height": "1888",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/9397658670605651494/files/7693deaf82324de8b4ebe21e55c8e2cd:download",
+              "mimeType": "text/html",
+              "name": "projects/9397658670605651494/files/7693deaf82324de8b4ebe21e55c8e2cd"
+            },
+            "id": "691e6ac787594b848f23ca759b439815",
+            "name": "projects/9397658670605651494/screens/691e6ac787594b848f23ca759b439815",
+            "prompt": "Mobile iOS-style screen (390x844) for the Reachly People tab. Warm cream background (#F5F2EE), orange accent (#FF7A45), dark ink (#2B2622), white cards with 20px rounded corners and subtle shadows. Top iOS status bar (9:41, signal, wifi, battery). Large title \"People\" with subtitle \"128 online now\". Search field with magnifying glass icon and placeholder \"Search people\". Horizontal filter chips below search: \"All\" active in orange (#FF7A45) with white text, \"Online\" and \"Nearby\" in white with subtle gray border and dark ink text. Vertical list of 5 user cards, each featuring: circular profile avatar with a green online status dot, user's full name, two small pill tags (e.g., interests or roles), last active text (e.g., \"Active now\", \"2m ago\"), and two circular action buttons on the right: a message icon button and a phone icon button. Bottom tab bar with 5 items: Home, People, Calls, Chats, Profile, with \"People\" active in orange (#FF7A45). Visible interface components only, no device frame, no hands, no photo background. Clean realistic iOS app screen.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/9397658670605651494/files/db9a9e0cd2eb43339655d559a01bcb0c:download",
+              "name": "projects/9397658670605651494/files/db9a9e0cd2eb43339655d559a01bcb0c"
+            },
+            "theme": {
+              "bodyFont": "INTER",
+              "bodyFontFamily": "Inter",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#ff7a45",
+              "font": "PLUS_JAKARTA_SANS",
+              "headlineFont": "PLUS_JAKARTA_SANS",
+              "headlineFontFamily": "Plus Jakarta Sans",
+              "labelFont": "INTER",
+              "labelFontFamily": "Inter",
+              "namedColors": {
+                "background": "#fcf9f5",
+                "error": "#ba1a1a",
+                "error_container": "#ffdad6",
+                "inverse_on_surface": "#f3f0ec",
+                "inverse_primary": "#ffb59a",
+                "inverse_surface": "#31302e",
+                "on_background": "#1c1c1a",
+                "on_error": "#ffffff",
+                "on_error_container": "#93000a",
+                "on_primary": "#ffffff",
+                "on_primary_container": "#672000",
+                "on_primary_fixed": "#380d00",
+                "on_primary_fixed_variant": "#802900",
+                "on_secondary": "#ffffff",
+                "on_secondary_container": "#6a635e",
+                "on_secondary_fixed": "#1f1b17",
+                "on_secondary_fixed_variant": "#4c4641",
+                "on_surface": "#1c1c1a",
+                "on_surface_variant": "#58423a",
+                "on_tertiary": "#ffffff",
+                "on_tertiary_container": "#003f45",
+                "on_tertiary_fixed": "#001f23",
+                "on_tertiary_fixed_variant": "#004f56",
+                "outline": "#8b7168",
+                "outline_variant": "#dfc0b5",
+                "primary": "#a73a05",
+                "primary_container": "#ff7a45",
+                "primary_fixed": "#ffdbcf",
+                "primary_fixed_dim": "#ffb59a",
+                "secondary": "#645d58",
+                "secondary_container": "#ebe1da",
+                "secondary_fixed": "#ebe1da",
+                "secondary_fixed_dim": "#cec5bf",
+                "surface": "#fcf9f5",
+                "surface_bright": "#fcf9f5",
+                "surface_container": "#f0ede9",
+                "surface_container_high": "#ebe8e4",
+                "surface_container_highest": "#e5e2de",
+                "surface_container_low": "#f6f3ef",
+                "surface_container_lowest": "#ffffff",
+                "surface_dim": "#dcdad6",
+                "surface_tint": "#a73a05",
+                "surface_variant": "#e5e2de",
+                "tertiary": "#006972",
+                "tertiary_container": "#00b2c2",
+                "tertiary_fixed": "#8ff1ff",
+                "tertiary_fixed_dim": "#4fd8e9"
+              },
+              "overrideNeutralColor": "#f5f2ee",
+              "overridePrimaryColor": "#ff7a45",
+              "overrideSecondaryColor": "#2b2622",
+              "roundness": "ROUND_EIGHT",
+              "spacing": {
+                "gutter": "0.75rem",
+                "margin": "1.25rem",
+                "space-lg": "1.5rem",
+                "space-md": "1rem",
+                "space-sm": "0.5rem",
+                "space-xl": "2rem",
+                "space-xs": "0.25rem"
+              },
+              "spacingScale": 2,
+              "typography": {
+                "body-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "16px",
+                  "fontWeight": "400",
+                  "lineHeight": "24px"
+                },
+                "body-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "14px",
+                  "fontWeight": "400",
+                  "lineHeight": "20px"
+                },
+                "display-lg": {
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": "36px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.02em",
+                  "lineHeight": "44px"
+                },
+                "display-lg-mobile": {
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": "28px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.02em",
+                  "lineHeight": "36px"
+                },
+                "headline-lg": {
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": "24px",
+                  "fontWeight": "700",
+                  "letterSpacing": "-0.015em",
+                  "lineHeight": "32px"
+                },
+                "headline-md": {
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": "20px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "28px"
+                },
+                "headline-sm": {
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": "18px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "24px"
+                },
+                "label-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "13px",
+                  "fontWeight": "600",
+                  "letterSpacing": "0.01em",
+                  "lineHeight": "18px"
+                },
+                "label-sm": {
+                  "fontFamily": "Inter",
+                  "fontSize": "11px",
+                  "fontWeight": "500",
+                  "letterSpacing": "0.02em",
+                  "lineHeight": "16px"
+                },
+                "title-lg": {
+                  "fontFamily": "Inter",
+                  "fontSize": "17px",
+                  "fontWeight": "600",
+                  "letterSpacing": "-0.01em",
+                  "lineHeight": "22px"
+                },
+                "title-md": {
+                  "fontFamily": "Inter",
+                  "fontSize": "15px",
+                  "fontWeight": "600",
+                  "lineHeight": "20px"
+                }
+              }
+            },
+            "title": "Reachly People",
+            "width": "780"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "I've created the **Reachly People** screen (`Reachly People`) using your existing Reachly design system and navigation components.\n\n### What was included:\n- **Header & Status Bar**: Clean iOS status bar, large **\"People\"** title, and **\"128 online now\"** subtitle.\n- **Search & Filters**: **\"Search people\"** input field followed by horizontal filter chips (**\"All\"** active in `#FF7A45`, plus **\"Online\"** and **\"Nearby\"**).\n- **People List**: 5 user cards on white surfaces with 20px rounded corners, each showing a circular avatar with an online status dot, name, two interest/role tags, last active status, and circular message and phone action buttons.\n- **Navigation**: Bottom tab bar with **Home, People, Calls, Chats, Profile**, with **People** highlighted in orange."
+    },
+    {
+      "suggestion": "Create the Calls tab screen"
+    },
+    {
+      "suggestion": "Create the Chats tab screen"
+    },
+    {
+      "suggestion": "Adjust the filter chips or card layout"
+    }
+  ],
+  "projectId": "9397658670605651494",
+  "sessionId": "16103225237292105980"
+}

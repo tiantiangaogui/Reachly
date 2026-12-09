@@ -903,5 +903,65 @@
         "type": "int"
       }
     }
+  },
+  "peopleSearchHint": "Search people",
+  "peopleOnlineCount": "{count} online now",
+  "@peopleOnlineCount": {
+    "description": "",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionMessage": "Message",
+  "actionCall": "Call",
+  "actionSeeAll": "See all",
+  "inboxNewMessages": "{count} new messages",
+  "@inboxNewMessages": {
+    "description": "",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInputHint": "Message…",
+  "chatDateToday": "Today",
+  "chatEmptyTitle": "No messages yet",
+  "chatEmptySub": "Say hi — a short message is enough",
+  "chatNotSent": "Not sent",
+  "chatRetry": "Retry",
+  "statBond": "Bond",
+  "statDays": "Days",
+  "friendFreeNow": "Free now",
+  "chatImageLabel": "Photo",
+  "chatClear": "Clear chat",
+  "todayMainQuestLabel": "Today's quest",
+  "todayProgressMinutes": "{done} / {total} min",
+  "@todayProgressMinutes": {
+    "description": "",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "identitySetupTitle": "One last thing",
+  "identitySetupBody": "Pick your gender — we use it to create your Reachly ID. It can't be changed later.",
+  "identityFemale": "Female",
+  "identityMale": "Male",
+  "identityYourId": "Your ID",
+  "identityCreated": "Your ID is {id}",
+  "@identityCreated": {
+    "description": "",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

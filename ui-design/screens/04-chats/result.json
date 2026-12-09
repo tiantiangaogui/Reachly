@@ -1,0 +1,13 @@
+{
+  "projectId": "9397658670605651494",
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "89ecb31a559a4e0f9bf8f5c18ebd12af",
+      "type": "DESIGN",
+      "title": "Reachly Messages",
+      "html": "C:\\project\\Reachly\\ui-design\\screens\\04-chats/screen-01.html",
+      "image": "C:\\project\\Reachly\\ui-design\\screens\\04-chats/screen-01.jpg"
+    }
+  ]
+}

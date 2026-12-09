@@ -57,7 +57,7 @@ class Env {
     'AGORA_APP_ID',
   );
   static const String _agoraAppIdDebug = '60b7e8993ee0494694c845735d7c8ccf';
-  static const String _agoraAppIdRelease = '8145f069f4884b5bb564cc98d7a9e5be';
+  static const String _agoraAppIdRelease = '60b7e8993ee0494694c845735d7c8ccf';
 
   static String get agoraAppId {
     if (_agoraAppIdOverride.isNotEmpty) return _agoraAppIdOverride;

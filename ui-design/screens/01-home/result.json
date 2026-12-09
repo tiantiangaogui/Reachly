@@ -1,0 +1,13 @@
+{
+  "projectId": "9397658670605651494",
+  "screens": [
+    {
+      "index": 1,
+      "screenId": "6710e73abb45486ca67dbccd7b73e86b",
+      "type": "DESIGN",
+      "title": "Reachly Home",
+      "html": "C:\\project\\Reachly\\ui-design\\screens\\01-home/screen-01.html",
+      "image": "C:\\project\\Reachly\\ui-design\\screens\\01-home/screen-01.jpg"
+    }
+  ]
+}

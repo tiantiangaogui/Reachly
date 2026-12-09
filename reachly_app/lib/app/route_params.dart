@@ -24,18 +24,73 @@ class AppRoutes {
   static const String kReportName = 'name';
   static const String kReportId = 'id';
 
+  /// 对方显示名 / 头像。只在**对方还不是好友**时才需要带 ——
+  /// 好友的资料从云端档案来，带了也不用（见 `Friend.guest`）。
+  ///
+  /// 为什么要带：点一个在线目录里的陌生人，本地没有任何他的资料，
+  /// 页面只能显示「friend not found」或一个空标题。名字和头像就地传过去，
+  /// 至少能让人知道自己在看谁、在和谁打电话。
+  static const String kDisplayName = 'name';
+  static const String kAvatar = 'avatar';
+
   // ── 位置构造器（调用方 push 时用）─────────────────────────
 
   /// 好友详情。`friendId` 是对方 uid。
-  static String friendDetail(String friendId) =>
-      '/friends/detail?$kFriendId=${Uri.encodeQueryComponent(friendId)}';
+  ///
+  /// [name] / [avatar] 可选，仅用于非好友。
+  static String friendDetail(
+    String friendId, {
+    String name = '',
+    String avatar = '',
+  }) => _personPath('/friends/detail', friendId, name, avatar);
+
+  /// 与某个好友的私聊窗口。
+  ///
+  /// 1.2.0 还没有会话列表，聊天一律从「人」进入 —— 用户个人页的
+  /// Message 按钮、用户列表卡片的消息按钮都走这里。
+  static String chat(String friendId, {String name = '', String avatar = ''}) =>
+      _personPath('/chat', friendId, name, avatar);
 
   /// 发起通话前的准备页。
   ///
   /// `target` 是呼叫目标，形如 `friend:<uid>`（找某人）
   /// 或 `quest:<questId>`（为某个任务找人 —— 任务链靠它才能推进）。
-  static String callSetup(String target) =>
-      '/call/setup?$kTarget=${Uri.encodeQueryComponent(target)}';
+  ///
+  /// [name] / [avatar] 只在目标是**非好友**时使用：`call_setup` 拿它
+  /// 兜底构造一个临时资料，否则会停在「找不到人」的空态。
+  static String callSetup(
+    String target, {
+    String name = '',
+    String avatar = '',
+  }) {
+    final StringBuffer b = StringBuffer('/call/setup?$kTarget=')
+      ..write(Uri.encodeQueryComponent(target));
+    if (name.isNotEmpty) {
+      b.write('&$kDisplayName=${Uri.encodeQueryComponent(name)}');
+    }
+    if (avatar.isNotEmpty) {
+      b.write('&$kAvatar=${Uri.encodeQueryComponent(avatar)}');
+    }
+    return b.toString();
+  }
+
+  /// 「个人页 / 私聊」两条路由位置完全同构，拼一次省得改漏一处。
+  static String _personPath(
+    String path,
+    String friendId,
+    String name,
+    String avatar,
+  ) {
+    final StringBuffer b = StringBuffer('$path?$kFriendId=')
+      ..write(Uri.encodeQueryComponent(friendId));
+    if (name.isNotEmpty) {
+      b.write('&$kDisplayName=${Uri.encodeQueryComponent(name)}');
+    }
+    if (avatar.isNotEmpty) {
+      b.write('&$kAvatar=${Uri.encodeQueryComponent(avatar)}');
+    }
+    return b.toString();
+  }
 
   /// 成就详情。
   static String badge(String code) =>

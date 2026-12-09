@@ -82,7 +82,9 @@ void main() {
       expect(script.contains('--dart-define=AGORA_TOKEN_ENDPOINT='), isTrue,
           reason: '不注入的话 APK 会带着相对路径出包 → 通话两端全黑（真实事故）');
       expect(
-        RegExp(r'"https://[^"]*/api/agora/token"').hasMatch(script),
+        // 允许带 query（WorkBuddy 托管链接需要 sharecode），但路径必须落在
+        // `/api/agora/token` 上，且是绝对 https 地址。
+        RegExp(r'"https://[^"]*/api/agora/token(\?[^"]*)?"').hasMatch(script),
         isTrue,
         reason: '默认值必须是绝对 https 地址，相对路径在原生端无法解析',
       );

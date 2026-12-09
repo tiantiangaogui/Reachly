@@ -287,6 +287,16 @@ class ReachlyAvatar extends StatelessWidget {
         child: Image.network(
           url,
           fit: BoxFit.cover,
+          // 加载中必须有占位：网络图在冷启动时要几百毫秒才回来，
+          // 没有占位时头像位置是**一片空白**，卡片看起来像少了东西。
+          loadingBuilder: (context, child, progress) {
+            if (progress == null) return child;
+            return ColoredBox(
+              color: ReachlyColors.surfaceAlt,
+              child: Icon(Icons.person,
+                  size: size * 0.5, color: ReachlyColors.inkTertiary),
+            );
+          },
           errorBuilder: (_, _, _) => ColoredBox(
             color: ReachlyColors.stroke,
             child: Icon(Icons.person,
@@ -385,26 +395,36 @@ class BadgeGlyph extends StatelessWidget {
 }
 
 /// Bond 等级徽标。
+///
+/// 两种画法：
+///   - 默认：实色底 + 白字（卡片上有颜色块，辨识度最高）
+///   - [soft]：浅色底 + 同色字（放在姓名旁边时不抢视线，1.2.0 列表卡用这个）
 class BondBadge extends StatelessWidget {
-  const BondBadge({super.key, required this.label, required this.color});
+  const BondBadge({
+    super.key,
+    required this.label,
+    required this.color,
+    this.soft = false,
+  });
 
   final String label;
   final Color color;
+  final bool soft;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: color,
+        color: soft ? color.withValues(alpha: 0.16) : color,
         borderRadius: BorderRadius.circular(ReachlyRadius.full),
       ),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: soft ? color : Colors.white,
         ),
       ),
     );

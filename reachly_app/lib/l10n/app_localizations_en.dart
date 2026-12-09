@@ -2011,4 +2011,88 @@ class AppL10nEn extends AppL10n {
   String bondMilestonesCount(int done) {
     return '$done/10 unlocked';
   }
+
+  @override
+  String get peopleSearchHint => 'Search people';
+
+  @override
+  String peopleOnlineCount(int count) {
+    return '$count online now';
+  }
+
+  @override
+  String get actionMessage => 'Message';
+
+  @override
+  String get actionCall => 'Call';
+
+  @override
+  String get actionSeeAll => 'See all';
+
+  @override
+  String inboxNewMessages(int count) {
+    return '$count new messages';
+  }
+
+  @override
+  String get chatInputHint => 'Message…';
+
+  @override
+  String get chatDateToday => 'Today';
+
+  @override
+  String get chatEmptyTitle => 'No messages yet';
+
+  @override
+  String get chatEmptySub => 'Say hi — a short message is enough';
+
+  @override
+  String get chatNotSent => 'Not sent';
+
+  @override
+  String get chatRetry => 'Retry';
+
+  @override
+  String get statBond => 'Bond';
+
+  @override
+  String get statDays => 'Days';
+
+  @override
+  String get friendFreeNow => 'Free now';
+
+  @override
+  String get chatImageLabel => 'Photo';
+
+  @override
+  String get chatClear => 'Clear chat';
+
+  @override
+  String get todayMainQuestLabel => 'Today\'s quest';
+
+  @override
+  String todayProgressMinutes(int done, int total) {
+    return '$done / $total min';
+  }
+
+  @override
+  String get identitySetupTitle => 'One last thing';
+
+  @override
+  String get identitySetupBody =>
+      'Pick your gender — we use it to create your Reachly ID. It can\'t be changed later.';
+
+  @override
+  String get identityFemale => 'Female';
+
+  @override
+  String get identityMale => 'Male';
+
+  @override
+  String get identityYourId => 'Your ID';
+
+  @override
+  String identityCreated(String id) {
+    return 'Your ID is $id';
+  }
 }

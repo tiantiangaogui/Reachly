@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,15 +23,32 @@ import '../../core/services/call_signaling_service.dart';
 /// - `quest:{questId}` —— 从任务卡进入，指定任务与推荐好友
 /// - `friend:{friendId}` —— 从好友列表进入，任务自动匹配主任务
 class CallSetupPage extends ConsumerStatefulWidget {
-  const CallSetupPage({super.key, required this.args});
+  const CallSetupPage({
+    super.key,
+    required this.args,
+    this.knownName = '',
+    this.knownAvatar = '',
+  });
 
   final String args;
+
+  /// 目标不是好友时，路由带上来的显示名与头像（见 `Friend.guest`）。
+  final String knownName;
+  final String knownAvatar;
 
   @override
   ConsumerState<CallSetupPage> createState() => _CallSetupPageState();
 }
 
 class _CallSetupPageState extends ConsumerState<CallSetupPage> {
+  /// 写一次信令最多等多久。
+  ///
+  /// 网络到不了 Firestore 时，`set()` 既不会成功也不会报错 —— 它一直在
+  /// 重连。没有上限的话按钮会永久停在「正在連線…」，用户只能退出重进，
+  /// 看起来就是「点了拨不出去」。12 秒足够一次正常往返，也短到能让人
+  /// 意识到是网络问题。
+  static const Duration _placeCallTimeout = Duration(seconds: 12);
+
   CallMediaType _mediaType = CallMediaType.video;
   bool _started = false;
 
@@ -119,7 +138,9 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
     final String callId = CallSignalingService.newCallId();
 
     // 先在本地构造会话：它提供 channelId / uid 这两个要写进信令的值。
-    ref.read(callSessionProvider.notifier).start(
+    ref
+        .read(callSessionProvider.notifier)
+        .start(
           quest: quest,
           friend: friend,
           mediaType: _mediaType,
@@ -134,23 +155,37 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
       return;
     }
 
-    final PlaceCallResult result = await CallSignalingService.placeCall(
-      callId: callId,
-      calleeId: friend.id,
-      calleeName: friend.name,
-      callerName: ref.read(sessionProvider).displayName,
-      video: _mediaType == CallMediaType.video,
-      channelId: session.channelId,
-      // 两格都传 0（「尚未入会」），由双方各自在入会成功后回填自己的真实值
-      // （见 `CallSignalingService.reportJoined`）。
-      //
-      // 曾经在这里把两个 uid 都算好写进文档，那是错的：uid 是引擎侧概念，
-      // 我在自己的 JS 上下文里算出的「对方 uid」对另一台设备的另一枚引擎
-      // 毫无约束力。对端可能被网关另行分配，于是文档值与实际入会值不一致 ——
-      // 而这类偏差不报任何错，只表现为「只看得见自己」。
-      callerRtcUid: 0,
-      calleeRtcUid: 0,
-    );
+    final PlaceCallResult result;
+    try {
+      result = await CallSignalingService.placeCall(
+        callId: callId,
+        calleeId: friend.id,
+        calleeName: friend.name,
+        callerName: ref.read(sessionProvider).displayName,
+        video: _mediaType == CallMediaType.video,
+        channelId: session.channelId,
+        // 两格都传 0（「尚未入会」），由双方各自在入会成功后回填自己的真实值
+        // （见 `CallSignalingService.reportJoined`）。
+        //
+        // 曾经在这里把两个 uid 都算好写进文档，那是错的：uid 是引擎侧概念，
+        // 我在自己的 JS 上下文里算出的「对方 uid」对另一台设备的另一枚引擎
+        // 毫无约束力。对端可能被网关另行分配，于是文档值与实际入会值不一致 ——
+        // 而这类偏差不报任何错，只表现为「只看得见自己」。
+        callerRtcUid: 0,
+        calleeRtcUid: 0,
+      ).timeout(_placeCallTimeout);
+    } on TimeoutException {
+      // 先把可能已经落地的那份 ringing 文档撤掉（best-effort）：不撤的话，
+      // 网络恢复后对方会收到一通「我这边早就放弃了」的幽灵来电。
+      unawaited(CallSignalingService.cancel(callId, uid: selfId));
+      if (!mounted) return;
+      ref.read(callSessionProvider.notifier).clear();
+      setState(() {
+        _started = false;
+        _error = AppL10n.of(context).setupStartFailed;
+      });
+      return;
+    }
 
     if (!mounted) return;
     final AppL10n l10n = AppL10n.of(context);
@@ -172,7 +207,15 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
     // callId 已在 `start()` 时给全，这里不再需要 bindCallId 补救。
     // 进入主叫等待页（页面标题「Starting video call」）。
     // 路径曾由 `/call/incoming` 改名 —— 详见 `router.dart` 的注释。
-    context.push('/call/waiting');
+    await context.push('/call/waiting');
+    if (!mounted) return;
+    // 从等待页返回（用户取消了拨号 / 对方挂断 / 通话结束）后，本页必须
+    // 回到「可以再拨一次」的状态。不清 `_started` 的话按钮会永久停在
+    // 「正在連線…」且不可点，用户只能退出重进 —— 看起来像拨号功能坏了。
+    setState(() {
+      _started = false;
+      _error = '';
+    });
   }
 
   _Resolved? _resolve(ReachlyData data, String args) {
@@ -187,7 +230,19 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
       friend = _pickFriendFor(data, quest);
     } else if (args.startsWith('friend:')) {
       final String id = args.substring('friend:'.length);
-      friend = data.friendById(id);
+      // 呼叫不要求好友关系：在线目录里的人只要点了通话，就该拨得出去。
+      //
+      // 查不到就按路由带上的名字造一份临时资料 —— 真去拦「先加好友」，
+      // 等于把唯一能联系陌生人的入口锁死（而产品里没有别的好友申请流程）。
+      friend =
+          data.friendById(id) ??
+          (id.isEmpty
+              ? null
+              : Friend.guest(
+                  id: id,
+                  name: widget.knownName.isEmpty ? id : widget.knownName,
+                  avatarUrl: widget.knownAvatar,
+                ));
     } else if (data.friends.isNotEmpty) {
       friend = data.friendsByBond.first;
     }
@@ -239,9 +294,10 @@ class _CallSetupPageState extends ConsumerState<CallSetupPage> {
       if (data.completedCount(q) > 0) continue;
       final bool targetOk = switch (q.target) {
         QuestTarget.any => true,
-        QuestTarget.closeFriend => friend.bondLevel == BondLevel.closeFriend ||
-            friend.bondLevel == BondLevel.bestFriend ||
-            friend.bondLevel == BondLevel.soulBond,
+        QuestTarget.closeFriend =>
+          friend.bondLevel == BondLevel.closeFriend ||
+              friend.bondLevel == BondLevel.bestFriend ||
+              friend.bondLevel == BondLevel.soulBond,
         QuestTarget.newFriend => !friend.hasCalledBefore,
         QuestTarget.oldFriend =>
           (friend.daysSinceLastCall(now) ?? 999) >= (q.minLastCalledDays ?? 7),
@@ -286,7 +342,12 @@ class _Body extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(ReachlySpacing.page, 12, ReachlySpacing.page, 0),
+          padding: const EdgeInsets.fromLTRB(
+            ReachlySpacing.page,
+            12,
+            ReachlySpacing.page,
+            0,
+          ),
           child: Row(
             children: [
               CircleIconButton(
@@ -309,12 +370,19 @@ class _Body extends StatelessWidget {
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(
-                ReachlySpacing.page, 20, ReachlySpacing.page, 8),
+              ReachlySpacing.page,
+              20,
+              ReachlySpacing.page,
+              8,
+            ),
             child: Column(
               children: [
                 // 任务 chip
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: ReachlyColors.primarySoft,
                     borderRadius: BorderRadius.circular(ReachlyRadius.full),
@@ -322,8 +390,11 @@ class _Body extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.chat_bubble_rounded,
-                          size: 14, color: ReachlyColors.primary),
+                      Icon(
+                        Icons.chat_bubble_rounded,
+                        size: 14,
+                        color: ReachlyColors.primary,
+                      ),
                       SizedBox(width: 6),
                       Text(
                         '${questTitleOf(AppL10n.of(context), quest.questId, quest.title)} · ${quest.requiredMinutes} ${AppL10n.of(context).questMinUnit} · +${QuestJudge.previewReward(quest, data.stats.streakDays).totalEmber} Ember',
@@ -393,8 +464,9 @@ class _Body extends StatelessWidget {
                     ),
                     children: [
                       TextSpan(
-                        text: AppL10n.of(context)
-                            .setupCompleteQuest(quest.requiredMinutes),
+                        text: AppL10n.of(
+                          context,
+                        ).setupCompleteQuest(quest.requiredMinutes),
                       ),
                       TextSpan(
                         text:
@@ -422,7 +494,11 @@ class _Body extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
-              ReachlySpacing.page, 8, ReachlySpacing.page, 16),
+            ReachlySpacing.page,
+            8,
+            ReachlySpacing.page,
+            16,
+          ),
           child: Column(
             children: [
               if (error.isNotEmpty)
@@ -532,10 +608,7 @@ class _MediaCard extends StatelessWidget {
             SizedBox(height: 2),
             Text(
               hint,
-              style: TextStyle(
-                fontSize: 12,
-                color: ReachlyColors.inkTertiary,
-              ),
+              style: TextStyle(fontSize: 12, color: ReachlyColors.inkTertiary),
             ),
           ],
         ),

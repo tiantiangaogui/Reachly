@@ -12,10 +12,93 @@
 
 ---
 
+## 1.2.0 功能进展（2026-12-09）
+
+> 本轮做了两件事：把设计稿从「Stitch 自动生成的 M3 主题」对齐回应用自己的设计令牌，
+> 并按新稿重做 5 个页面；同时把「看人 / 通话」从好友关系里解耦。
+> 版本号仍是 `1.1.0+26`（未升版），`flutter analyze` 干净，**571 项测试全绿**（49 个文件）。
+
+### 设计稿：40 个色值里只有 2 个是应用令牌
+
+Stitch 生成的是 Material 3 自动调色板：主色被算成深焦橙 `#A73A05`，真正的 `#FF7A45` 只落在
+`primary-container` 上；正文墨色 `#1C1C1A`（应用是暖棕 `#2B2622`）、底色 `#FCF9F5`（应用 `#F5F2EE`）、
+描边 `#DFC0B5`（应用 `#E6E0D8`）各偏一档，还夹带一整套青色系 —— 与
+`reachly_app/assets/config/design-tokens.json` 里写的 `anti_keywords: cold blue/purple palette` 直接冲突。
+**照着这份 config 实现，就会把青色带进产品。**
+
+处理：7 屏全量替换为令牌色板（**外来色 0 个**）、字体统一为自托管的 **Plus Jakarta Sans**
+（`ui-design/assets/fonts/`，27 KB 可变字体）、画布 390×844 → **393×852**（令牌基准 iPhone 15 Pro）、
+底部导航改回「纯图标 + 中键 54pt 圆形通话键」（与 `home_shell.dart` 一致，这是产品的识别点）。
+
+### 五个页面（其余页面维持原 UI）
+
+| 页面 | 文件 | 关键变化 |
+|---|---|---|
+| **用户首页** | `features/home/today_page.dart` | 主任务卡改竖版：标签 + 连击倍数 → 标题 → 时长进度条 → 奖励胶囊 → 整宽 CTA；新增「最近私信」单行入口（没聊过就整条不出现） |
+| **用户列表** | `features/friends/friends_page.dart` | 搜索框 + `全部/線上/親近/家人` 胶囊；卡片补回 Bond 徽标（浅底变体）与消息、通话双入口 |
+| **用户个人页** | `features/friends/friend_detail_page.dart` | 浅暖渐变封面 + 叠压头像（96）+ 状态胶囊 + Bond/Calls/Days 三格 + **等宽等高**的 Message/Call 双按钮；下方保留关系进度、通话历史、里程碑、约定通话 |
+| **聊天窗口** | `features/chat/`（新建） | 头部（头像 + 在线态 + 通话/更多）、文本与图片气泡、日期分隔、输入栏；路由 `/chat?friendId=` |
+| **1v1 通话** | `features/call/active_call_page.dart` | 顶部补对方姓名 + 计时；底部控件收进贴着按钮的深色胶囊（不再是整宽黑带） |
+
+聊天目前**只能发出、收不到**：`ChatThreadController` 每个好友一个 SharedPreferences key，
+消息本地持久化，图片存 base64（Web 的 blob 地址刷新即失效）。声网 RTM 接通后只需换数据源，界面不动。
+
+### 对外用户 ID（新）
+
+女性 `L` + 7 位数字，男性 `M` + 7 位数字，首次进首页时选一次性别后生成，**之后不可修改**。
+
+- 性别选择不可跳过：跳过等于这个 ID 永远不存在，而它是用户互相报号码的唯一凭据
+- 生成后写入 `SessionState.publicId` 与云端 `users/{uid}`
+- ⚠️ **强唯一性需要服务端唯一索引**（`public_ids/{id}` create-only 规则）。当前是客户端生成：
+  同账号幂等，跨账号撞号概率约 1/1000 万 × 同性别用户数
+
+### 「看人 / 通话」不再要求好友关系
+
+之前只有好友能打开个人页，在线目录里点陌生人只弹一句「先加好友」——而产品里**没有好友申请流程**，
+那条提示等于把唯一能联系陌生人的入口封死了。
+
+现在：
+
+- `Friend.guest` 工厂 + `isGuest` 标记承载「还不是好友的人」；个人页 / 聊天页 / 通话页共用同一条链路
+- 非好友的个人页**隐藏全部关系区块**（Bond、通话次数、关系进度、通话历史、里程碑、邀请）——
+  显示 `Bond 0 · 0 calls` 读起来像认识很久却毫无往来，而真实情况是根本不认识
+- 删掉 6 处 `isCallable` 门禁（列表 / 个人页 / 首页 / 聊天头部 / 通话中心 / 在线目录）：
+  离线也照拨，接不接是通话结果，不该由按钮替人提前拒绝
+- 路由 `friendDetail` / `chat` / `callSetup` 增加可选 `name` / `avatar`，把非好友的资料带过去
+- 非好友通话**不会**自动变成好友（`BondRules.advance` 只更新已有好友）；通话记录仍会写入，可在通话中心重拨
+
+### 本轮修掉的真实缺陷
+
+1. **任务完成状态跨天不重置** —— `QuestProgress.periodStart` 从 1.1.0 起只写不读，`completedCount`
+   实际是历史累计：昨天做完的日任务今天仍算完成，首页于是误显示「今天都完成了」。
+   日任务的 questId 是按时间窗挑的固定 id，所以这个错误一旦发生就永久成立、不会自愈。
+2. **拨号无上限，网络不通时按钮永久卡死** —— 真机复现：点「立即通話」后停在「正在連線…」，
+   logcat 是 `Firestore … ECONNREFUSED`（`set()` 既不成功也不报错，一直在重连）。
+   现在 12 秒上限 + 超时撤销那份 `ringing` 文档（避免网络恢复后给对方一个幽灵来电）+ 重置按钮。
+3. **取消拨号返回后按钮卡在「正在連線…」** —— `push` 之后没有复位 `_started`，只能退出重进。
+4. **私信气泡整体居中** —— 外层 `Column` 默认 `center`，按内容宽度居中；改 `stretch` 才贴右。
+5. **键盘收不起来** —— 补「点空白处 unfocus」+「拖动列表收起」（短会话没有可滚内容，光靠拖动收不掉）。
+6. **头像加载中一片空白** —— `ReachlyAvatar` 缺 `loadingBuilder`，卡片看起来像缺了东西。
+7. **「0 人在線」与列表自相矛盾** —— 头部数的是「好友里声明了活跃档位且此刻在档位内的人」
+   （好友基本没设过档位，恒为 0），「線上」分页数的是云端目录；现在两处同源。
+8. **`chat_bubble` 图标在 20px 下像黑方块** —— Material 的 `chat_bubble` 是无尾圆角方块，
+   统一换成带尾的 `chat_rounded`。
+
+### 1.2.0 待办
+
+| 事项 | 阻塞点 |
+|---|---|
+| 聊天真正互通 | 声网 RTM 未接通；当前只有本地持久化 |
+| 用户 ID 绝对唯一 | 需要 Firestore `public_ids/{id}` 的 create-only 规则 |
+| 非好友通话的规则放行 | 若 `calls` 规则限制「只有好友可写」，非好友呼叫会被服务端拒绝（仓库内没有 rules 文件） |
+| 会话列表 | 底部第 4 个 Tab 仍是「徽章」，Chats 未进导航 |
+
+---
+
 ## 1.1.0 功能进展（2026-12-03）
 
 > 本轮把 v1.1 的四项功能全部落地，并把多语言从 2 种扩到 **8 种**。
-> 当前版本 `1.1.0+26`，`flutter analyze` 干净，**555 项测试全绿**。
+> 当时版本 `1.1.0+26`，`flutter analyze` 干净，**555 项测试全绿**（1.2.0 的进展见上一节）。
 
 ### 新增功能（对应产品说明书 §13.5）
 
@@ -91,14 +174,14 @@
 |---|---|---|---|---|
 | **Firebase 项目** | `reachly-8c81f`（iOS `GoogleService-Info.plist` 与 `Env` 默认值一致） | 项目本身是**专属**的，不用换；但 **Android / Web 没有独立注册 App** | 控制台分别注册 Android / Web App，拿新 `appId`，用 `--dart-define=FIREBASE_APP_ID=` 注入 | 目前 Android/Web 借用的是 **iOS 的 appId**（`1:…:ios:…`）。能跑，但排查推送/埋点/Firestore 权限时会互相干扰 |
 | **Firebase 用户池** | 代码注释仍写"复用 `emouse-b2ee7`"，与运行时 `reachly-8c81f` **不一致** | 必须先确认以哪个为准 | 以 `Env.firebaseProjectId` + plist 为准；若确定要回共享池，改 `Env` 六项并重测注册 | 若真是共享池：用户邮箱被别的 App 占用 → 注册报 `EMAIL_EXISTS`，表现为"怎么都注册不了" |
-| **Agora App ID** | 源码里存在 **三套**：debug `60b7e8…`、release `8145f0…`、APK 构建脚本又传 `c83e644f…` | **必须收敛成一套**自己账号下的正式项目 | 确认正式 App ID → 写入 `Env` 默认值（`_agoraAppIdDebug/Release`）→ 用**同一项目**的 Certificate 配 token 服务 | 三套 ID 会"这个包能通、那个包不能通"；token 与 App ID 不匹配时报 `CAN_NOT_GET_GATEWAY_SERVER` |
-| **Agora token 服务域名** | `reachly-live.app.workbuddy.host`（**临时托管域名**，且当前 `api/agora/*` 已不可用） | **必须迁到自有域名** | 部署 `_deploy/` → 配自有域名 + HTTPS → `--dart-define=AGORA_TOKEN_ENDPOINT=` 指向它 | 域名一旦回收，所有通话立刻失败（登录、好友、任务都还正常，只有通话挂） |
+| **Agora App ID** | 客户端已统一为 `60b7e899…`（debug/release 同值，构建脚本默认也传它）；token 服务当前仍是 `c83e644f…` 的证书 | **必须把服务端证书换成 `60b7e899…` 对应项目**，否则通话仍失败 | 拿到 `60b7e899…` 项目的 `AGORA_APP_CERTIFICATE` → 写入 `_deploy/.env` → 重启/重部署 token 服务 | App ID 与证书不匹配时，token 会被网关拒绝，通话仍表现为"双方都没有画面" |
+| **Agora token 服务域名** | `reachly-live.app.workbuddy.host`（**临时托管域名，2026-12-03 已恢复**；WorkBuddy 要求 URL 带 `sharecode`，已写进构建默认值） | **必须迁到自有域名** | 部署 `_deploy/` → 配自有域名 + HTTPS → 去掉 sharecode → `--dart-define=AGORA_TOKEN_ENDPOINT=` 指向它 | 域名回收或分享码变化会让所有通话立刻失败（登录、好友、任务都还正常，只有通话挂） |
 | **Cloudinary（头像）** | 共享 cloud（见配置清单 §4） | 建议独立 | 新建 cloud_name + 无签名 upload preset | 配额与图片混在一起，无法单独统计与限流 |
 | **代码里的 Firebase API Key** | 硬编码在 `lib/core/config/env.dart` | 建议移出 | 用 `--dart-define=FIREBASE_API_KEY=` 注入 | Firebase 客户端 key 不算机密（安全靠规则），但硬编码会让"换项目"变成改代码而不是改配置 |
 
 ### B. 必须由技术完成的动作（按阻塞顺序）
 
-1. **token 服务恢复 + 换 `AGORA_APP_CERTIFICATE`** —— 当前通话不可用，这是第一阻塞项
+1. **Agora 服务端证书同步** —— 客户端已切到 `60b7e899…`；需拿到该项目 Certificate 写入 `_deploy/.env` 并重部署 token 服务
 2. **Firestore 规则部署** —— 含新增 `apps/reachly/appointments`（字段与规则要求见 `docs/1.1.0_技术交接.md` 附录）
 3. **Android 出包确认** —— 仓库里没有 `google-services.json`，当前靠 `Env` 显式 `FirebaseOptions` 初始化；换机 / 换项目时要复测
 4. **远程推送（FCM + Functions）** —— 预约的「对方提醒」依赖它；在此之前只有发起方本机提醒
@@ -181,11 +264,13 @@ flutter build web --release \
 
 ### 3. Agora RTC + token 服务
 
-> **⚠️ 2026-11-26 现状：token 服务当前不在线上，通话不可用。**
-> 发布 APK 下载页时占用了同一个发布位，`https://reachly-live.app.workbuddy.host/api/agora/*`
-> 现在返回「链接不完整」。更关键的是：`_deploy/.env` 里仍是**旧测试服** App ID，
-> 而 1.1.0 已切到**正式服** —— **恢复前必须先换 `AGORA_APP_CERTIFICATE`**，
-> 否则签出的 token 会被网关拒绝（表现为"两端都没画面"）。详见交接文档 §2.2。
+> **2026-12-03 现状：token 服务已恢复，但客户端 App ID 刚切到 `60b7e899…`。**
+> `_deploy/` 已重新发布到原发布位，带 sharecode 访问时
+> `/api/agora/health` 返回 `ok:true`，`/api/agora/token` 返回 200 + 163 字节 token。
+> 两条约束必须同时记住：① WorkBuddy 托管链接现在**必须带 sharecode**，不带会被网关挡成 403，
+> 所以 `_tools/build_apk.py` 的默认 token 端点已带上它；② 客户端已统一使用 `60b7e899…`，
+> 但 `_deploy/.env` 里仍是 `c83e644f…` 项目的 App ID/Certificate。
+> **必须把该项目的 `AGORA_APP_CERTIFICATE` 换给服务端并重新部署**，否则签出的 token 与客户端 App ID 不匹配。
 
 **代码位置**：`reachly_app/lib/core/config/env.dart`（`Env.agoraAppId` / `agoraTokenEndpoint`）、
 服务实现 `_deploy/server.js` + `_deploy/src/AccessToken2.js`
@@ -357,7 +442,7 @@ Reachly/
 ├── .github/workflows/ci.yml         # CI：analyze + test（手动触发含变异测试）
 ├── reachly_app/                     # ★ 可运行的 Flutter 应用
 │   ├── lib/                         #   源码（features/ 按页面域划分，core/ 放模型与服务）
-│   ├── test/                        #   47 个文件 / 555 条测试（多为源码契约探针）
+│   ├── test/                        #   49 个文件 / 571 条测试（多为源码契约探针）
 │   ├── tool/                        #   构建后处理（cachebust、Web 插件校验、法律文本导出）
 │   ├── web/                         #   宿主页面 + 两个 vendor 脚本（缺了通话不可用）
 │   └── DEPLOY_WEB.md                #   Web 发布流程 + 历次踩坑
@@ -377,6 +462,13 @@ Reachly/
 │   ├── legal/                       #   用户协议 / 隐私政策的 md + html 导出件
 │   └── history/                     #   ★ 开发过程记录（历次诊断 / 修复 / 当轮验收方案）
 │       └── README.md                #     索引：结论演进链 + 仍未闭环的开放项
+├── ui-design/                       # 1.2.0 设计稿（HTML 源 + 净图 + 自托管字体 + 修正脚本）
+│   ├── screens/                     #   7 屏 HTML（Tailwind + 应用设计令牌）
+│   ├── clean/                       #   7 张净图（393×852）
+│   ├── assets/                      #   Plus Jakarta Sans 可变字体 + Tailwind 运行件
+│   ├── _tools/                      #   令牌对齐 / 导航 / 首页 / 列表的修正脚本
+│   ├── 验收总览.html                #   7 屏一页看全（点击开原尺寸）
+│   └── 设计规范-Design-System.md    #   令牌对照表与实现约束
 └── config/                          # 机器可读配置（任务、成就、数据模型、设计令牌）
 ```
 
@@ -430,10 +522,16 @@ Reachly/
 - [x] **路由守卫**（未登录 / 年龄门 / 权限页不可被深链绕过）
 - [x] **Friends ▸ Online**（在线列表 + 心跳 + 「可被发现」开关，默认开）
 - [x] 通话外放/听筒、前后摄像头切换（仅原生端渲染）
-- [x] 测试 **555** 条、`flutter analyze` 无告警
+- [x] **1.2.0 五页 UI 按设计令牌重做**（首页 / 用户列表 / 个人页 / 聊天窗口 / 1v1 通话，其余页面未动）
+- [x] **对外用户 ID**（女性 `L` / 男性 `M` + 7 位数字，首次生成后不可修改）
+- [x] **看人与通话不再要求好友关系**（`Friend.guest` 兜底 + 移除 6 处 `isCallable` 门禁）
+- [x] 测试 **571** 条、`flutter analyze` 无告警
 - [x] 测试登录入口改为构建期开关（生产包默认关；测试包由 `build_apk.py` 注入）
 - [x] 已同步 1.0.0 的生产环境与 iOS 工程（见顶部「1.1.0 迭代状态」）
 - [ ] **token 服务恢复 + release 证书**（当前通话不可用，见第 3 节警告）
+- [ ] 聊天真正互通（声网 RTM 未接通，当前只有本地持久化）
+- [ ] `public_ids/{id}` 的 create-only 规则（用户 ID 的绝对唯一性）
+- [ ] `calls` 规则确认放行非好友呼叫
 - [ ] `reachly-8c81f` 的 `directory` Firestore 规则部署
 - [ ] `rtc_service.dart` 人工合并（双方都改过）
 - [ ] iOS 真机构建与提审

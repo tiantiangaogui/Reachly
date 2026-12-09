@@ -47,13 +47,14 @@ class _Body extends StatelessWidget {
 
   final ReachlyData data;
 
-  /// 选一个默认呼叫对象：优先在线好友。
+  /// 选一个默认呼叫对象：按 Bond 排序取第一位。
+  ///
+  /// 以前优先挑「在线」的，但呼叫本身不看在线状态了 —— 再筛一遍等于
+  /// 在没有在线好友时悄悄换成另一个人。
   String _defaultExtra(CallMediaType mediaType) {
-    final List<dynamic> callable = data.friendsByBond
-        .where((f) => f.isCallable)
-        .toList();
-    final String friendId =
-        callable.isEmpty ? (data.friends.isEmpty ? '' : data.friends.first.id) : callable.first.id;
+    final String friendId = data.friendsByBond.isEmpty
+        ? ''
+        : data.friendsByBond.first.id;
     return 'friend:$friendId';
   }
 
@@ -67,7 +68,11 @@ class _Body extends StatelessWidget {
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
-          ReachlySpacing.page, 16, ReachlySpacing.page, 24),
+        ReachlySpacing.page,
+        16,
+        ReachlySpacing.page,
+        24,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -221,10 +226,7 @@ class _RecentRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ReachlyData? data = ref.watch(dataProvider).value;
-    final String avatar =
-        data?.friendById(entry.friendId)?.avatarUrl ?? '';
-    final bool callable =
-        data?.friendById(entry.friendId)?.isCallable ?? false;
+    final String avatar = data?.friendById(entry.friendId)?.avatarUrl ?? '';
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -267,22 +269,21 @@ class _RecentRow extends ConsumerWidget {
             width: 36,
             height: 36,
             child: Material(
-              color: callable
-                  ? ReachlyColors.primarySoft
-                  : ReachlyColors.stroke,
+              color: ReachlyColors.primarySoft,
               shape: CircleBorder(),
               child: InkWell(
                 customBorder: CircleBorder(),
-                onTap: callable
-                    ? () => context
-                        .push(AppRoutes.callSetup('friend:${entry.friendId}'))
-                    : null,
-                child: Icon(
+                // 重拨不设前提：这项记录本来就是真打过的人。
+                onTap: () => context.push(
+                  AppRoutes.callSetup(
+                    'friend:${entry.friendId}',
+                    name: entry.friendName,
+                  ),
+                ),
+                child: const Icon(
                   Icons.call_rounded,
                   size: 16,
-                  color: callable
-                      ? ReachlyColors.primary
-                      : ReachlyColors.inkTertiary,
+                  color: ReachlyColors.primary,
                 ),
               ),
             ),

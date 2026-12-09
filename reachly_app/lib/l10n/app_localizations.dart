@@ -3809,6 +3809,156 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{done}/10 unlocked'**
   String bondMilestonesCount(int done);
+
+  /// No description provided for @peopleSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search people'**
+  String get peopleSearchHint;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'{count} online now'**
+  String peopleOnlineCount(int count);
+
+  /// No description provided for @actionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get actionMessage;
+
+  /// No description provided for @actionCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get actionCall;
+
+  /// No description provided for @actionSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get actionSeeAll;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new messages'**
+  String inboxNewMessages(int count);
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message…'**
+  String get chatInputHint;
+
+  /// No description provided for @chatDateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatDateToday;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatEmptyTitle;
+
+  /// No description provided for @chatEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi — a short message is enough'**
+  String get chatEmptySub;
+
+  /// No description provided for @chatNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get chatNotSent;
+
+  /// No description provided for @chatRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get chatRetry;
+
+  /// No description provided for @statBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get statBond;
+
+  /// No description provided for @statDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get statDays;
+
+  /// No description provided for @friendFreeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Free now'**
+  String get friendFreeNow;
+
+  /// No description provided for @chatImageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatImageLabel;
+
+  /// No description provided for @chatClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear chat'**
+  String get chatClear;
+
+  /// No description provided for @todayMainQuestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s quest'**
+  String get todayMainQuestLabel;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} min'**
+  String todayProgressMinutes(int done, int total);
+
+  /// No description provided for @identitySetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One last thing'**
+  String get identitySetupTitle;
+
+  /// No description provided for @identitySetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your gender — we use it to create your Reachly ID. It can\'t be changed later.'**
+  String get identitySetupBody;
+
+  /// No description provided for @identityFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get identityFemale;
+
+  /// No description provided for @identityMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get identityMale;
+
+  /// No description provided for @identityYourId.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID'**
+  String get identityYourId;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Your ID is {id}'**
+  String identityCreated(String id);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -2035,4 +2035,88 @@ class AppL10nFr extends AppL10n {
   String bondMilestonesCount(int done) {
     return '$done/10 débloqués';
   }
+
+  @override
+  String get peopleSearchHint => 'Rechercher des personnes';
+
+  @override
+  String peopleOnlineCount(int count) {
+    return '$count en ligne';
+  }
+
+  @override
+  String get actionMessage => 'Message';
+
+  @override
+  String get actionCall => 'Appeler';
+
+  @override
+  String get actionSeeAll => 'Tout voir';
+
+  @override
+  String inboxNewMessages(int count) {
+    return '$count nouveaux messages';
+  }
+
+  @override
+  String get chatInputHint => 'Écrire un message…';
+
+  @override
+  String get chatDateToday => 'Aujourd\'hui';
+
+  @override
+  String get chatEmptyTitle => 'Pas encore de messages';
+
+  @override
+  String get chatEmptySub => 'Dites bonjour — un mot suffit';
+
+  @override
+  String get chatNotSent => 'Non envoyé';
+
+  @override
+  String get chatRetry => 'Réessayer';
+
+  @override
+  String get statBond => 'Lien';
+
+  @override
+  String get statDays => 'Jours';
+
+  @override
+  String get friendFreeNow => 'Disponible';
+
+  @override
+  String get chatImageLabel => 'Photo';
+
+  @override
+  String get chatClear => 'Effacer la conversation';
+
+  @override
+  String get todayMainQuestLabel => 'Mission du jour';
+
+  @override
+  String todayProgressMinutes(int done, int total) {
+    return '$done / $total min';
+  }
+
+  @override
+  String get identitySetupTitle => 'Une dernière chose';
+
+  @override
+  String get identitySetupBody =>
+      'Choisissez votre genre : il sert à créer votre ID Reachly. Il ne pourra plus être modifié.';
+
+  @override
+  String get identityFemale => 'Femme';
+
+  @override
+  String get identityMale => 'Homme';
+
+  @override
+  String get identityYourId => 'Votre ID';
+
+  @override
+  String identityCreated(String id) {
+    return 'Votre ID est $id';
+  }
 }

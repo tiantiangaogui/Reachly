@@ -14,6 +14,9 @@ class ReachlyColors {
   static const Color secondarySoft = Color(0xFFE4F0D9);
   static const Color background = Color(0xFFF5F2EE);
   static const Color surface = Color(0xFFFFFFFF);
+
+  /// 卡片内的次级底：标签胶囊、行内次级按钮。
+  static const Color surfaceAlt = Color(0xFFEFEBE4);
   static const Color ink = Color(0xFF2B2622);
   static const Color inkSecondary = Color(0xFF6B645E);
   static const Color inkTertiary = Color(0xFF9A928A);
@@ -42,6 +45,7 @@ class ReachlyColors {
   static const Color darkSecondarySoft = Color(0xFF2A3422);
   static const Color darkBackground = Color(0xFF1C1A18);
   static const Color darkSurface = Color(0xFF262321);
+  static const Color darkSurfaceAlt = Color(0xFF2E2A27);
   static const Color darkInk = Color(0xFFF2EDE8);
   static const Color darkInkSecondary = Color(0xFFA89F96);
   static const Color darkInkTertiary = Color(0xFF7A726A);
